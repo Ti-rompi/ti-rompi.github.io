@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T13:19:18+00:00",
+ "maj": "2026-11-29T21:44:32+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -419,7 +419,7 @@
     {
      "id": "YNmAUTBPZDA",
      "titre": "Divine Liturgie du Dimanche - 29/11/2026",
-     "date": "2026-11-29T07:26:13+00:00"
+     "date": "2026-11-29T21:09:46+00:00"
     },
     {
      "id": "OCoOQbjQorQ",
@@ -499,14 +499,14 @@
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
     {
+     "id": "pwhI00WASio",
+     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
+     "date": "2026-11-29T21:31:47+00:00"
+    },
+    {
      "id": "fSxXluUk0KE",
      "titre": "Divine Liturgie du Dimanche - 29/11/2026",
      "date": "2026-11-29T09:44:33+00:00"
-    },
-    {
-     "id": "pwhI00WASio",
-     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
-     "date": "2026-11-29T07:43:34+00:00"
     },
     {
      "id": "UejJwHe-QA0",
