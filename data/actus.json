@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T03:01:34+00:00",
+ "maj": "2026-11-29T13:19:18+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,9 +7,14 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
+     "id": "heRB9X79qfI",
+     "titre": "Divine liturgie du Dimanche en présence de Mgr Anba Marc - 29/11/2026",
+     "date": "2026-11-29T07:53:43+00:00"
+    },
+    {
      "id": "xiBvexZ35os",
      "titre": "Louange de minuit du Dimanche  - 28/11/2026",
-     "date": "2026-11-28T16:30:56+00:00"
+     "date": "2026-11-29T05:58:13+00:00"
     },
     {
      "id": "0RFN_bO9wRQ",
@@ -75,11 +80,6 @@
      "id": "vWXUk9SsGjk",
      "titre": "Louange de Minuit du Jeudi - 18/11/2026",
      "date": "2026-11-19T07:11:26+00:00"
-    },
-    {
-     "id": "A5yi5EO9cVw",
-     "titre": "Louange de Minuit du Mercredi - 17/11/2026",
-     "date": "2026-11-18T07:01:11+00:00"
     }
    ]
   },
@@ -171,6 +171,11 @@
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
     {
+     "id": "BajLaBlY6eg",
+     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
+     "date": "2026-11-29T07:31:48+00:00"
+    },
+    {
      "id": "Pm0MvvfYpuM",
      "titre": "Mahragan Al Keraza - 22/11/2026",
      "date": "2026-11-23T02:28:32+00:00"
@@ -239,11 +244,6 @@
      "id": "X0SuvZLxErw",
      "titre": "Mariage de Sandra & Antoine - 13/09/2026",
      "date": "2026-09-14T02:52:22+00:00"
-    },
-    {
-     "id": "tePoz-fUHX0",
-     "titre": "Divine Liturgie du Dimanche - 13/09/2026",
-     "date": "2026-09-13T22:13:09+00:00"
     }
    ]
   },
@@ -253,14 +253,14 @@
    "id": "UC1y9v-py0BV4U0ta_JmUIqA",
    "videos": [
     {
+     "id": "RDATwDFqLjM",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس              29/11/2026            قداس  اليوم الاحد",
+     "date": "2026-11-22T10:20:26+00:00"
+    },
+    {
      "id": "etzsgyafjug",
      "titre": "كنيسة العذراء سيدة الاقباط باريس              22/11/2026            قداس  اليوم الاحد",
      "date": "2026-11-22T10:45:15+00:00"
-    },
-    {
-     "id": "RDATwDFqLjM",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              22/11/2026            قداس  اليوم الاحد",
-     "date": "2026-11-22T10:20:26+00:00"
     },
     {
      "id": "sEMpdGhyE40",
@@ -417,6 +417,11 @@
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
     {
+     "id": "YNmAUTBPZDA",
+     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
+     "date": "2026-11-29T07:26:13+00:00"
+    },
+    {
      "id": "OCoOQbjQorQ",
      "titre": "Divine Liturgie du 28/nov",
      "date": "2026-11-28T21:47:49+00:00"
@@ -485,11 +490,6 @@
      "id": "sJnnhobuekg",
      "titre": "Divine Liturgie du Samedi - 17/10/2026",
      "date": "2026-10-17T20:38:53+00:00"
-    },
-    {
-     "id": "iyRsEA0J89c",
-     "titre": "Divine liturgie du dimanche - 11/10/2026",
-     "date": "2026-10-11T20:18:47+00:00"
     }
    ]
   },
@@ -498,6 +498,16 @@
    "handle": "@stminastmercure",
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
+    {
+     "id": "fSxXluUk0KE",
+     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
+     "date": "2026-11-29T09:44:33+00:00"
+    },
+    {
+     "id": "pwhI00WASio",
+     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
+     "date": "2026-11-29T07:43:34+00:00"
+    },
     {
      "id": "UejJwHe-QA0",
      "titre": "Divine Liturgie du Samedi - 28/11/2026",
@@ -562,16 +572,6 @@
      "id": "fKdvpeQIuBg",
      "titre": "Divine Liturgie du samedi - 17/10/2026",
      "date": "2026-10-17T20:47:18+00:00"
-    },
-    {
-     "id": "pkfAvwQakrk",
-     "titre": "Divine Liturgie du Dimanche - 11/10/2026",
-     "date": "2026-10-11T21:04:52+00:00"
-    },
-    {
-     "id": "fCPo8H9aCpM",
-     "titre": "Divine Liturgie du samedi - 10/10/2026",
-     "date": "2026-10-10T20:34:14+00:00"
     }
    ]
   },
@@ -580,6 +580,11 @@
    "handle": "@eglisesaintmoisesaintsamue7022",
    "id": "UCdFBVoz6qLAs_nozGkL2wtQ",
    "videos": [
+    {
+     "id": "f6SJjGvKZjE",
+     "titre": "Divine Liturgie du Dimanche 29 Novembre 2026 en présence de Anba Marc",
+     "date": "2026-11-29T07:55:12+00:00"
+    },
     {
      "id": "kF8c0FYzqZ8",
      "titre": "Sermon du Samedi 28 Novembre 2026",
@@ -649,11 +654,6 @@
      "id": "vSdi-QqxRpY",
      "titre": "Sermon du Samedi 17 Octobre 2026",
      "date": "2026-10-17T07:30:51+00:00"
-    },
-    {
-     "id": "6oy2YUeUi58",
-     "titre": "Sermon du Dimanche 11 Octobre 2026",
-     "date": "2026-10-11T21:43:01+00:00"
     }
    ]
   },

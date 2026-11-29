@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-28T21:43:19+00:00",
+ "maj": "2026-11-29T13:19:24+00:00",
  "paroisses": {
   "p0": {
    "vierge": [
@@ -112,16 +112,6 @@
      "id": "6x4TnC_HOq8",
      "titre": "Office de l’Encens du soir à l’occasion de la fête de Saint Georges - 15/11/2026",
      "date": "2026-11-15T12:00:00+00:00"
-    },
-    {
-     "id": "erR66vVLSbs",
-     "titre": "Veillée de la fête de Saint Georges - 30/04/2026",
-     "date": "2026-04-30T12:00:00+00:00"
-    },
-    {
-     "id": "3XxCrJr0BnU",
-     "titre": "Vêpres de saint Georges - 27/04/2026",
-     "date": "2026-04-27T12:00:00+00:00"
     }
    ]
   },
@@ -145,18 +135,18 @@
    ],
    "mercure": [
     {
-     "id": "8xz45osTDqU",
-     "titre": "Office de l’encens du soir de la fête de St Mercure - 02/12/2024",
-     "date": "2024-12-02T12:00:00+00:00"
+     "id": "PsEiJFPMALo",
+     "titre": "Office de L'encens du soir - Fête du Martyr de Saint Mercure -03/12/2021",
+     "date": "2021-12-03T12:00:00+00:00"
+    },
+    {
+     "id": "8y2WyGXncj0",
+     "titre": "Office de l'encens du soir de la fête de Saint Mercure aux deux épées",
+     "date": null
     },
     {
      "id": "JiDJ3jOVB8I",
      "titre": "Divine liturgie du Dimanche 15 août paroisse St Mina St Mercure",
-     "date": null
-    },
-    {
-     "id": "1-t1Am8GaM8",
-     "titre": "Office de l'encens du soir de Saint Mercure (3acheyet Abou Sefen)",
      "date": null
     }
    ],
