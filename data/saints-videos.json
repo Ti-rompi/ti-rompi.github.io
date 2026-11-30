@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T13:19:24+00:00",
+ "maj": "2026-11-30T03:24:49+00:00",
  "paroisses": {
   "p0": {
    "vierge": [
@@ -50,9 +50,9 @@
      "date": "2024-04-18T12:00:00+00:00"
     },
     {
-     "id": "-j8WgvCFdCk",
-     "titre": "Liturgie de la Nativité célébrée par Anba Marc (6 janvier 2016)",
-     "date": "2016-01-06T12:00:00+00:00"
+     "id": "A37oBfUW3tI",
+     "titre": "Divine Liturgie de la fête de St Marc - Samedi 8 Mai 2021",
+     "date": "2021-05-08T12:00:00+00:00"
     }
    ]
   },
@@ -112,6 +112,16 @@
      "id": "6x4TnC_HOq8",
      "titre": "Office de l’Encens du soir à l’occasion de la fête de Saint Georges - 15/11/2026",
      "date": "2026-11-15T12:00:00+00:00"
+    },
+    {
+     "id": "erR66vVLSbs",
+     "titre": "Veillée de la fête de Saint Georges - 30/04/2026",
+     "date": "2026-04-30T12:00:00+00:00"
+    },
+    {
+     "id": "3XxCrJr0BnU",
+     "titre": "Vêpres de saint Georges - 27/04/2026",
+     "date": "2026-04-27T12:00:00+00:00"
     }
    ]
   },
@@ -145,8 +155,8 @@
      "date": null
     },
     {
-     "id": "JiDJ3jOVB8I",
-     "titre": "Divine liturgie du Dimanche 15 août paroisse St Mina St Mercure",
+     "id": "1-t1Am8GaM8",
+     "titre": "Office de l'encens du soir de Saint Mercure (3acheyet Abou Sefen)",
      "date": null
     }
    ],
@@ -188,13 +198,13 @@
    ],
    "samuel": [
     {
-     "id": "h7ndQIc3HGw",
-     "titre": "Sermon d'Anba Marc à l'occasion des Vêpres de la Fête de Saint Samuel  (17 Décembre 2023)",
-     "date": "2023-12-17T12:00:00+00:00"
-    },
-    {
      "id": "n9XiPecMKwg",
      "titre": "Messe de la fête de Saint Samuel le Confesseur - En présence de son éminence Anba Marc - 17/12/24",
+     "date": null
+    },
+    {
+     "id": "w_oElpaz_vE",
+     "titre": "Prières des vêpres de la fête de Saint Samuel le Confesseur",
      "date": null
     },
     {
