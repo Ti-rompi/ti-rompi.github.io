@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-30T03:24:49+00:00",
+ "maj": "2026-12-01T06:49:39+00:00",
  "paroisses": {
   "p0": {
    "vierge": [
@@ -50,9 +50,9 @@
      "date": "2024-04-18T12:00:00+00:00"
     },
     {
-     "id": "A37oBfUW3tI",
-     "titre": "Divine Liturgie de la fête de St Marc - Samedi 8 Mai 2021",
-     "date": "2021-05-08T12:00:00+00:00"
+     "id": "-j8WgvCFdCk",
+     "titre": "Liturgie de la Nativité célébrée par Anba Marc (6 janvier 2016)",
+     "date": "2016-01-06T12:00:00+00:00"
     }
    ]
   },
@@ -155,8 +155,8 @@
      "date": null
     },
     {
-     "id": "1-t1Am8GaM8",
-     "titre": "Office de l'encens du soir de Saint Mercure (3acheyet Abou Sefen)",
+     "id": "JiDJ3jOVB8I",
+     "titre": "Divine liturgie du Dimanche 15 août paroisse St Mina St Mercure",
      "date": null
     }
    ],
@@ -198,13 +198,13 @@
    ],
    "samuel": [
     {
-     "id": "n9XiPecMKwg",
-     "titre": "Messe de la fête de Saint Samuel le Confesseur - En présence de son éminence Anba Marc - 17/12/24",
-     "date": null
+     "id": "h7ndQIc3HGw",
+     "titre": "Sermon d'Anba Marc à l'occasion des Vêpres de la Fête de Saint Samuel  (17 Décembre 2023)",
+     "date": "2023-12-17T12:00:00+00:00"
     },
     {
-     "id": "w_oElpaz_vE",
-     "titre": "Prières des vêpres de la fête de Saint Samuel le Confesseur",
+     "id": "n9XiPecMKwg",
+     "titre": "Messe de la fête de Saint Samuel le Confesseur - En présence de son éminence Anba Marc - 17/12/24",
      "date": null
     },
     {
@@ -227,19 +227,19 @@
   "p15": {
    "vierge": [
     {
-     "id": "w_WQ6FyPLTw",
-     "titre": "Vêpres et glorification de la vierge Marie 12.08.2023",
-     "date": "2023-08-12T12:00:00+00:00"
+     "id": "cwCpuqd0Ijo",
+     "titre": "Vêpres et Glorification de la Vierge Marie 12.08.2021",
+     "date": "2021-08-12T12:00:00+00:00"
     },
     {
-     "id": "Q0kvH4kSSxc",
-     "titre": "Glorification de la vierge du samedi 20/08/2022",
-     "date": "2022-08-20T12:00:00+00:00"
+     "id": "e3tpqUNYYw0",
+     "titre": "Vêpres et glorification de la vierge Marie - 17.08.2020",
+     "date": "2020-08-17T12:00:00+00:00"
     },
     {
-     "id": "01CIsHnGFUY",
-     "titre": "Glorification de la vierge du lundi 15/08/2022",
-     "date": "2022-08-15T12:00:00+00:00"
+     "id": "O0sLUhQK_Xo",
+     "titre": "Vêpres et louanges fête de la ste Vierge Marie",
+     "date": null
     }
    ]
   }
