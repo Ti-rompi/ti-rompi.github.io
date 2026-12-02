@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-01T06:49:34+00:00",
+ "maj": "2026-12-02T05:44:49+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,9 +7,14 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
+     "id": "lCSNuIYNlq8",
+     "titre": "Louange de minuit du mercredi - 31/11/2026",
+     "date": "2026-12-01T18:03:34+00:00"
+    },
+    {
      "id": "wzSaLzw3myY",
      "titre": "Louange de minuit du mardi - 30/11/2026",
-     "date": "2026-11-30T17:59:38+00:00"
+     "date": "2026-12-01T07:01:53+00:00"
     },
     {
      "id": "heRB9X79qfI",
@@ -75,11 +80,6 @@
      "id": "YocZEgzAyo8",
      "titre": "Louange de Minuit du Samedi - 20/11/2026",
      "date": "2026-11-21T07:01:35+00:00"
-    },
-    {
-     "id": "pk0Rk_N8-VI",
-     "titre": "Louange de Minuit du Vendredi - 19/11/2026",
-     "date": "2026-11-20T07:12:48+00:00"
     }
    ]
   },
