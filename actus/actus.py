@@ -45,9 +45,10 @@ FICH_SV = os.path.join(RACINE, 'data', 'saints-videos.json')
 def sans_accents(s): return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn')
 UNITES = {'second': 1, 'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800, 'month': 2629800, 'year': 31557600}
 def date_video(titre, relatif):
-    m = re.search(r'(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d)', titre)
+    m = re.search(r'(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d|\d\d)(?!\d)', titre)
     if m:
-        try: return datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), 12, tzinfo=datetime.timezone.utc).isoformat()
+        y = int(m.group(3)); y += 2000 if y < 100 else 0
+        try: return datetime.datetime(y, int(m.group(2)), int(m.group(1)), 12, tzinfo=datetime.timezone.utc).isoformat()
         except ValueError: pass
     MOIS = ['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre']
     m = re.search(r'(\d{1,2})\s+(' + '|'.join(MOIS) + r')\s+(20\d\d)', sans_accents(titre))
@@ -55,6 +56,16 @@ def date_video(titre, relatif):
     m = re.search(r'(\d+)\s+(second|minute|hour|day|week|month|year)', relatif or '')
     if m: return datetime.datetime.fromtimestamp(time.time() - int(m.group(1)) * UNITES[m.group(2)], datetime.timezone.utc).isoformat()
     return None
+def video_du_saint(titre, mots):
+    t = re.sub(r'(e|é)glise[^-|/:(]*', ' ', sans_accents(titre))
+    if re.search(r'mariage|bapteme|funerailles|fiancailles|chorale|nouvel an|sermon|predication|conference', t): return False
+    noms = [re.escape(sans_accents(w)) for w in mots]
+    if not any(re.search(r'(?<!abouna )(?<!pere )(?<!father )' + n, t) for n in noms): return False
+    # la fête ou la commémoration du saint : « fête de… », « commémoration de… », ou un office « de/du saint X » (pas le nom de la paroisse)
+    if re.search(r'fete|commemoration|feast|tamgid|عيد|تذكار|تمجيد|نياحة|استشهاد', t): return True
+    if 'paroisse' in t: return False
+    return any(re.search(r"\b(de|du|d')\s*(la |l')?([\w'’]+\s+){0,2}" + n, t) for n in noms)
+
 def chercher(handle, mot):
     url = 'https://www.youtube.com/' + handle + '/search?hl=en&query=' + urllib.request.quote(mot)
     html = lire(url).decode('utf-8', 'ignore')
@@ -77,7 +88,7 @@ def chercher(handle, mot):
 try: ancien = json.load(open(FICH_SV, encoding='utf-8'))
 except Exception: ancien = {'maj': '', 'paroisses': {}}
 age = time.time() - (datetime.datetime.fromisoformat(ancien['maj']).timestamp() if ancien.get('maj') else 0)
-VERSION_SV = 2  # à augmenter quand la recherche change : force une nouvelle recherche
+VERSION_SV = 3  # à augmenter quand la recherche change : force une nouvelle recherche
 if age > 12 * 3600 or os.environ.get('FORCER_SAINTS') or ancien.get('v') != VERSION_SV:
     nouveau = {'maj': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'v': VERSION_SV, 'paroisses': {}}
     an = datetime.date.today().year
@@ -93,15 +104,14 @@ if age > 12 * 3600 or os.environ.get('FORCER_SAINTS') or ancien.get('v') != VERS
                 try:
                     for v in chercher(src['handle'], mot):
                         t = re.sub(r'(e|é)glise[^-|/:(]*', ' ', sans_accents(v['titre']))
-                        if re.search(r'mariage|bapteme|funerailles|fiancailles|chorale|nouvel an', t): continue
-                        # seulement les vidéos de la fête ou de la commémoration du saint
-                        if not re.search(r'fete|commemoration|feast|tamgid|عيد|تذكار|تمجيد|نياحة|استشهاد', t): continue
-                        if v['id'] in vus or not any(re.search(r'(?<!abouna )(?<!pere )(?<!father )' + re.escape(sans_accents(w)), t) for w in mots): continue
+                        if v['id'] in vus or not video_du_saint(v['titre'], mots): continue
                         vus.add(v['id']); trouves.append(v)
                 except Exception as e: print('saint', cle, sk, mot, e, file=sys.stderr)
             trouves.sort(key=lambda v: v.get('date') or '', reverse=True)
             if trouves: res[sk] = trouves[:3]
-            elif ancien.get('paroisses', {}).get(cle, {}).get(sk): res[sk] = ancien['paroisses'][cle][sk]
+            else:
+                vieux = [v for v in ancien.get('paroisses', {}).get(cle, {}).get(sk, []) if video_du_saint(v['titre'], mots)]
+                if vieux: res[sk] = vieux
             print(cle, sk, len(trouves), 'vidéos')
         nouveau['paroisses'][cle] = res
     if nouveau['paroisses'] != ancien.get('paroisses') or ancien.get('v') != VERSION_SV:
