@@ -88,7 +88,7 @@ def chercher(handle, mot):
 try: ancien = json.load(open(FICH_SV, encoding='utf-8'))
 except Exception: ancien = {'maj': '', 'paroisses': {}}
 age = time.time() - (datetime.datetime.fromisoformat(ancien['maj']).timestamp() if ancien.get('maj') else 0)
-VERSION_SV = 3  # à augmenter quand la recherche change : force une nouvelle recherche
+VERSION_SV = 4  # à augmenter quand la recherche change : force une nouvelle recherche
 if age > 12 * 3600 or os.environ.get('FORCER_SAINTS') or ancien.get('v') != VERSION_SV:
     nouveau = {'maj': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'v': VERSION_SV, 'paroisses': {}}
     an = datetime.date.today().year
@@ -102,12 +102,21 @@ if age > 12 * 3600 or os.environ.get('FORCER_SAINTS') or ancien.get('v') != VERS
             requetes = list(dict.fromkeys(mots + ['fete ' + mots[0], 'fête saint ' + mots[0], 'commemoration ' + mots[0]] + [mots[0] + ' ' + str(y) for y in range(an, an - 4, -1)])) if mots else []
             for mot in requetes:
                 try:
+                    time.sleep(0.4)
                     for v in chercher(src['handle'], mot):
                         t = re.sub(r'(e|é)glise[^-|/:(]*', ' ', sans_accents(v['titre']))
                         if v['id'] in vus or not video_du_saint(v['titre'], mots): continue
                         vus.add(v['id']); trouves.append(v)
                 except Exception as e: print('saint', cle, sk, mot, e, file=sys.stderr)
-            trouves.sort(key=lambda v: v.get('date') or '', reverse=True)
+            # on garde aussi les vidéos trouvées aux passages précédents (la recherche YouTube varie d'une fois à l'autre)
+            for v in ancien.get('paroisses', {}).get(cle, {}).get(sk, []):
+                if v['id'] not in vus and video_du_saint(v['titre'], mots): vus.add(v['id']); trouves.append(v)
+            titres = set(); uniques = []
+            for v in sorted(trouves, key=lambda v: v.get('date') or '', reverse=True):
+                k = (sans_accents(v['titre']).strip(), (v.get('date') or '')[:10])
+                if k in titres: continue
+                titres.add(k); uniques.append(v)
+            trouves = uniques
             if trouves: res[sk] = trouves[:3]
             else:
                 vieux = [v for v in ancien.get('paroisses', {}).get(cle, {}).get(sk, []) if video_du_saint(v['titre'], mots)]
