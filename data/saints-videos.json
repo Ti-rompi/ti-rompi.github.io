@@ -1,5 +1,6 @@
 {
- "maj": "2026-12-03T07:07:05+00:00",
+ "maj": "2026-12-03T13:55:30+00:00",
+ "v": 2,
  "paroisses": {
   "p0": {
    "vierge": [
@@ -23,36 +24,36 @@
   "p1": {
    "vierge": [
     {
-     "id": "3kpmUGXnnD8",
-     "titre": "Glorification de la Vierge Marie - 21/08/2026",
-     "date": "2026-08-21T12:00:00+00:00"
+     "id": "VZXHs_c0TFA",
+     "titre": "Divine Liturgie à l’occasion de la Fête de l’Assomption - 22/08/2024",
+     "date": "2024-08-22T12:00:00+00:00"
     },
     {
-     "id": "5PDHnApJH5Q",
-     "titre": "Glorification de la Vierge Marie - 17/08/2026",
-     "date": "2026-08-17T12:00:00+00:00"
+     "id": "hROtcpH4H5c",
+     "titre": "Messe de la fête de la sainte vierge Marie",
+     "date": null
     },
     {
-     "id": "2RnDhk3bB0c",
-     "titre": "Glorification de la Vierge - 08/08/2026",
-     "date": "2026-08-08T12:00:00+00:00"
+     "id": "WQ2JblKVENQ",
+     "titre": "Divine Liturgie de la fête de l’Assomption - 22/08/026",
+     "date": null
     }
    ],
    "marc": [
     {
-     "id": "HpQwPAwQLrQ",
-     "titre": "Divine liturgie du samedi en présence de Mgr Anba Yolios et Mgr Anba Marc - 18/04/2024",
-     "date": "2024-04-18T12:00:00+00:00"
+     "id": "rEFw0hmm0lI",
+     "titre": "Divine Liturgie du Vendredi à l’occasion de la fête de Saint Marc - 08/05/2026",
+     "date": "2026-05-08T12:00:00+00:00"
     },
     {
-     "id": "-j8WgvCFdCk",
-     "titre": "Liturgie de la Nativité célébrée par Anba Marc (6 janvier 2016)",
-     "date": "2016-01-06T12:00:00+00:00"
+     "id": "fUt_kqhXZGk",
+     "titre": "Office de l’encens du soir à l’occasion de la fête de Saint Marc - 07/05/2026",
+     "date": "2026-05-07T12:00:00+00:00"
     },
     {
-     "id": "BiK2ze9bbKI",
-     "titre": "1ère Divine Liturgie célébrée par Mgr Anba Marc (14 juin 2015)",
-     "date": "2015-06-14T12:00:00+00:00"
+     "id": "yhOgTMumOI4",
+     "titre": "Office de l’encens du Soir à l’occasion de la fête de Saint Marc l’Évangéliste - 07/05/2025",
+     "date": "2025-05-07T12:00:00+00:00"
     }
    ]
   },
@@ -102,9 +103,14 @@
      "date": "2026-06-18T12:00:00+00:00"
     },
     {
-     "id": "PmVRnrIdiCw",
-     "titre": "Office de l’encens du soir à l’occasion de la fête de l’Archange Michel - 20/11/26",
-     "date": null
+     "id": "8a1gCom8Hh4",
+     "titre": "Divine Liturgie du Samedi de la Commémoration du L’Archange Michel -19/07/2025",
+     "date": "2025-07-19T12:00:00+00:00"
+    },
+    {
+     "id": "mwOky1lE74g",
+     "titre": "Office de L’encens du soir de la Commémoration de L’archange Michel -18/07/2025",
+     "date": "2025-07-18T12:00:00+00:00"
     }
    ],
    "georges": [
@@ -114,14 +120,14 @@
      "date": "2026-11-15T12:00:00+00:00"
     },
     {
+     "id": "w61ZP8Rv1Jw",
+     "titre": "Divine Liturgie de la Fête de Saint Georges -01/05/2026",
+     "date": "2026-05-01T12:00:00+00:00"
+    },
+    {
      "id": "erR66vVLSbs",
      "titre": "Veillée de la fête de Saint Georges - 30/04/2026",
      "date": "2026-04-30T12:00:00+00:00"
-    },
-    {
-     "id": "3XxCrJr0BnU",
-     "titre": "Vêpres de saint Georges - 27/04/2026",
-     "date": "2026-04-27T12:00:00+00:00"
     }
    ]
   },
@@ -133,31 +139,31 @@
      "date": "2026-11-23T12:00:00+00:00"
     },
     {
-     "id": "SyS0Cu6IrdM",
-     "titre": "Office de l’encens du Soir de Saint Mina - 23/11/2025",
-     "date": "2025-11-23T12:00:00+00:00"
-    },
-    {
      "id": "gWvVgqgh8CI",
      "titre": "Divine Liturgie du dimanche - Fête de Saint Mina - 24/11/2024",
      "date": "2024-11-24T12:00:00+00:00"
+    },
+    {
+     "id": "PngbMP0CrZ0",
+     "titre": "Divine Liturgie à l’occasion de la  Fête de Saint-Mina - 25/10/2023",
+     "date": "2023-10-25T12:00:00+00:00"
     }
    ],
    "mercure": [
     {
+     "id": "8xz45osTDqU",
+     "titre": "Office de l'encens du soir de la fête de St Mercure - 02/12/2024",
+     "date": "2024-12-02T12:00:00+00:00"
+    },
+    {
+     "id": "HcXCJRXhCfM",
+     "titre": "Divine Liturgie à l'occasion de la Fête du Martyr de Saint Mercure -04/12/2021",
+     "date": "2021-12-04T12:00:00+00:00"
+    },
+    {
      "id": "PsEiJFPMALo",
      "titre": "Office de L'encens du soir - Fête du Martyr de Saint Mercure -03/12/2021",
      "date": "2021-12-03T12:00:00+00:00"
-    },
-    {
-     "id": "8y2WyGXncj0",
-     "titre": "Office de l'encens du soir de la fête de Saint Mercure aux deux épées",
-     "date": null
-    },
-    {
-     "id": "JiDJ3jOVB8I",
-     "titre": "Divine liturgie du Dimanche 15 août paroisse St Mina St Mercure",
-     "date": null
     }
    ],
    "kyrillos": [
@@ -198,19 +204,19 @@
    ],
    "samuel": [
     {
+     "id": "bFZqoc2U5yo",
+     "titre": "Messe de la Fête de Saint Samuel Le Confesseur, En présence de son Éminence Anba Marc, 17/12/2024",
+     "date": "2024-12-17T12:00:00+00:00"
+    },
+    {
+     "id": "yhzNCv50mV0",
+     "titre": "Tasbeha veille de la fête de Saint Samuel le Confesseur - Lundi 16 Décembre 2024",
+     "date": "2024-12-16T12:00:00+00:00"
+    },
+    {
      "id": "h7ndQIc3HGw",
      "titre": "Sermon d'Anba Marc à l'occasion des Vêpres de la Fête de Saint Samuel  (17 Décembre 2023)",
      "date": "2023-12-17T12:00:00+00:00"
-    },
-    {
-     "id": "n9XiPecMKwg",
-     "titre": "Messe de la fête de Saint Samuel le Confesseur - En présence de son éminence Anba Marc - 17/12/24",
-     "date": null
-    },
-    {
-     "id": "Y0DjG9BnCSI",
-     "titre": "Divine Liturgie de la fête de Saint Samuel Le Confesseur avec son éminence Anba Marc",
-     "date": null
     }
    ]
   },
@@ -227,19 +233,19 @@
   "p15": {
    "vierge": [
     {
-     "id": "w_WQ6FyPLTw",
-     "titre": "Vêpres et glorification de la vierge Marie 12.08.2023",
-     "date": "2023-08-12T12:00:00+00:00"
+     "id": "O0sLUhQK_Xo",
+     "titre": "Vêpres et louanges fête de la ste Vierge Marie",
+     "date": null
     },
     {
-     "id": "01CIsHnGFUY",
-     "titre": "Glorification de la vierge du lundi 15/08/2022",
-     "date": "2022-08-15T12:00:00+00:00"
+     "id": "ZILrdKdI8iQ",
+     "titre": "Messe du dimanche : fête de la Ste vierge Marie",
+     "date": null
     },
     {
-     "id": "_kaniWkYG4I",
-     "titre": "Glorification de la Vierge du mardi 9/08/2022",
-     "date": "2022-08-09T12:00:00+00:00"
+     "id": "Xw69Br8Z030",
+     "titre": "Messe القداس الإلهي – Fête de L’Assomption",
+     "date": null
     }
    ]
   }

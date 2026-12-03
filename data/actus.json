@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-03T07:07:01+00:00",
+ "maj": "2026-12-03T13:55:23+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -827,6 +827,11 @@
    "id": "UC8xFvVNh36k8e4rfV5NCYhA",
    "videos": [
     {
+     "id": "rBUnPB9DwUQ",
+     "titre": "Pourquoi jeûner avant Noël ?",
+     "date": "2026-12-03T08:06:35+00:00"
+    },
+    {
      "id": "cQufg27s2Kc",
      "titre": "Messe du dimanche",
      "date": "2026-11-29T21:51:57+00:00"
@@ -895,11 +900,6 @@
      "id": "nxJhP-tQSnM",
      "titre": "Messe à l’abbaye de Saint Maurice",
      "date": "2026-10-03T21:39:31+00:00"
-    },
-    {
-     "id": "UIbmvE5C1v4",
-     "titre": "Messe du dimanche",
-     "date": "2026-09-27T10:18:07+00:00"
     }
    ]
   }
