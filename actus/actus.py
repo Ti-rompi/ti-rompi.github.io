@@ -77,8 +77,10 @@ def chercher(handle, mot):
 try: ancien = json.load(open(FICH_SV, encoding='utf-8'))
 except Exception: ancien = {'maj': '', 'paroisses': {}}
 age = time.time() - (datetime.datetime.fromisoformat(ancien['maj']).timestamp() if ancien.get('maj') else 0)
-if age > 12 * 3600 or os.environ.get('FORCER_SAINTS'):
-    nouveau = {'maj': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'paroisses': {}}
+VERSION_SV = 2  # à augmenter quand la recherche change : force une nouvelle recherche
+if age > 12 * 3600 or os.environ.get('FORCER_SAINTS') or ancien.get('v') != VERSION_SV:
+    nouveau = {'maj': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'v': VERSION_SV, 'paroisses': {}}
+    an = datetime.date.today().year
     for cle, src in SOURCES.items():
         if not cle.startswith('p') or not src.get('saints'): continue
         res = {}
@@ -86,11 +88,14 @@ if age > 12 * 3600 or os.environ.get('FORCER_SAINTS'):
             mots = SAINTS.get(sk, {}).get('mots', [])
             vus, trouves = set(), []
             for v in src.get('manuel', {}).get(sk, []): vus.add(v['id']); trouves.append(v)
-            for mot in mots[:3]:
+            requetes = list(dict.fromkeys(mots + ['fete ' + mots[0], 'fête saint ' + mots[0], 'commemoration ' + mots[0]] + [mots[0] + ' ' + str(y) for y in range(an, an - 4, -1)])) if mots else []
+            for mot in requetes:
                 try:
                     for v in chercher(src['handle'], mot):
                         t = re.sub(r'(e|é)glise[^-|/:(]*', ' ', sans_accents(v['titre']))
                         if re.search(r'mariage|bapteme|funerailles|fiancailles|chorale|nouvel an', t): continue
+                        # seulement les vidéos de la fête ou de la commémoration du saint
+                        if not re.search(r'fete|commemoration|feast|tamgid|عيد|تذكار|تمجيد|نياحة|استشهاد', t): continue
                         if v['id'] in vus or not any(re.search(r'(?<!abouna )(?<!pere )(?<!father )' + re.escape(sans_accents(w)), t) for w in mots): continue
                         vus.add(v['id']); trouves.append(v)
                 except Exception as e: print('saint', cle, sk, mot, e, file=sys.stderr)
@@ -99,5 +104,5 @@ if age > 12 * 3600 or os.environ.get('FORCER_SAINTS'):
             elif ancien.get('paroisses', {}).get(cle, {}).get(sk): res[sk] = ancien['paroisses'][cle][sk]
             print(cle, sk, len(trouves), 'vidéos')
         nouveau['paroisses'][cle] = res
-    if nouveau['paroisses'] != ancien.get('paroisses'):
+    if nouveau['paroisses'] != ancien.get('paroisses') or ancien.get('v') != VERSION_SV:
         json.dump(nouveau, open(FICH_SV, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

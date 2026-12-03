@@ -185,7 +185,16 @@ window.PAROISSES=[
     "titreAr": "القداس الإلهي",
     "fete": "De la fête de saint Mina à celle de saint Mercure"
    }
-  ]
+  ],
+  "videos_manuelles": {
+   "mercure": [
+    {
+     "id": "8xz45osTDqU",
+     "titre": "Office de l'encens du soir de la fête de St Mercure - 02/12/2024",
+     "date": "2024-12-02T12:00:00+00:00"
+    }
+   ]
+  }
  },
  {
   "region": "Île-de-France",
