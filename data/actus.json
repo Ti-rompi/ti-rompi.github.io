@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-04T06:50:22+00:00",
+ "maj": "2026-12-04T16:57:07+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,14 +7,14 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
-     "id": "kSBL3LYMoHc",
-     "titre": "Louange de minuit du Vendredi - 03/12/2026",
-     "date": "2026-12-04T06:25:54+00:00"
-    },
-    {
      "id": "7kWvrJbyK-k",
      "titre": "Louange de minuit du Vendredi - 03/12/2026",
-     "date": "2026-12-03T19:25:54+00:00"
+     "date": "2026-12-04T08:30:41+00:00"
+    },
+    {
+     "id": "kSBL3LYMoHc",
+     "titre": "Évangile et Sermon du Vendredi - 04/12/2026",
+     "date": "2026-12-04T06:25:54+00:00"
     },
     {
      "id": "_pm-iGId8_A",
@@ -499,14 +499,14 @@
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
     {
+     "id": "iWWjoUHYupM",
+     "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/2026",
+     "date": "2026-12-04T07:19:48+00:00"
+    },
+    {
      "id": "4yzrBDbQuyw",
      "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/26",
      "date": "2026-12-03T19:21:26+00:00"
-    },
-    {
-     "id": "iWWjoUHYupM",
-     "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/2026",
-     "date": "2026-12-03T17:51:21+00:00"
     },
     {
      "id": "MEiN7IzNh1s",
@@ -827,6 +827,11 @@
    "id": "UC8xFvVNh36k8e4rfV5NCYhA",
    "videos": [
     {
+     "id": "qhyCcEVfMq0",
+     "titre": "Messe du dimanche",
+     "date": "2026-12-04T11:07:18+00:00"
+    },
+    {
      "id": "rBUnPB9DwUQ",
      "titre": "Pourquoi jeûner avant Noël ?",
      "date": "2026-12-03T08:06:35+00:00"
@@ -895,11 +900,6 @@
      "id": "2dRvDw47me8",
      "titre": "Messe du dimanche",
      "date": "2026-10-04T21:26:51+00:00"
-    },
-    {
-     "id": "nxJhP-tQSnM",
-     "titre": "Messe à l’abbaye de Saint Maurice",
-     "date": "2026-10-03T21:39:31+00:00"
     }
    ]
   }
