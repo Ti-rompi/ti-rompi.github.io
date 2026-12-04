@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-03T13:59:25+00:00",
+ "maj": "2026-12-04T06:50:27+00:00",
  "v": 4,
  "paroisses": {
   "p0": {
@@ -151,19 +151,19 @@
    ],
    "mercure": [
     {
+     "id": "MEiN7IzNh1s",
+     "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/2026",
+     "date": "2026-12-03T12:00:00+00:00"
+    },
+    {
+     "id": "4yzrBDbQuyw",
+     "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/26",
+     "date": "2026-12-03T12:00:00+00:00"
+    },
+    {
      "id": "8xz45osTDqU",
      "titre": "Office de l'encens du soir de la fête de St Mercure - 02/12/2024",
      "date": "2024-12-02T12:00:00+00:00"
-    },
-    {
-     "id": "HcXCJRXhCfM",
-     "titre": "Divine Liturgie à l'occasion de la Fête du Martyr de Saint Mercure -04/12/2021",
-     "date": "2021-12-04T12:00:00+00:00"
-    },
-    {
-     "id": "PsEiJFPMALo",
-     "titre": "Office de L'encens du soir - Fête du Martyr de Saint Mercure -03/12/2021",
-     "date": "2021-12-03T12:00:00+00:00"
     }
    ],
    "kyrillos": [

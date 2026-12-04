@@ -1,11 +1,21 @@
 {
- "maj": "2026-12-03T13:59:20+00:00",
+ "maj": "2026-12-04T06:50:22+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "kSBL3LYMoHc",
+     "titre": "Louange de minuit du Vendredi - 03/12/2026",
+     "date": "2026-12-04T06:25:54+00:00"
+    },
+    {
+     "id": "7kWvrJbyK-k",
+     "titre": "Louange de minuit du Vendredi - 03/12/2026",
+     "date": "2026-12-03T19:25:54+00:00"
+    },
     {
      "id": "_pm-iGId8_A",
      "titre": "Louange de Minuit du Jeudi - 02/12/2026",
@@ -70,16 +80,6 @@
      "id": "o4ToS3X-Tds",
      "titre": "Divine Liturgie  du Dimanche - 22/11/2026",
      "date": "2026-11-22T22:21:11+00:00"
-    },
-    {
-     "id": "W6i6lYW2VVE",
-     "titre": "Louange de minuit du Dimanche - 21/11/2026",
-     "date": "2026-11-22T07:01:27+00:00"
-    },
-    {
-     "id": "-G7m3yGqEUs",
-     "titre": "Divine liturgie du Samedi - 21/11/2026",
-     "date": "2026-11-21T22:12:47+00:00"
     }
    ]
   },
@@ -499,6 +499,21 @@
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
     {
+     "id": "4yzrBDbQuyw",
+     "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/26",
+     "date": "2026-12-03T19:21:26+00:00"
+    },
+    {
+     "id": "iWWjoUHYupM",
+     "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/2026",
+     "date": "2026-12-03T17:51:21+00:00"
+    },
+    {
+     "id": "MEiN7IzNh1s",
+     "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/2026",
+     "date": "2026-12-03T17:52:30+00:00"
+    },
+    {
      "id": "pwhI00WASio",
      "titre": "Divine Liturgie du Dimanche - 29/11/2026",
      "date": "2026-11-29T21:31:47+00:00"
@@ -557,21 +572,6 @@
      "id": "GalONWNEMLg",
      "titre": "Divine Liturgie du Samedi - 24/10/2026",
      "date": "2026-10-24T22:52:27+00:00"
-    },
-    {
-     "id": "sxp75gXu1YE",
-     "titre": "Divine Liturgie du Dimanche - 18/10/2026",
-     "date": "2026-10-18T20:57:37+00:00"
-    },
-    {
-     "id": "zxJ2vdF6UzU",
-     "titre": "Divine Liturgie du Dimanche - 18/10/2026",
-     "date": "2026-10-18T19:41:26+00:00"
-    },
-    {
-     "id": "fKdvpeQIuBg",
-     "titre": "Divine Liturgie du samedi - 17/10/2026",
-     "date": "2026-10-17T20:47:18+00:00"
     }
    ]
   },
