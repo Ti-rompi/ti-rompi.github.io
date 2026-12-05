@@ -1,11 +1,16 @@
 {
- "maj": "2026-12-05T10:38:14+00:00",
+ "maj": "2026-12-05T20:25:04+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "-ljnRy7KVuU",
+     "titre": "Louange de minuit du Dimanche -05/12/2026",
+     "date": "2026-12-05T16:13:23+00:00"
+    },
     {
      "id": "IQsDqzNzTJQ",
      "titre": "Divine liturgie du Samedi en présence de Mgr Anba Marc - 05/12/2026",
@@ -75,11 +80,6 @@
      "id": "jpit0JrtBHQ",
      "titre": "Divine liturgie à l’occasion de l’ordination de diacres - 25/11/2026",
      "date": "2026-11-25T21:48:32+00:00"
-    },
-    {
-     "id": "INW2rZyvBqU",
-     "titre": "Louange de minuit du mercredi - 24/11/2026",
-     "date": "2026-11-25T07:14:04+00:00"
     }
    ]
   },
