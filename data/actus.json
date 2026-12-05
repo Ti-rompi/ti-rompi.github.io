@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-05T00:54:43+00:00",
+ "maj": "2026-12-05T10:38:14+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,9 +7,14 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
+     "id": "IQsDqzNzTJQ",
+     "titre": "Divine liturgie du Samedi en présence de Mgr Anba Marc - 05/12/2026",
+     "date": "2026-12-05T07:31:44+00:00"
+    },
+    {
      "id": "eldPcpILxdw",
      "titre": "Louange de minuit du samedi - 04/12/2026",
-     "date": "2026-12-04T17:59:58+00:00"
+     "date": "2026-12-05T07:10:21+00:00"
     },
     {
      "id": "7kWvrJbyK-k",
@@ -75,11 +80,6 @@
      "id": "INW2rZyvBqU",
      "titre": "Louange de minuit du mercredi - 24/11/2026",
      "date": "2026-11-25T07:14:04+00:00"
-    },
-    {
-     "id": "XKrosmpNu6Y",
-     "titre": "Louange de minuit du mardi - 23/11/2026",
-     "date": "2026-11-24T07:18:50+00:00"
     }
    ]
   },
@@ -417,6 +417,11 @@
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
     {
+     "id": "L8FFwbFMJCI",
+     "titre": "Divine liturgie du Samedi - 05/12/2026",
+     "date": "2026-12-05T07:43:18+00:00"
+    },
+    {
      "id": "YNmAUTBPZDA",
      "titre": "Divine Liturgie du Dimanche - 29/11/2026",
      "date": "2026-11-29T21:09:46+00:00"
@@ -485,11 +490,6 @@
      "id": "SbT9hm2CRw8",
      "titre": "Divine liturgie du Samedi - 24/10/2026",
      "date": "2026-10-24T20:42:55+00:00"
-    },
-    {
-     "id": "sJnnhobuekg",
-     "titre": "Divine Liturgie du Samedi - 17/10/2026",
-     "date": "2026-10-17T20:38:53+00:00"
     }
    ]
   },
@@ -498,6 +498,11 @@
    "handle": "@stminastmercure",
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
+    {
+     "id": "diY55OuU2hU",
+     "titre": "Divine Liturgie du Samedi - 05/12/2026",
+     "date": "2026-12-05T07:50:53+00:00"
+    },
     {
      "id": "iWWjoUHYupM",
      "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/2026",
@@ -567,11 +572,6 @@
      "id": "rc5OcZfFWRU",
      "titre": "Divine Liturgie du Dimanche - 25/10/2026",
      "date": "2026-10-25T21:55:36+00:00"
-    },
-    {
-     "id": "GalONWNEMLg",
-     "titre": "Divine Liturgie du Samedi - 24/10/2026",
-     "date": "2026-10-24T22:52:27+00:00"
     }
    ]
   },
@@ -580,6 +580,11 @@
    "handle": "@eglisesaintmoisesaintsamue7022",
    "id": "UCdFBVoz6qLAs_nozGkL2wtQ",
    "videos": [
+    {
+     "id": "0njMUEofAT8",
+     "titre": "Sermon du Samedi 5 Décembre 2026",
+     "date": "2026-12-05T08:28:48+00:00"
+    },
     {
      "id": "f6SJjGvKZjE",
      "titre": "Divine Liturgie du Dimanche 29 Novembre 2026 en présence de Anba Marc",
@@ -649,11 +654,6 @@
      "id": "KVAltg8JvNA",
      "titre": "Sermon du Dimanche 18 Octobre 2026",
      "date": "2026-10-18T20:26:48+00:00"
-    },
-    {
-     "id": "vSdi-QqxRpY",
-     "titre": "Sermon du Samedi 17 Octobre 2026",
-     "date": "2026-10-17T07:30:51+00:00"
     }
    ]
   },
