@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-06T13:23:56+00:00",
+ "maj": "2026-12-06T21:49:34+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -171,14 +171,14 @@
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
     {
+     "id": "2CPQK2RUCGg",
+     "titre": "Divine Liturgie du Dimanche - 06/12/2026",
+     "date": "2026-12-06T21:13:26+00:00"
+    },
+    {
      "id": "Vlnx5VVvto0",
      "titre": "Divine Liturgie du Dimanche - 06/12/2026",
      "date": "2026-12-06T09:07:13+00:00"
-    },
-    {
-     "id": "2CPQK2RUCGg",
-     "titre": "Divine Liturgie du Dimanche - 06/12/2026",
-     "date": "2026-12-06T08:07:07+00:00"
     },
     {
      "id": "BajLaBlY6eg",
@@ -419,7 +419,7 @@
     {
      "id": "2k8nERFcqb0",
      "titre": "Divine Liturgie du Dimanche - 06/12/2026",
-     "date": "2026-12-06T06:51:34+00:00"
+     "date": "2026-12-06T21:08:54+00:00"
     },
     {
      "id": "L8FFwbFMJCI",
