@@ -740,7 +740,7 @@ function vueReglages() {
       ${S.confirmerEffacer ? `<div class="ligne-reglage"><span><b>${L.effacer} ?</b></span><span class="seg"><button data-a="effacerTout" class="danger">${L.confirmerEffacer}</button><button data-a="annulerEffacer">${L.annulerEffacer}</button></span></div>`
         : `<button class="ligne-reglage lien-ligne" data-a="demanderEffacer"><span><b>${L.effacer}</b><small>${L.effacerSub}</small></span>${fleche('next')}</button>`}
     </div>
-    <h3 class="sous-titre">${g.apropos}</h3><div class="groupe"><button class="ligne-reglage lien-ligne marque" data-a="ouvrir" data-v="nouveautes"><img src="${window.LOGO || ''}" alt="" width="34" height="48" style="object-fit:contain"><span><b class="copte-titre" lang="cop">}rompi</b><small>Ti rompi · ${AR() ? 'الإصدار' : 'Version'} ${n(VER.version)}${VER.maj ? ' · ' + (AR() ? 'حُدّث في ' : 'mise à jour le ') + VER.maj : ''}</small><small class="or">${AR() ? 'ما الجديد' : 'Voir les nouveautés'}</small></span>${fleche('next')}</button></div>
+    <h3 class="sous-titre">${g.apropos}</h3><div class="groupe"><button class="ligne-reglage lien-ligne marque" data-a="ouvrir" data-v="nouveautes"><img src="${window.LOGO || ''}" alt="" width="48" height="48"><span><b class="copte-titre" lang="cop">}rompi</b><small>Ti rompi · ${AR() ? 'الإصدار' : 'Version'} ${n(VER.version)}${VER.maj ? ' · ' + (AR() ? 'حُدّث في ' : 'mise à jour le ') + VER.maj : ''}</small><small class="or">${AR() ? 'ما الجديد' : 'Voir les nouveautés'}</small></span>${fleche('next')}</button></div>
   </div>`;
 }
 
