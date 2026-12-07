@@ -332,7 +332,7 @@ function vueJour() {
     </section>
     ${carteOffices(sel)}
     ${carteCommemo(sel)}
-    ${patronsDu(sel).map((pt) => { const ic = iconeSaint(pt.nom), ch = PAR[P.paroisse.idx]; return `<section class="carte carte-patron">${ic ? `<img class="icone-saint" src="${ic}" alt="${t('iconeDe')} ${esc(pt.nom)}">` : ''}<span><small class="etiquette">${t('fetePatronale')}</small><b class="serif">${esc(pt.nom)}</b><small class="mut">${esc(ch.nom.replace(/^Paroisse (de la |de |)/, ''))}</small></span></section>`; }).join('')}
+    ${(() => { const c = jdnVersCopte(sel), m = P.paroisse.idx; return tousPatrons().filter((pt) => pt.mois === c.mois && pt.jour === c.jour).sort((x, y) => y.paroisses.includes(m) - x.paroisses.includes(m)).map((pt) => { const ic = iconeSaint(pt.nom); return `<button class="carte carte-patron" data-a="ouvrirSaint" data-n="${esc(pt.nom)}">${ic ? `<img class="icone-saint" src="${ic}" alt="${t('iconeDe')} ${esc(pt.nom)}">` : ''}<span><small class="etiquette">${t('fetePatronale')}${enSemaineSainte(sel) ? ' · ' + NON_CELEBRE() : ''}</small><b class="serif">${esc(pt.nom)}</b><small class="mut">${pt.paroisses.map(nomCourtParoisse).map(esc).join(' · ')}</small><span class="lien">${AR() ? 'الذكصولوجية والمردات والفيديوهات' : 'Axios, répons, doxologie, vidéos'} ${fleche('next')}</span></span></button>`; }).join(''); })()}
     ${ritesDuJour(sel).map((r) => `<button class="carte carte-rite" data-a="ouvrirRite" data-v="${r.id}">${iconeRite(r.id) ? `<img class="icone-saint icone-rite" src="${iconeRite(r.id)}" alt="">` : `<i class="barre" style="background:${r.color}"></i>`}<span><small class="etiquette">${t('riteDuJour')} · ${t('serviceDiacre')}</small><b class="serif">${esc(AR() ? (nomAr(RITE_EVT[r.id]) || r.nom) : r.nom)}</b><span class="lien">${t('lireRite')} ${fleche('next')}</span></span></button>`).join('')}
     ${syn}
     <section class="carte"><div class="carte-tete"><h2>${t('mesEvenements')}</h2></div>${listeEvts}</section>
@@ -723,7 +723,8 @@ function vueReglages() {
       <div class="ligne-reglage"><span><b>${L.ville}</b><small>${L.villeSub}</small></span><select class="petit-select" data-c="ville" aria-label="${L.ville}">${villes.map(([k, v]) => `<option value="${k}"${r.ville === k ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
     </div>
     <h3 class="sous-titre">${g.paroisse}</h3><div class="groupe">
-      <button class="ligne-reglage lien-ligne" data-a="ouvrir" data-v="paroisse"><span><b>${L.paroisse}</b><small>${ch ? esc(ch.nom.replace(/^Paroisse (de la |de |)/, '')) : t('choisirParoisse')}</small></span>${fleche('next')}</button></div>
+      <button class="ligne-reglage lien-ligne" data-a="ouvrir" data-v="paroisse"><span><b>${L.paroisse}</b><small>${ch ? esc(ch.nom.replace(/^Paroisse (de la |de |)/, '')) : t('choisirParoisse')}</small></span>${fleche('next')}</button>
+      <button class="ligne-reglage lien-ligne" data-a="ouvrir" data-v="saints"><span><b>${AR() ? 'شفعاء كنائس الإيبارشية' : 'Saints patrons du diocèse'}</b><small>${AR() ? 'الذكصولوجيات والمردات والسير والفيديوهات' : 'Axios, répons, doxologies, histoires, vidéos'}</small></span>${fleche('next')}</button></div>
     <h3 class="sous-titre">${g.calques}</h3><div class="groupe">
       ${interrupteur('cal-jeunes', r.calques.jeunes, L.jeunes, L.jeunesSub)}${interrupteur('cal-careme', r.calques.careme, L.careme, L.caremeSub)}
       ${interrupteur('cal-mv', r.calques.mv, L.mv)}${interrupteur('cal-fetes', r.calques.fetes, L.fetes)}
@@ -801,27 +802,54 @@ const CLES_SAINTS = [[/vierge|marie|notre/i, 'vierge'], [/rapha/i, 'raphael'], [
 const cleSaint = (nom) => (CLES_SAINTS.find(([re]) => re.test(nom || '')) || [])[1];
 let SV = null, svEtat = 'rien';
 function chargerSV() { if (svEtat !== 'rien') return; svEtat = 'chargement'; fetch('data/saints-videos.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : Promise.reject()).then((d) => { SV = d; svEtat = 'ok'; if (S.vue === 'saint') rendre(); }).catch(() => { svEtat = 'erreur'; }); }
-function videosSaint(cle) {
-  const pk = 'p' + P.paroisse.idx, par = PAR[P.paroisse.idx] || {};
-  let l = (SV && SV.paroisses && SV.paroisses[pk] && SV.paroisses[pk][cle]) || [];
-  if (!l.length && par.videos_manuelles && par.videos_manuelles[cle]) l = par.videos_manuelles[cle];
-  return l.slice(0, 3);
+// Tous les saints patrons du diocèse (Genève seulement si c'est la paroisse choisie), chacun avec ses paroisses
+function tousPatrons() {
+  const m = new Map();
+  PAR.forEach((p, i) => {
+    if (p.horsDiocese && i !== P.paroisse.idx) return;
+    patronsDe(i).forEach((pt) => {
+      const k = cleSaint(pt.nom) || pt.nom;
+      if (!m.has(k)) m.set(k, { ...pt, cle: cleSaint(pt.nom), paroisses: [] });
+      m.get(k).paroisses.push(i);
+    });
+  });
+  const auj = aujCivil();
+  return [...m.values()].sort((x, y) => prochaineDate(x, auj) - prochaineDate(y, auj));
+}
+// Nom court d'une paroisse : sa ville (cathédrale et monastère précisés)
+const nomCourtParoisse = (i) => { const p = PAR[i]; if (!p) return ''; const m = (p.adresse || '').match(/\d{4,5}\s+(.+)$/); const v = m ? m[1].trim() : p.nom; return /^Cathédrale/.test(p.nom) ? (AR() ? 'الكاتدرائية' : 'Cathédrale') + ' · ' + v : /^Monastère/.test(p.nom) ? (AR() ? 'الدير' : 'Monastère') + ' · ' + v : v; };
+// Vidéos d'un saint : toutes les paroisses qui l'ont pour patron, les 3 plus récentes
+function videosSaint(cle, paroisses) {
+  const l = [], vus = new Set();
+  (paroisses || []).forEach((i) => {
+    const par = PAR[i] || {}, sv = (SV && SV.paroisses && SV.paroisses['p' + i] && SV.paroisses['p' + i][cle]) || [];
+    [...sv, ...((par.videos_manuelles || {})[cle] || [])].forEach((v) => { if (!vus.has(v.id)) { vus.add(v.id); l.push({ ...v, par: i }); } });
+  });
+  return l.sort((x, y) => (y.date || '').localeCompare(x.date || '')).slice(0, 3);
+}
+// Liste de tous les saints patrons du diocèse
+function vueSaints() {
+  const auj = aujCivil();
+  const l = tousPatrons().map((pt) => { const ic = iconeSaint(pt.nom), j = prochaineDate(pt, auj);
+    return `<button class="ligne-saint" data-a="ouvrirSaint" data-n="${esc(pt.nom)}"><span class="saint-rond${ic ? '' : ' sans-icone'}">${ic ? `<img src="${ic}" alt="">` : `<span aria-hidden="true">✝</span>`}</span><span class="ls-txt"><b class="serif">${esc(pt.nom)}</b><small class="mut">${n(pt.jour)} ${nomMoisC(pt.mois)} · ${maj(fGreg(j, false))}</small><small class="mut">${pt.paroisses.map(nomCourtParoisse).map(esc).join(' · ')}</small></span>${fleche('next')}</button>`; }).join('');
+  return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'شفعاء كنائس الإيبارشية' : 'Saints patrons du diocèse'}</h1></header>
+  <div class="contenu liste-saints">${l}</div>${fab()}`;
 }
 function vueSaint() {
   chargerSV();
-  const pt = P.paroisse.patrons[S.saint] || P.paroisse.patrons[0]; if (!pt) return vueParoisse();
+  const tous = tousPatrons(), pt = tous.find((x) => x.nom === S.saintNom) || tous.find((x) => cleSaint(x.nom) && cleSaint(x.nom) === cleSaint(S.saintNom)); if (!pt) return vueSaints();
   const cle = cleSaint(pt.nom), D = (window.SAINTS || {})[cle] || {}, auj = aujCivil(), j = prochaineDate(pt, auj), g = jdnVersGreg(j);
   const ic = iconeSaint(pt.nom), hs = enSemaineSainte(j), dans = j - auj;
   const secs = [D.axios ? ['axios', 'Axios'] : null, (D.repons || []).length ? ['rep', AR() ? 'المردات' : 'Répons'] : null, D.dox && D.dox.length ? ['dox', AR() ? 'الذكصولوجية' : 'Doxologie'] : null, D.resume ? ['hist', AR() ? 'السيرة' : 'Histoire'] : null, ['vid', AR() ? 'فيديوهات' : 'Vidéos']].filter(Boolean);
   const strophes = (l) => l.map((x) => `<div class="str"><p class="copte" lang="cop" dir="ltr">${esc(x.c).replace(/@/g, '@<br>')}</p>${AR() && x.a ? `<p class="fr ar" dir="rtl" lang="ar">${esc(x.a)}</p>` : `<p class="fr">${esc(x.f)}</p>`}</div>`).join('');
   const dox = (D.dox || []).map((d, i) => `<details class="carte dox"${i === 0 ? ' open' : ''}><summary><b>${esc(D.dox.length > 1 ? d.titre.replace(/^Saint\w* |^L[ae]s? |^L’/i, '').replace(/^./, (c) => c.toUpperCase()) : (AR() ? 'الذكصولوجية' : 'Doxologie'))}</b><small class="mut">${n(d.strophes.length)} ${AR() ? 'مقاطع' : 'strophes'}</small></summary>${strophes(d.strophes)}<small class="mut src">${AR() ? 'الإبصلمودية السنوية' : 'Psalmodie annuelle'}</small></details>`).join('');
-  const vids = videosSaint(cle);
-  const vidsHtml = vids.length ? vids.map((v) => `<a class="carte-video" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><span class="miniature"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="" loading="lazy"></span><span class="video-txt"><b>${esc(v.titre)}</b>${v.date ? `<small><i class="pt-src paroisse"></i>${ilYa(Date.parse(v.date))}</small>` : ''}</span></a>`).join('')
-    : `<p class="mut vide">${svEtat === 'chargement' ? (AR() ? 'جارٍ التحميل…' : 'Chargement…') : (AR() ? 'لا توجد فيديوهات بعد.' : 'Pas encore de vidéo trouvée sur la chaîne de la paroisse.')}</p>`;
+  const mienne = P.paroisse.idx, vids = videosSaint(cle, [...pt.paroisses].sort((x, y) => (y === mienne) - (x === mienne)));
+  const vidsHtml = vids.length ? vids.map((v) => `<a class="carte-video" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><span class="miniature"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="" loading="lazy"></span><span class="video-txt"><b>${esc(v.titre)}</b><small><i class="pt-src paroisse"></i>${esc(nomCourtParoisse(v.par))}${v.date ? ' · ' + ilYa(Date.parse(v.date)) : ''}</small></span></a>`).join('')
+    : `<p class="mut vide">${svEtat === 'chargement' ? (AR() ? 'جارٍ التحميل…' : 'Chargement…') : (AR() ? 'لا توجد فيديوهات بعد.' : 'Pas encore de vidéo trouvée sur les chaînes des paroisses.')}</p>`;
   return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${esc(pt.nom)}</h1></header>
   <div class="contenu page-saint">
     <div class="saint-hero">${ic ? `<span class="arche-grande"><img src="${ic}" alt="${t('iconeDe')} ${esc(pt.nom)}"></span>` : ''}
-      <button class="fete-saint" data-a="voirJour" data-j="${j}"><small>${t('fetePatronale')}</small><b class="serif">${n(pt.jour)} ${nomMoisC(pt.mois)}</b><span>${maj(nomJour(j))} ${n(g.d)} ${nomMoisG(g.m)} ${n(g.y)}</span>
+      <button class="fete-saint" data-a="voirJour" data-j="${j}"><small>${t('fetePatronale')}</small><small class="mut par-saint">${pt.paroisses.map(nomCourtParoisse).map(esc).join(' · ')}</small><b class="serif">${n(pt.jour)} ${nomMoisC(pt.mois)}</b><span>${maj(nomJour(j))} ${n(g.d)} ${nomMoisG(g.m)} ${n(g.y)}</span>
       ${hs ? `<span class="chip-hs">${NON_CELEBRE()}</span>` : `<span class="chip">${dans === 0 ? (AR() ? 'اليوم' : 'aujourd’hui') : AR() ? `بعد ${n(dans)} يوم` : `dans ${dans} jour${dans > 1 ? 's' : ''}`}</span>`}</button></div>
     ${secs.length > 1 ? `<nav class="puces defile saut">${secs.map(([id, l]) => `<a class="puce" href="#s-${id}" data-a="saut" data-v="s-${id}">${l}</a>`).join('')}</nav>` : ''}
     ${D.axios ? `<section id="s-axios"><h2 class="sous-titre">Axios</h2><div class="carte axios"><p class="copte" lang="cop" dir="ltr">${esc(D.axios)}</p>${(AR() ? D.axiosAr : D.axiosFr) ? `<p class="mut"${AR() ? ' dir="rtl"' : ''}>${esc(AR() ? D.axiosAr : D.axiosFr)}</p>` : ''}</div></section>` : ''}
@@ -834,7 +862,7 @@ function vueSaint() {
 }
 
 // ------------------------------------------------------------- rendu et navigation
-const VUES = { jour: vueJour, semaine: vueSemaine, mois: vueMois, annee: vueAnnee, avenir: vueAVenir, actus: vueActus, recherche: vueRecherche, rites: vueRites, paroisse: vueParoisse, evenement: vueEvenement, reglages: vueReglages, nouveautes: vueNouveautes, saint: vueSaint };
+const VUES = { jour: vueJour, semaine: vueSemaine, mois: vueMois, annee: vueAnnee, avenir: vueAVenir, actus: vueActus, recherche: vueRecherche, rites: vueRites, paroisse: vueParoisse, evenement: vueEvenement, reglages: vueReglages, nouveautes: vueNouveautes, saint: vueSaint, saints: vueSaints };
 let derniereVue = null;
 function rendre(garderFocus) {
   const actif = document.activeElement, idFocus = actif && actif.id, pos = actif && actif.selectionStart;
@@ -915,7 +943,7 @@ document.addEventListener('click', (ev) => {
     case 'ouvrirMois': S.sel = j; S.vue = 'mois'; break;
     case 'voirJour': S.sel = j; S.vue = 'jour'; break;
     case 'ouvrir': ouvrir(v); return;
-    case 'fermer': S.vue = S.retour || 'mois'; S.confirmerEffacer = false; break;
+    case 'fermer': if (S.vue === 'saint' && S.retourSaint) { S.vue = 'saints'; S.retourSaint = false; break; } S.vue = S.retour || 'mois'; S.confirmerEffacer = false; break;
     case 'ouvrirRite': S.riteSel = v; S.riteGroupe = RITES.find((r) => r.id === v).groupe; ouvrir('rites'); return;
     case 'choisirRite': S.riteSel = v; break;
     case 'allerRepere': { const el = document.getElementById(v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -928,7 +956,8 @@ document.addEventListener('click', (ev) => {
     case 'supprEvt': P.evenements = P.evenements.filter((e) => e.id !== b.dataset.id); sauver(); break;
     case 'bascule': basculer(b.dataset.c); break;
     case 'segment': { const c = b.dataset.c; R()[c] = c === 'taille' ? +v : v; sauver(); appliquerApparence(); break; }
-    case 'allerPatron': { if (P.paroisse.patrons[+b.dataset.i]) { S.saint = +b.dataset.i; if (S.vue !== 'saint') S.retour = S.vue; S.vue = 'saint'; } break; }
+    case 'allerPatron': { const pt = P.paroisse.patrons[+b.dataset.i]; if (pt) { S.saintNom = pt.nom; if (S.vue !== 'saint') S.retour = S.vue; S.vue = 'saint'; } break; }
+    case 'ouvrirSaint': { S.saintNom = b.dataset.n; if (S.vue === 'saints') S.retourSaint = true; else if (S.vue !== 'saint') { S.retour = S.vue; S.retourSaint = false; } S.vue = 'saint'; break; }
     case 'saut': { const el = document.getElementById(b.dataset.v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     case 'supprPatron': P.paroisse.patrons.splice(+b.dataset.i, 1); sauver(); break;
     case 'ajoutPatron': P.paroisse.patrons.push({ nom: '', jour: 1, mois: 1 }); sauver(); break;

@@ -339,3 +339,11 @@ details.dox summary::-webkit-details-marker{display:none}
 .carte.repons .etiquette { display: block; margin-bottom: 6px; }
 .carte.repons .copte { color: var(--gold); }
 .carte.repons .str:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+.liste-saints { display: flex; flex-direction: column; gap: 8px; }
+.ligne-saint { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; color: var(--text); font: inherit; }
+.ligne-saint .saint-rond { flex: none; pointer-events: none; }
+.ligne-saint .ls-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ligne-saint > svg { flex: none; opacity: .5; }
+button.carte-patron { width: 100%; text-align: start; font: inherit; color: inherit; cursor: pointer; }
+.fete-saint .par-saint { display: block; margin-top: 2px; }
