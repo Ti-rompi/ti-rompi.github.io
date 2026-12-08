@@ -351,3 +351,7 @@ button.carte-patron { width: 100%; text-align: start; font: inherit; color: inhe
 .carte.repons .str:not([hidden]) ~ .str:not([hidden]) { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 
 .pt-patron{position:absolute;bottom:4px;inset-inline-end:5px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1.5px var(--bg)}
+
+.couplet { position: relative; padding-inline-start: 22px; }
+.couplet + .couplet { margin-top: 12px; }
+.croix-c { position: absolute; inset-inline-start: 0; top: 2px; color: var(--gold); font-size: 16px; line-height: 1; }

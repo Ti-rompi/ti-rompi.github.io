@@ -260,7 +260,13 @@ function carteRepons(D, c, sem) {
   const NOMS = { praxis: AR() ? 'الإبركسيس' : 'Praxis', psaume: AR() ? 'المزمور' : 'Psaume', evangile: AR() ? 'الإنجيل' : 'Évangile', adam: AR() ? 'أسبسمس آدام' : 'Aspasmos adam', watos: AR() ? 'أسبسمس واطس' : 'Aspasmos watos', hiten: AR() ? 'الهيتنيات' : 'Hiten' };
   const gs = [...new Set(l.map(grp))], g0 = gs[0];
   const barre = gs.length > 1 ? `<div class="puces defile filtre-rep">${gs.map((g) => `<button class="puce${g === g0 ? ' on' : ''}" data-a="repTab" data-v="${g}" aria-pressed="${g === g0}">${NOMS[g]}</button>`).join('')}</div>` : '';
-  return `<section class="carte repons">${barre}${l.map((r) => `<div class="str" data-g="${grp(r)}"${grp(r) !== g0 ? ' hidden' : ''}><small class="etiquette">${AR() ? r.titreAr : r.titre}</small><p class="copte" lang="cop" dir="ltr">${esc(r.c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(r.a)}</p>` : `<p class="fr">${esc(r.f)}</p>`}</div>`).join('')}<small class="mut src">${AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre'}</small></section>`;
+  // Hiten : un couplet par « Hiten… », une petite croix devant un couplet sur deux
+  const corps = (r) => {
+    if (grp(r) !== 'hiten') return `<p class="copte" lang="cop" dir="ltr">${esc(r.c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(r.a)}</p>` : `<p class="fr">${esc(r.f)}</p>`}`;
+    const cs = r.c.split(/@ (?=Hiten)/), fs = r.f.split(/ (?=Par les )/), as = r.a.split(/ (?=بشفاعات|بصلوات)/);
+    return cs.map((c, i) => `<div class="couplet${i % 2 ? '' : ' marque'}">${i % 2 ? '' : '<span class="croix-c" aria-hidden="true">☩</span>'}<p class="copte" lang="cop" dir="ltr">${esc(c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(as[i] || '')}</p>` : `<p class="fr">${esc(fs[i] || '')}</p>`}</div>`).join('');
+  };
+  return `<section class="carte repons">${barre}${l.map((r) => `<div class="str" data-g="${grp(r)}"${grp(r) !== g0 ? ' hidden' : ''}><small class="etiquette">${AR() ? r.titreAr : r.titre}</small>${corps(r)}</div>`).join('')}<small class="mut src">${AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre'}</small></section>`;
 }
 function carteCommemo(j) {
   const nom = commemoMensuelle(j); if (!nom) return '';
