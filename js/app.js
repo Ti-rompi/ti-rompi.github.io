@@ -388,6 +388,8 @@ function vueMois() {
   const titreC = c1.an === c2.an ? (c1.mois === c2.mois ? `${nomMoisC(c1.mois)} ${n(c1.an)}` : `${nomMoisC(c1.mois)} – ${nomMoisC(c2.mois)} ${n(c2.an)}`) : `${nomMoisC(c1.mois)} ${n(c1.an)} – ${nomMoisC(c2.mois)} ${n(c2.an)}`;
   const tetes = Array.from({ length: 7 }, (_, k) => { const j = premier - colonne(premier) + k; return `<span>${courtJour(j)}</span>`; }).join('');
   let grille = '';
+  const patronsJ = {}; tousPatrons().forEach((pt) => { (patronsJ[pt.mois + '-' + pt.jour] = patronsJ[pt.mois + '-' + pt.jour] || []).push(pt); });
+  const patronsDuJ = (jj) => { const c = jdnVersCopte(jj); return patronsJ[c.mois + '-' + c.jour] || []; };
   let j = premier - colonne(premier);
   while (j <= dernier) {
     if (R().wk) grille += `<span class="num-sem">${n(semaineIso(j))}</span>`;
@@ -397,10 +399,11 @@ function vueMois() {
       const cls = ['case-mois', j === S.sel ? 'choisi' : '', j === auj ? 'auj' : '', fill ? 'pleine' : '', x.couleur === 'resurrection' ? 'resur' : '', (x.couleur === 'careme' || x.couleur === 'semaine-sainte') ? 'violette' : ''].join(' ');
       grille += `<button class="${cls}" data-a="voirJour" data-j="${j}" ${fill ? `style="--fill:${fill}"` : ''} aria-label="${esc(fGreg(j) + ', ' + fCopteCourt(j) + (x.jeune ? ', ' + t('jeune') : '') + (x.fetes.length ? ', ' + x.fetes.join(', ') : ''))}">
         ${CP() ? `<b>${n(jdnVersCopte(j).jour)}</b><small>${gCourt(j)}</small>` : `<b>${n(jdnVersGreg(j).d)}</b><small>${n(jdnVersCopte(j).jour)} ${AR() ? '' : jdnVersCopte(j).nomMois.slice(0, 3) + '.'}</small>`}
-        ${x.fetes.length && x.couleur !== 'resurrection' ? '<i class="pt-fete"></i>' : ''}${evs || officesDu(j).some((o) => o.mienne) ? '<i class="pt-evt"></i>' : ''}${x.couleur === 'mercredi-vendredi' ? '<i class="trait"></i>' : ''}${estNinive(x) ? `<i class="poissons-case">${POISSON}${POISSON}</i>` : ''}</button>`;
+        ${x.fetes.length && x.couleur !== 'resurrection' ? '<i class="pt-fete"></i>' : ''}${evs || officesDu(j).some((o) => o.mienne) ? '<i class="pt-evt"></i>' : ''}${x.couleur === 'mercredi-vendredi' ? '<i class="trait"></i>' : ''}${estNinive(x) ? `<i class="poissons-case">${POISSON}${POISSON}</i>` : ''}${patronsDuJ(j).length ? '<i class="pt-patron"></i>' : ''}</button>`;
     }
   }
   const s = jour(S.sel), notes = [];
+  patronsDuJ(S.sel).forEach((pt) => notes.push((AR() ? 'عيد شفيع: ' : 'Fête patronale : ') + pt.nom + ' (' + pt.paroisses.map(nomCourtParoisse).join(', ') + ').'));
   if (dimancheCopte(S.sel)) notes.push(dimancheCopte(S.sel) + '.');
   officesDu(S.sel).forEach((o) => notes.push(`${o.mienne ? '' : nomCourtPar(PAR[o.idx]) + ' : '}${AR() && o.titreAr ? o.titreAr : o.titre} ${o.debut}–${o.fin}.`));
   { const cm = commemoMensuelle(S.sel); if (cm) notes.push((ICO_COMMEMO[cm] === 'gabriel' ? (AR() ? 'تذكار: ' : 'Fête : ') : AR() ? 'تذكار شهري: ' : 'Commémoration mensuelle : ') + cm + '.'); }
@@ -409,7 +412,7 @@ function vueMois() {
   if (!s.jeune && !s.fetes.length) notes.push(s.cinquanteJours ? t('cinquante') : t('pasDeJeune'));
   evenementsDu(S.sel).forEach((e) => notes.push(`${n(e.debut)} · ${e.titre}.`));
   const legende = [`<i class="sw" style="background:var(--careme)"></i>${t('legCareme')}`, `<i class="sw" style="background:var(--ochrebg);box-shadow:inset 0 0 0 1px var(--ochreline)"></i>${t('legJeune')}`,
-    `<i class="trait-l"></i>${t('legMV')}`, `<i class="pt" style="background:var(--coral)"></i>${t('legFete')}`, `<i class="sw" style="box-shadow:inset 0 0 0 1.5px var(--gold)"></i>${t('legAuj')}`].map((l) => `<span>${l}</span>`).join('');
+    `<i class="trait-l"></i>${t('legMV')}`, `<i class="pt" style="background:var(--coral)"></i>${t('legFete')}`, `<i class="pt" style="background:var(--gold)"></i>${AR() ? 'عيد شفيع' : 'Saint patron'}`, `<i class="sw" style="box-shadow:inset 0 0 0 1.5px var(--gold)"></i>${t('legAuj')}`].map((l) => `<span>${l}</span>`).join('');
   return `${CP() ? entete(titreG, `${nomMoisC(cs.mois)} ${n(cs.an)}`) : entete(titreC, `${maj(nomMoisG(m))} ${n(y)}`)}
   <div class="contenu">
     <div class="nav"><button class="fl" data-a="moisDecal" data-d="-1" aria-label="${t('precedent')}">${fleche('prev')}</button>
