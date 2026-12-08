@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-06T21:49:41+00:00",
+ "maj": "2026-12-08T04:59:51+00:00",
  "v": 4,
  "paroisses": {
   "p0": {
@@ -84,13 +84,13 @@
      "date": "2026-08-20T12:00:00+00:00"
     },
     {
-     "id": "OCrdUUBDh-s",
-     "titre": "Glorification de la Sainte Vierge Marie - 19/08/2026",
+     "id": "0xYepTgLhis",
+     "titre": "Glorification de la Vierge Marie - 19/08/2026",
      "date": "2026-08-19T12:00:00+00:00"
     },
     {
-     "id": "0xYepTgLhis",
-     "titre": "Glorification de la Vierge Marie - 19/08/2026",
+     "id": "OCrdUUBDh-s",
+     "titre": "Glorification de la Sainte Vierge Marie - 19/08/2026",
      "date": "2026-08-19T12:00:00+00:00"
     }
    ]
