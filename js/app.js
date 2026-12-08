@@ -246,7 +246,12 @@ function carteRepons(D, c) {
   let l = (D && D.repons) || [];
   if (c) { const k = c.mois + '-' + c.jour, du = l.some((r) => r.quand === k); l = l.filter((r) => !r.quand || r.quand === k || (r.quand === 'annuel' && !du)); }
   if (!l.length) return '';
-  return `<section class="carte repons">${l.map((r) => `<div class="str"><small class="etiquette">${AR() ? r.titreAr : r.titre}</small><p class="copte" lang="cop" dir="ltr">${esc(r.c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(r.a)}</p>` : `<p class="fr">${esc(r.f)}</p>`}</div>`).join('')}<small class="mut src">${AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre'}</small></section>`;
+  // un groupe par sorte de répons ; une barre de filtre n'affiche qu'un groupe à la fois
+  const grp = (r) => /Actes|Praxis/.test(r.titre) ? 'praxis' : /psaume/i.test(r.titre) ? 'psaume' : 'evangile';
+  const NOMS = { praxis: AR() ? 'الإبركسيس' : 'Praxis', psaume: AR() ? 'المزمور' : 'Psaume', evangile: AR() ? 'الإنجيل' : 'Évangile' };
+  const gs = [...new Set(l.map(grp))], g0 = gs[0];
+  const barre = gs.length > 1 ? `<div class="puces defile filtre-rep">${gs.map((g) => `<button class="puce${g === g0 ? ' on' : ''}" data-a="repTab" data-v="${g}" aria-pressed="${g === g0}">${NOMS[g]}</button>`).join('')}</div>` : '';
+  return `<section class="carte repons">${barre}${l.map((r) => `<div class="str" data-g="${grp(r)}"${grp(r) !== g0 ? ' hidden' : ''}><small class="etiquette">${AR() ? r.titreAr : r.titre}</small><p class="copte" lang="cop" dir="ltr">${esc(r.c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(r.a)}</p>` : `<p class="fr">${esc(r.f)}</p>`}</div>`).join('')}<small class="mut src">${AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre'}</small></section>`;
 }
 function carteCommemo(j) {
   const nom = commemoMensuelle(j); if (!nom) return '';
@@ -932,6 +937,12 @@ document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-a]');
   if (!b) return;
   const a = b.dataset.a, v = b.dataset.v, j = b.dataset.j ? +b.dataset.j : null, d = b.dataset.d ? +b.dataset.d : 0;
+  if (a === 'repTab') { // change d'onglet sans tout redessiner
+    const sec = b.closest('.carte.repons');
+    sec.querySelectorAll('.puce').forEach((p) => { const on = p === b; p.classList.toggle('on', on); p.setAttribute('aria-pressed', on); });
+    sec.querySelectorAll('.str[data-g]').forEach((s) => { s.hidden = s.dataset.g !== v; });
+    return;
+  }
   switch (a) {
     case 'vue': S.vue = v; break;
     case 'avFiltre': S.avFiltre = v; break;

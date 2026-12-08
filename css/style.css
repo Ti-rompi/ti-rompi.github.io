@@ -335,10 +335,8 @@ details.dox summary::-webkit-details-marker{display:none}
 .carte.chant .str .copte{color:var(--goldtx);font-size:1.12em}
 .carte.chant .str{border-top-color:#E2B65733}
 
-.carte.repons .str + .str { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line, rgba(128,128,128,.25)); }
 .carte.repons .etiquette { display: block; margin-bottom: 6px; }
 .carte.repons .copte { color: var(--gold); }
-.carte.repons .str:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 
 .liste-saints { display: flex; flex-direction: column; gap: 8px; }
 .ligne-saint { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; color: var(--text); font: inherit; }
@@ -347,3 +345,7 @@ details.dox summary::-webkit-details-marker{display:none}
 .ligne-saint > svg { flex: none; opacity: .5; }
 button.carte-patron { width: 100%; text-align: start; font: inherit; color: inherit; cursor: pointer; }
 .fete-saint .par-saint { display: block; margin-top: 2px; }
+
+.filtre-rep { margin: -2px 0 12px; }
+.carte.repons .str[hidden] { display: none; }
+.carte.repons .str:not([hidden]) ~ .str:not([hidden]) { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
