@@ -1313,5 +1313,44 @@ window.SAINTS={
     "a": "اشفع فينا يا رئيس الملائكة الطاهر غبريال المبشر ليغفر رئيس السمائيين ليغفر لنا خطايانا."
    }
   ]
+ },
+ "fetes29": {
+  "repons": [
+   {
+    "titre": "Répons des Actes (Praxis) · 1. Annonciation",
+    "titreAr": "مرد الإبركسيس · ١. البشارة",
+    "c": "<ere ;yetacjem@ `hmot P=o=c sop neme@ ,ere ;yetac[i `nten piaggeloc@ `m`vrasi `mpikocmoc.",
+    "f": "Salut à celle qui a trouvé grâce, le Seigneur est avec toi, salut à celle qui a reçu de l’ange la joie du monde.",
+    "a": "السلام للتي وجدت نعمة، الرب معك، السلام للتي قبلت من الملاك فرح العالم."
+   },
+   {
+    "titre": "Répons des Actes (Praxis) · 2. Nativité",
+    "titreAr": "مرد الإبركسيس · ٢. الميلاد",
+    "c": "<ere Bye;leem@ `tpolic `nni `provytyc@ ;yetaumec P=,=c `nqytc@ pimah `cnau `n`Adam.",
+    "f": "Salut à toi, Bethléem la ville des prophètes, où est né le Christ, le second Adam.",
+    "a": "السلام لبيت لحم مدينة الأنبياء التي ولد فيها المسيح آدم الثاني."
+   },
+   {
+    "titre": "Répons des Actes (Praxis) · 3. Résurrection",
+    "titreAr": "مرد الإبركسيس · ٣. القيامة",
+    "c": "<ere tef `anactacic@ etaftwnf `ebolqen nye;mwout@ sa `ntefcw] `mmon@ `ebolqen nennobi.",
+    "f": "Salut à sa Résurrection d’entre les morts pour notre salut de nos péchés.",
+    "a": "السلام لقيامته، لما قام من بين الأموات، حتى خلصنا من خطايانا."
+   },
+   {
+    "titre": "Répons du psaume",
+    "titreAr": "مرد المزمور",
+    "c": "A=l =a=l@ I=y=c P=,=c `psyri `mV]@ af[icarx `ebol qen ]par;enoc ouoh aumacf qen Bye;leem kata ni`cmy `m`provytikon@ aftwnf `ebolqen nye;mwout qen pi`ehoou `mmah somt@ =a=l =a=l",
+    "f": "Alléluia, alléluia, Jésus-Christ le Fils de Dieu s’est incarné de la Vierge. Et Il est né à Bethléem, selon les paroles prophétiques. Il est ressuscité d’entre les morts, le troisième jour. Alléluia, alléluia.",
+    "a": "هلليلويا هلليلويا، يسوع المسيح ابن الله، تجسد من العذراء، وولد في بيت لحم اليهودية كالأصوات النبوية، وقام من بين الأموات في اليوم الثالث. هلليلويا هلليلويا."
+   },
+   {
+    "titre": "Répons de l’Évangile",
+    "titreAr": "مرد الإنجيل",
+    "c": "A=l =a=l =a=l =a=l@ I=y=c P=,=c `psyri `mV]@ af[icarx `ebol qen ]par;enoc@ Ouoh aumacf qen Bye;leem kata ni`cmy `m`provytikon@ aftwnf `ebolqen nye;mwout qen pi`ehoou `mmah somt@ Vai `ere pi`w`ou er`prepinaf@ nem Pefiwt `n`aga;oc@ nem pi`Pneuma =e=;=u@ icjen ]nou nem sa `eneh.",
+    "f": "Alléluia, alléluia, alléluia, alléluia, Jésus-Christ le Fils de Dieu s’est incarné de la Vierge. Et Il est né à Bethléem, selon les paroles prophétiques. Il est ressuscité d’entre les morts, le troisième jour. À Lui est due la gloire avec Son Père très bon et le Saint-Esprit, maintenant et à jamais.",
+    "a": "هلليلويا هلليلويا هلليلويا هلليلويا، يسوع المسيح ابن الله، تجسد من العذراء، وولد في بيت لحم اليهودية كالأصوات النبوية، وقام من بين الأموات في اليوم الثالث. هذا الذي ينبغي له المجد مع أبيه الصالح والروح القدس، من الآن وإلى الأبد."
+   }
+  ]
  }
 };
