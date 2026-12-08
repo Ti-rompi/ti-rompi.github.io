@@ -242,13 +242,22 @@ function carteChant(D) {
   return `<section class="carte axios chant"><small class="etiquette">${AR() ? ch.titreAr : ch.titre}</small><p class="copte titre-chant" lang="cop" dir="ltr">}\`ctoly</p>${ch.strophes.map((x) => `<div class="str"><p class="copte" lang="cop" dir="ltr">${esc(x.c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(x.a)}</p>` : `<p class="fr">${esc(x.f)}</p>`}</div>`).join('')}<small class="mut src">${AR() ? (ch.sourceAr || ch.source) : ch.source}</small></section>`;
 }
 // Répons du Praxis et de l'Évangile (Livre du service du diacre). c (date copte) : ne garde que la variante du jour.
-function carteRepons(D, c) {
+// Semaine de Kiahk (1 à 4) : comptée par les dimanches de Kiahk avant la Nativité ;
+// s'il y en a moins de 4, le dernier dimanche de Hatour compte comme 1er dimanche (Livre du diacre)
+function semaineKiahk(j) {
+  const c = jdnVersCopte(j), dims = [];
+  for (let d = 1; d <= 28; d++) { const jj = copteVersJdn(c.an, 4, d); if (jourSemaine(jj) === 6) dims.push(jj); }
+  const k = dims.filter((x) => x <= j).length + (dims.length < 4 ? 1 : 0);
+  return Math.max(1, Math.min(4, k));
+}
+function carteRepons(D, c, sem) {
   let l = (D && D.repons) || [];
+  if (sem) l = l.filter((r) => !r.sem || r.sem.includes(sem));
   if (c) { const k = c.mois + '-' + c.jour, du = l.some((r) => r.quand === k); l = l.filter((r) => !r.quand || r.quand === k || (r.quand === 'annuel' && !du)); }
   if (!l.length) return '';
   // un groupe par sorte de répons ; une barre de filtre n'affiche qu'un groupe à la fois
-  const grp = (r) => /Actes|Praxis/.test(r.titre) ? 'praxis' : /psaume/i.test(r.titre) ? 'psaume' : 'evangile';
-  const NOMS = { praxis: AR() ? 'الإبركسيس' : 'Praxis', psaume: AR() ? 'المزمور' : 'Psaume', evangile: AR() ? 'الإنجيل' : 'Évangile' };
+  const grp = (r) => r.g || (/Actes|Praxis/.test(r.titre) ? 'praxis' : /psaume/i.test(r.titre) ? 'psaume' : 'evangile');
+  const NOMS = { praxis: AR() ? 'الإبركسيس' : 'Praxis', psaume: AR() ? 'المزمور' : 'Psaume', evangile: AR() ? 'الإنجيل' : 'Évangile', adam: AR() ? 'أسبسمس آدام' : 'Aspasmos adam', watos: AR() ? 'أسبسمس واطس' : 'Aspasmos watos', hiten: AR() ? 'الهيتنيات' : 'Hiten' };
   const gs = [...new Set(l.map(grp))], g0 = gs[0];
   const barre = gs.length > 1 ? `<div class="puces defile filtre-rep">${gs.map((g) => `<button class="puce${g === g0 ? ' on' : ''}" data-a="repTab" data-v="${g}" aria-pressed="${g === g0}">${NOMS[g]}</button>`).join('')}</div>` : '';
   return `<section class="carte repons">${barre}${l.map((r) => `<div class="str" data-g="${grp(r)}"${grp(r) !== g0 ? ' hidden' : ''}><small class="etiquette">${AR() ? r.titreAr : r.titre}</small><p class="copte" lang="cop" dir="ltr">${esc(r.c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(r.a)}</p>` : `<p class="fr">${esc(r.f)}</p>`}</div>`).join('')}<small class="mut src">${AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre'}</small></section>`;
@@ -337,6 +346,8 @@ function vueJour() {
     </section>
     ${carteOffices(sel)}
     ${carteCommemo(sel)}
+    ${(() => { const c = jdnVersCopte(sel); if (c.mois !== 4 || c.jour > 28) return ''; const w = semaineKiahk(sel), ord = ['', '1re', '2e', '3e', '4e'];
+      return `<section class="carte carte-patron carte-commemo"><span><small class="etiquette">${AR() ? 'شهر كيهك' : 'Mois de Kiahk'}</small><b class="serif">${AR() ? `الأسبوع ${n(w)} من كيهك` : `${ord[w]} semaine de Kiahk`}</b><small class="mut">${AR() ? 'المردات والألحان الخاصة بهذا الأسبوع · اللحن الكيهكي' : 'Répons et chants de cette semaine · mélodie de Kiahk'}</small></span></section>${carteRepons((window.SAINTS || {}).kiahk, null, w)}`; })()}
     ${(() => { const x = jour(sel); if (!x.fetesIds.some((f) => f.startsWith('29-'))) return ''; return `<section class="carte carte-patron carte-commemo"><span><small class="etiquette">${AR() ? 'تذكار شهري' : 'Commémoration mensuelle'}</small><b class="serif">${AR() ? 'البشارة والميلاد والقيامة' : 'Annonciation, Nativité et Résurrection'}</b><small class="mut">${AR() ? 'يوم ٢٩ من كل شهر قبطي · باللحن الفرايحي' : 'Chaque 29 du mois copte · sur l’air joyeux'}</small></span></section>${carteRepons((window.SAINTS || {}).fetes29)}`; })()}
     ${(() => { const c = jdnVersCopte(sel), m = P.paroisse.idx; return tousPatrons().filter((pt) => pt.mois === c.mois && pt.jour === c.jour).sort((x, y) => y.paroisses.includes(m) - x.paroisses.includes(m)).map((pt) => { const ic = iconeSaint(pt.nom); return `<button class="carte carte-patron" data-a="ouvrirSaint" data-n="${esc(pt.nom)}">${ic ? `<img class="icone-saint" src="${ic}" alt="${t('iconeDe')} ${esc(pt.nom)}">` : ''}<span><small class="etiquette">${t('fetePatronale')}${enSemaineSainte(sel) ? ' · ' + NON_CELEBRE() : ''}</small><b class="serif">${esc(pt.nom)}</b><small class="mut">${pt.paroisses.map(nomCourtParoisse).map(esc).join(' · ')}</small><span class="lien">${AR() ? 'الذكصولوجية والمردات والفيديوهات' : 'Axios, répons, doxologie, vidéos'} ${fleche('next')}</span></span></button>`; }).join(''); })()}
     ${ritesDuJour(sel).map((r) => `<button class="carte carte-rite" data-a="ouvrirRite" data-v="${r.id}">${iconeRite(r.id) ? `<img class="icone-saint icone-rite" src="${iconeRite(r.id)}" alt="">` : `<i class="barre" style="background:${r.color}"></i>`}<span><small class="etiquette">${t('riteDuJour')} · ${t('serviceDiacre')}</small><b class="serif">${esc(AR() ? (nomAr(RITE_EVT[r.id]) || r.nom) : r.nom)}</b><span class="lien">${t('lireRite')} ${fleche('next')}</span></span></button>`).join('')}

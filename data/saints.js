@@ -1352,5 +1352,185 @@ window.SAINTS={
     "a": "هلليلويا هلليلويا هلليلويا هلليلويا، يسوع المسيح ابن الله، تجسد من العذراء، وولد في بيت لحم اليهودية كالأصوات النبوية، وقام من بين الأموات في اليوم الثالث. هذا الذي ينبغي له المجد مع أبيه الصالح والروح القدس، من الآن وإلى الأبد."
    }
   ]
+ },
+ "kiahk": {
+  "repons": [
+   {
+    "g": "praxis",
+    "titre": "Répons des Actes (Praxis) · semaines 1 et 2",
+    "titreAr": "مرد الإبركسيس · الأسبوعان ١ و٢",
+    "c": "<ere Gabriyl@ pinis] `nar,yaggeloc@ ,ere vy`etafhisennoufi@ `mMaria }par;enoc.",
+    "f": "Salut à Gabriel le grand archange. Salut à celui qui a annoncé la Vierge Marie.",
+    "a": "السلام لغبريال، رئيس الملائكة العظيم، السلام للذي بشّر مريم العذراء.",
+    "sem": [
+     1,
+     2
+    ]
+   },
+   {
+    "g": "praxis",
+    "titre": "Répons des Actes (Praxis) · semaine 3",
+    "titreAr": "مرد الإبركسيس · الأسبوع ٣",
+    "c": "<ere Gabriyl pifaisennoufi@ pinis] qen niaggeloc@ nem nitagma e;ouab et[oci@ etfai qa `tcyfi `nsah `n`,rwm.",
+    "f": "Salut à Gabriel l’annonciateur, le grand parmi les anges et les saints grades élevés, qui porte l’épée de flamme.",
+    "a": "السلام لغبريال المبشر، العظيم في الملائكة والطغمات المقدسة العلوية، الحامل السيف الملتهب ناراً.",
+    "sem": [
+     3
+    ]
+   },
+   {
+    "g": "praxis",
+    "titre": "Répons des Actes (Praxis) · semaine 4",
+    "titreAr": "مرد الإبركسيس · الأسبوع ٤",
+    "c": "<ere ne Maria@ qen ou,ere efouab@ ,ere ne Maria@ `;mau `mvy`e;ouab.",
+    "f": "Salut à toi Marie, un saint salut ; salut à toi Marie, la mère du Saint.",
+    "a": "السلام لك يا مريم سلاماً مقدساً، السلام لك يا مريم أم القدوس.",
+    "sem": [
+     4
+    ]
+   },
+   {
+    "g": "psaume",
+    "titre": "Psaume de la 1re semaine (Ps 102, 13.16)",
+    "titreAr": "مزمور الأسبوع ١ (مز ١٠٢: ١٣، ١٦)",
+    "c": "Allylouia =a=l =a=l =a=l. `N;ok `P[oic ek`ekotk eksenhyt qa Ciwn je `pcyou pe e;reksenhyt qaroc@ Allylouia =a=l =a=l. Je `P[oic ef`ekwt `nCiwn ouoh ef`eouonhf qen pef`wou. Allylouia =a=l =a=l.",
+    "f": "Alléluia, alléluia, alléluia. Mais toi, Éternel ! Tu te lèveras, tu auras pitié de Sion ; car le temps d’avoir pitié d’elle, le temps fixé est à son terme. Alléluia, alléluia, alléluia. Oui, l’Éternel rebâtira Sion, Il se montrera dans sa gloire. Alléluia, alléluia, alléluia.",
+    "a": "هلليلويا هلليلويا هلليلويا. أنت يا رب ترجع وتترأف على صهيون، لأنه وقت التحنن عليها. هلليلويا هلليلويا هلليلويا. لأن الرب يبني صهيون ويظهر مجده. هلليلويا هلليلويا هلليلويا.",
+    "sem": [
+     1
+    ]
+   },
+   {
+    "g": "psaume",
+    "titre": "Psaume de la 2e semaine (Ps 45, 10-11)",
+    "titreAr": "مزمور الأسبوع ٢ (مز ٤٥: ١٠، ١١)",
+    "c": "Allylouia =a=l =a=l =a=l. Cwtem taseri `anau rek pemasj@ `ari`pwbs `mpelaoc nem `pyi tyrf `nte peiwt@ Allylouia =a=l =a=l. Je `a Piouro `ere pi;umin `epecai je ouyi `n;of pe pet=o=c. Allylouia =a=l =a=l.",
+    "f": "Alléluia, alléluia, alléluia. Écoute ma fille, vois, et prête l’oreille ; oublie ton peuple et la maison de ton père. Alléluia, alléluia, alléluia. Le roi porte ses désirs sur ta beauté puisqu’il est ton Seigneur. Alléluia, alléluia, alléluia.",
+    "a": "هلليلويا هلليلويا هلليلويا. اسمعي يا ابنتي وانظري وأميلي سمعك، وانسي شعبك وبيت أبيك. هلليلويا هلليلويا هلليلويا. فإن الملك قد اشتهى حسنك، لأنه هو ربك. هلليلويا هلليلويا هلليلويا.",
+    "sem": [
+     2
+    ]
+   },
+   {
+    "g": "psaume",
+    "titre": "Psaume de la 3e semaine (Ps 85, 10-11)",
+    "titreAr": "مزمور الأسبوع ٣ (مز ٨٥: ١٠، ١١)",
+    "c": "Allylouia =a=l =a=l =a=l. Ounai nem oume;myi au`i `ebol `ehryn nou`eryou@ oudike`ocuny nem ouhiryny ausep totou `nnou`eryou@ Allylouia =a=l =a=l. }me;myi acsai `ebolqen `pkahi@ ]dike`ocuny acjoust `ebolqen `tve. Allylouia =a=l =a=l.",
+    "f": "Alléluia, alléluia, alléluia. La bonté et la fidélité se rencontrent, la justice et la paix s’embrassent. Alléluia, alléluia, alléluia. La fidélité germe de la terre, et la justice regarde du haut des cieux. Alléluia, alléluia, alléluia.",
+    "a": "هلليلويا هلليلويا هلليلويا. الرحمة والحق التقيا، والعدل والسلام تلاثما. هلليلويا هلليلويا هلليلويا. الحق من الأرض أشرق، والعدل من السماء تطلّع. هلليلويا هلليلويا هلليلويا.",
+    "sem": [
+     3
+    ]
+   },
+   {
+    "g": "psaume",
+    "titre": "Psaume de la 4e semaine (Ps 80, 1-3)",
+    "titreAr": "مزمور الأسبوع ٤ (مز ٨٠: ١-٣)",
+    "c": "Allylouia =a=l =a=l =a=l. Vyethemci hijen Ni,eroubim ouonhk `ebol@ `mpe`m;o `nEvrem nem Beniamin nem Manaccy@ Allylouia =a=l =a=l. `E`vnahmen matac;on `Vnou]@ mare pekho erouwini `e`hryi `ejwn ouoh en`enohem. Allylouia =a=l =a=l.",
+    "f": "Alléluia, alléluia, alléluia. Toi qui es assis sur les chérubins ! Devant Éphraïm, Benjamin et Manassé, réveille ta force. Alléluia, alléluia, alléluia. Et viens à notre secours ! Ô Dieu, relève-nous ! Fais briller ta face, et nous serons sauvés ! Alléluia, alléluia, alléluia.",
+    "a": "هلليلويا هلليلويا هلليلويا. يا جالساً على الشاروبيم اظهر، قدام إفرايم وبنيامين ومنسّى. هلليلويا هلليلويا هلليلويا. لخلاصنا يا الله ارددنا، ولينر وجهك علينا فنخلص. هلليلويا هلليلويا هلليلويا.",
+    "sem": [
+     4
+    ]
+   },
+   {
+    "g": "evangile",
+    "titre": "Répons de l’Évangile · semaines 1 et 2",
+    "titreAr": "مرد الإنجيل · الأسبوعان ١ و٢",
+    "c": "Ten] ne `mpi,ereticmoc@ nem Gabriyl piaggeloc@ je ,ere ke,aritwmeny@ `o Kurioc meta cou@ E;be vai ten]`wou ne@ hwc :e`otokoc `ncyou niben@ ma]ho `e`P[oic `e`hryi `ejwn@ `ntef,a nennobi nan `ebol.",
+    "f": "Nous te saluons, avec l’ange Gabriel : « Salut à toi pleine de grâce, le Seigneur est avec toi. » Pour cela nous te glorifions ô mère de Dieu en tout temps ; demande au Seigneur qu’Il nous pardonne nos péchés.",
+    "a": "نعطيكِ السلام مع غبريال الملاك قائلين: «السلام لكِ يا ممتلئة نعمة، الرب معكِ». من أجل هذا نمجدكِ كوالدة الإله كل حين، اسألي الرب عنا ليغفر لنا خطايانا.",
+    "sem": [
+     1,
+     2
+    ]
+   },
+   {
+    "g": "evangile",
+    "titre": "Répons de l’Évangile · semaines 3 et 4",
+    "titreAr": "مرد الإنجيل · الأسبوعان ٣ و٤",
+    "c": "Ten[ici `mmo qen ouem`psa@ nem `Elicabet tecuggenyc@ je te`cmarwout `n;o qen nihiomi@ `f`cmarwout `nje `poutah `nte teneji@ E;be vai ten]`wou ne@ hwc :e`otokoc `ncyou niben@ ma]ho `e`P[oic `e`hryi `ejwn@ `ntef,a nennobi nan `ebol.",
+    "f": "Nous t’élevons dignement, avec Élisabeth ta parente : « Bénie es-tu entre toutes les femmes et béni est le fruit de tes entrailles. » Pour cela nous te glorifions ô mère de Dieu en tout temps ; demande au Seigneur qu’Il nous pardonne nos péchés.",
+    "a": "نعظمكِ باستحقاق مع أليصابات نسيبتكِ قائلين: «مباركة أنتِ في النساء، ومباركة هي ثمرة بطنكِ». من أجل هذا نمجدكِ كوالدة الإله كل حين، اسألي الرب عنا ليغفر لنا خطايانا.",
+    "sem": [
+     3,
+     4
+    ]
+   },
+   {
+    "g": "adam",
+    "titre": "Aspasmos adam · semaine 1",
+    "titreAr": "أسبسمس آدام · الأسبوع ١",
+    "c": "Za,ariac piouyb `psyri `mBara,iac@ eu,y qen pi`ervei@ eftale ou`c;oinoufi `e`pswi@ Etafnau `epi`ouwini@ et,y qen pefho@ af`erho] ouoh afhei@ qaratou `nnef [alauj.",
+    "f": "Zacharie le prêtre, le fils de Barachie, était dans le temple, élevant l’encens. Quand il vit la lumière qui était sur son visage, il fut terrifié et tomba sous ses pieds.",
+    "a": "زكريا الكاهن ابن براخيا، فيما هو في الهيكل يرفع البخور. لما رأى النور الكائن في وجهه، خاف وسقط تحت رجليه.",
+    "sem": [
+     1
+    ]
+   },
+   {
+    "g": "adam",
+    "titre": "Aspasmos adam · semaine 2",
+    "titreAr": "أسبسمس آدام · الأسبوع ٢",
+    "c": "N;ok on akhwl@ sa;y `e;ouab Maria@ akhisennoufi nac@ `m`vrasi `mpikocmoc@ Ouoh akws `ebol `eroc@ qen ou`cmyi `n;elyl@ ,e ,ere ;y`e;meh `n`hmot@ P=o=c sop neme.",
+    "f": "Toi aussi tu as volé vers Marie la sainte, et lui as annoncé la joie du monde. Et tu as proclamé d’une voix allègre : « Salut à toi ô pleine de grâce, le Seigneur est avec toi. »",
+    "a": "أنت أيضاً طرت إلى القديسة مريم، وبشرتها بفرح العالم. وصرخت إليها بصوت التهليل قائلاً: السلام لكِ يا ممتلئة نعمة، الرب معكِ.",
+    "sem": [
+     2
+    ]
+   },
+   {
+    "g": "adam",
+    "titre": "Aspasmos adam · semaine 4",
+    "titreAr": "أسبسمس آدام · الأسبوع ٤",
+    "c": "Ou`ouwini pe V]@ efsop qen pi`ouwini@ han aggeloc `n`ouwini@ `eterhumnoc erof@ `Apiouwini sai `ebol qen Maria@ `Elicabet mici `mpi`prodromoc.",
+    "f": "Dieu est lumière et Il demeure dans la lumière. Les anges lumineux Le louent. Par Marie cette lumière s’est levée en rayonnant. Élisabeth a enfanté le précurseur.",
+    "a": "الله هو نور وساكن في نور، وملائكة النور تسبحه. النور أشرق من مريم، وأليصابات ولدت السابق.",
+    "sem": [
+     4
+    ]
+   },
+   {
+    "g": "watos",
+    "titre": "Aspasmos watos · semaine 1",
+    "titreAr": "أسبسمس واطس · الأسبوع ١",
+    "c": "Gabriyl pi`aggeloc@ afhisennoufi `n]par;enoc@ je ,ere ;y`e;meh `n`hmot@ ouoh P=o=c sop neme@ Tera`erboki ouoh `ntemici `nousyri@ eu`emou] `epefran `nje I=y=c@ ac`erouw `nje ]cabe@ pet`hnak P=o=c marefswpi@ Allylouia =a=l =a=l@ pimici `ebol qen `Viwt@ qajwou `nni `e`wn tyrou@ cw] `mmon ouoh nai nan.",
+    "f": "Gabriel l’ange a annoncé à la Vierge en disant : « Salut à toi ô pleine de grâce, le Seigneur est avec toi. Tu concevras et enfanteras un Fils, Il sera nommé Jésus. » Et la sage a répondu : « Que ta volonté soit faite, Seigneur. » Alléluia, alléluia, alléluia. L’engendré du Père avant tous les siècles, sauve-nous et aie pitié de nous.",
+    "a": "غبريال الملاك بشّر العذراء قائلاً: افرحي يا ممتلئة نعمة، الرب معكِ. ستحبلين وتلدين ابناً ويدعى اسمه يسوع. فأجابت الحكيمة: لتكن مشيئتك يا رب. هلليلويا هلليلويا هلليلويا. المولود من الآب قبل كل الدهور، خلصنا وارحمنا.",
+    "sem": [
+     1
+    ]
+   },
+   {
+    "g": "watos",
+    "titre": "Aspasmos watos · semaine 2",
+    "titreAr": "أسبسمس واطس · الأسبوع ٢",
+    "c": "Pi`aggeloc e;ouab Gabriyl@ afhisennoufi `n]par;enoc@ menenca pi`acpacmoc@ aftajro `mmoc qen pefcaji@ Je `mpererho] Mariam@ `arejimi gar `nou`hmot@ qaten V] hyppe gar@ tera`erboki ouoh `ntemici `nousyri@ Allylouia =a=l =a=l@ pimici `ebol qen `Viwt@ qajwou `nni `e`wn tyrou@ cw] `mmon ouoh nai nan.",
+    "f": "Gabriel l’ange saint a annoncé la Vierge, et après la salutation, il l’a affermie de ses paroles : « N’aie pas crainte Marie, car tu as trouvé grâce auprès de Dieu ; tu concevras et enfanteras un Fils. » Alléluia, alléluia, alléluia. L’engendré du Père avant tous les siècles, sauve-nous et aie pitié de nous.",
+    "a": "الملاك المقدس غبريال بشّر العذراء، وبعد السلام قوّاها بقوله: لا تخافي يا مريم لأنكِ وجدتِ نعمة عند الله، ها ستحبلين وتلدين ابناً. هلليلويا هلليلويا هلليلويا. المولود من الآب قبل كل الدهور، خلصنا وارحمنا.",
+    "sem": [
+     2
+    ]
+   },
+   {
+    "g": "watos",
+    "titre": "Aspasmos watos · semaine 3",
+    "titreAr": "أسبسمس واطس · الأسبوع ٣",
+    "c": "Ouoh Za,ariac piouyb@ `n;ok akhisennoufi naf@ qen `pjinmici `mpi`prodromoc@ Iw`annyc piref]wmc@ Allylouia =a=l =a=l@ pimici `ebol qen `Viwt@ qajwou `nni `e`wn tyrou@ cw] `mmon ouoh nai nan.",
+    "f": "Et tu as aussi annoncé à Zacharie le prêtre la naissance du précurseur Jean-Baptiste. Alléluia, alléluia, alléluia. L’engendré du Père avant tous les siècles, sauve-nous et aie pitié de nous.",
+    "a": "وزكريا الكاهن أنت بشرته بميلاد السابق يوحنا المعمدان. هلليلويا هلليلويا هلليلويا. المولود من الآب قبل كل الدهور، خلصنا وارحمنا.",
+    "sem": [
+     3
+    ]
+   },
+   {
+    "g": "hiten",
+    "titre": "Hiten",
+    "titreAr": "الهيتنيات",
+    "c": "Hiten ni`precbia@ `nte };e`otokoc e;ouab Maria@ `P[oic `ari`hmot nan `mpi,w `ebol `nte nennobi@ Hiten ni`precbia@ `nte piar,yaggeloc e;ouab@ Gabriyl pifaisennoufi@ `P[oic..@ Hiten ni`precbia@ `nte pisasf `nar,yaggeloc@ nem nitagma `n`epouranion@ `P[oic..@ Hiten ni`precbia@ `nte picuggenyc `nEmmanouyl@ Iwannyc `psyri `nZa,ariac@ `P[oic..@ Hiten nieu,y@ `nte piouyb Za,ariac@ nem tef`chimi `Elicabet@ `P[oic..@ Hiten nieu,y@ `nte niqelloi `t`cmarwout@ Iw`akim nem Anna@ `P[oic...",
+    "f": "Par les intercessions de la mère de Dieu sainte Marie, Seigneur, accorde-nous la rémission de nos péchés. Par les intercessions de l’archange pur Gabriel l’annonciateur… Par les intercessions des sept archanges et des puissances célestes… Par les intercessions du parent d’Emmanuel, Jean le fils de Zacharie… Par les prières de Zacharie le prêtre et sa femme Élisabeth… Par les prières des deux saints vieillards Joachim et Anne. Seigneur…",
+    "a": "بشفاعات والدة الإله القديسة مريم، يا رب أنعم علينا بمغفرة خطايانا. بشفاعات رئيس الملائكة الطاهر غبريال المبشر… بشفاعات رؤساء الملائكة السبعة والطغمات السمائية… بشفاعات نسيب عمانوئيل يوحنا ابن زكريا… بصلوات زكريا الكاهن وامرأته أليصابات… بصلوات الشيخين المباركين يواقيم وحنة، يا رب أنعم…"
+   }
+  ]
  }
 };
