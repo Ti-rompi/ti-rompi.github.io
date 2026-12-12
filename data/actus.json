@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-11T18:04:59+00:00",
+ "maj": "2026-12-12T09:29:31+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,9 +7,14 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
+     "id": "bxOHMI_pdBc",
+     "titre": "Divine Liturgie du Samedi de en présence de Mgr Anba Marc - 12/12/2026",
+     "date": "2026-12-12T07:27:38+00:00"
+    },
+    {
      "id": "56ti5QUM54E",
      "titre": "Louange de minuit de Kiahk du Samedi - 11/12/2026",
-     "date": "2026-12-11T18:01:29+00:00"
+     "date": "2026-12-12T07:16:05+00:00"
     },
     {
      "id": "GUBEjcMotno",
@@ -75,11 +80,6 @@
      "id": "heRB9X79qfI",
      "titre": "Divine liturgie du Dimanche en présence de Mgr Anba Marc - 29/11/2026",
      "date": "2026-11-29T22:02:50+00:00"
-    },
-    {
-     "id": "xiBvexZ35os",
-     "titre": "Louange de minuit du Dimanche  - 28/11/2026",
-     "date": "2026-11-29T05:58:13+00:00"
     }
    ]
   },
@@ -499,6 +499,11 @@
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
     {
+     "id": "4KaamJWkmVA",
+     "titre": "Divine Liturgie du Samedi - 12/12/2026",
+     "date": "2026-12-12T07:33:04+00:00"
+    },
+    {
      "id": "WuQF-0vQFSU",
      "titre": "Divine Liturgie du Dimanche - 06/12/2026",
      "date": "2026-12-06T21:52:29+00:00"
@@ -567,11 +572,6 @@
      "id": "EyIdJ-l3SQ0",
      "titre": "Divine Liturgie du Samedi - 07/11/2026",
      "date": "2026-11-07T22:54:44+00:00"
-    },
-    {
-     "id": "vQDqx34fA-g",
-     "titre": "Divine Liturgie du Samedi - 31/10/2026",
-     "date": "2026-10-31T23:31:53+00:00"
     }
    ]
   },
@@ -580,6 +580,11 @@
    "handle": "@eglisesaintmoisesaintsamue7022",
    "id": "UCdFBVoz6qLAs_nozGkL2wtQ",
    "videos": [
+    {
+     "id": "VLBEEprvM5I",
+     "titre": "Sermon du Samedi 12 Décembre 2026",
+     "date": "2026-12-12T09:00:42+00:00"
+    },
     {
      "id": "JhPXbvLC3sg",
      "titre": "Messe du Dimanche 6 Décembre 2026",
@@ -649,11 +654,6 @@
      "id": "R803Pn5Ojo4",
      "titre": "Sermon du Samedi 24 Octobre 2026",
      "date": "2026-10-24T07:30:25+00:00"
-    },
-    {
-     "id": "dAkFz2cEf_I",
-     "titre": "Sermon du Samedi 24 Octobre 2026",
-     "date": "2026-10-18T21:16:34+00:00"
     }
    ]
   },
