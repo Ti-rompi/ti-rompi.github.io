@@ -145,6 +145,8 @@ function evenementsAnneeCopte(an) {
   // Jeûnes fixes
   add('vierge', 'Jeûne de la Vierge Marie', 'jeune', c(12, 1), c(12, 15));
   add('nativite-jeune', 'Jeûne de la Nativité', 'jeune', nat - 43, nat - 1);
+  // les 3 premiers jours, ajoutés en mémoire du miracle du mont Mokattam
+  add('mokattam', 'Trois jours du mont Mokattam', 'jeune', nat - 43, nat - 41);
 
   return ev.sort((a, b) => a.debut - b.debut);
 }
@@ -194,6 +196,7 @@ function infoJour(j) {
     : ['lazare', 'rameaux'].includes(periodeJeune.id) ? 'careme' : periodeJeune.id) : (jeune ? 'mercredi-vendredi' : null);
   return {
     jdn: j,
+    mokattam: ids.has('mokattam'),
     greg: jdnVersGreg(j),
     copte: jdnVersCopte(j),
     jourSemaine: JOURS[dow],
@@ -296,7 +299,7 @@ const NOMS_AR = {
   lazare: 'سبت لعازر', rameaux: 'أحد الشعانين', 'semaine-sainte': 'أسبوع الآلام', 'jeudi-saint': 'خميس العهد',
   'vendredi-saint': 'الجمعة العظيمة', 'samedi-saint': 'سبت الفرح', paques: 'عيد القيامة المجيد',
   cinquantaine: 'الخماسين المقدسة', thomas: 'أحد توما', ascension: 'عيد الصعود المجيد', pentecote: 'عيد العنصرة',
-  apotres: 'صوم الرسل', vierge: 'صوم السيدة العذراء', 'nativite-jeune': 'صوم الميلاد',
+  apotres: 'صوم الرسل', vierge: 'صوم السيدة العذراء', 'nativite-jeune': 'صوم الميلاد', mokattam: 'الأيام الثلاثة لجبل المقطم',
 };
 const nomAr = (id) => NOMS_AR[id] || (id.startsWith('29-') ? 'التذكار الشهري للأعياد السيدية' : id);
 

@@ -157,6 +157,8 @@ function jour(j) {
 }
 // Jeûne de Ninive (Jonas) : petits poissons
 const POISSON = '<svg class="poisson" viewBox="0 0 24 14" aria-hidden="true"><path d="M2 7c3-5 10-6 15-2l5-4v12l-5-4c-5 4-12 3-15-2z" fill="currentColor"/><circle cx="7" cy="6" r="1.1" fill="var(--bg,#111)"/></svg>';
+const MONT = '<svg class="mont" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 13 L8 4 L11 8 L15 2 L23 13 Z" fill="currentColor"/></svg>';
+const estMokattam = (x) => x.mokattam && x.jeune;
 const estNinive = (x) => x.periodeJeuneId === 'ninive' && x.jeune;
 const PAR_JEUNE = { ninive: '#3E7CA6', 'nativite-jeune': '#A2803A', apotres: '#3F8A5A', vierge: '#5468B8', 'paramoun-nativite': '#A2803A', 'paramoun-theophanie': '#3E7CA6' };
 function teinte(x) {
@@ -268,6 +270,22 @@ function carteRepons(D, c, sem) {
   };
   return `<section class="carte repons">${barre}${l.map((r) => `<div class="str" data-g="${grp(r)}"${grp(r) !== g0 ? ' hidden' : ''}><small class="etiquette">${AR() ? r.titreAr : r.titre}</small>${corps(r)}</div>`).join('')}<small class="mut src">${AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre'}</small></section>`;
 }
+// Les 3 jours du mont Mokattam (début du jeûne de la Nativité) : carte + histoire
+function carteMokattam(j) {
+  const x = jour(j); if (!estMokattam(x)) return '';
+  const ev = evenementsAutourDe(j).find((e) => e.id === 'mokattam' && j >= e.debut && j <= e.fin), k = ev ? j - ev.debut + 1 : 1;
+  const H = AR() ? [
+    'في القرن العاشر، في عهد الخليفة الفاطمي المعز لدين الله، طُلب من البابا أبرآم بن زرعة، البطريرك الثاني والستين، أن يثبت صدق قول السيد المسيح: «لو كان لكم إيمان مثل حبة خردل لكنتم تقولون لهذا الجبل انتقل من هنا إلى هناك فينتقل». وإن لم يحدث ذلك، يتعرض المسيحيون للخطر.',
+    'طلب البابا مهلة ثلاثة أيام، صام فيها الشعب كله وصلّى. وفي فجر اليوم الثالث ظهرت له السيدة العذراء، وأرشدته إلى رجل بسيط، سمعان الدباغ، ليصلي معه.',
+    'خرج البابا مع الكهنة والشعب وسمعان إلى جبل المقطم، وصرخوا «يا رب ارحم» مع المطانيات، فارتفع الجبل وتحرك أمام الخليفة. ومنذ ذلك الحين أُضيفت هذه الأيام الثلاثة إلى صوم الميلاد تذكاراً للمعجزة، فصار ٤٣ يوماً.'
+  ] : [
+    'Au Xe siècle, sous le calife fatimide al-Muʿizz, le pape Abraam Ibn Zaraa, 62e patriarche d’Alexandrie, est mis au défi de prouver la parole du Christ : « Si vous aviez de la foi comme un grain de sénevé, vous diriez à cette montagne : Transporte-toi d’ici là, et elle se transporterait. » En cas d’échec, les chrétiens d’Égypte étaient menacés.',
+    'Le pape demande trois jours. Tout le peuple jeûne et prie avec lui. À l’aube du troisième jour, la Vierge Marie lui apparaît et lui indique un homme humble, Simon le Tanneur, avec qui il doit prier.',
+    'Le pape sort avec le clergé, le peuple et Simon vers le mont Mokattam. Ils crient « Kyrie eleison » en se prosternant, et la montagne se soulève et se déplace sous les yeux du calife. Depuis, ces trois jours ont été ajoutés au jeûne de la Nativité en mémoire du miracle : il dure 43 jours au lieu de 40.'
+  ];
+  return `<section class="carte carte-patron carte-commemo carte-mok"><span class="mont-gros">${MONT}</span><span><small class="etiquette">${AR() ? 'صوم الميلاد · جبل المقطم' : 'Jeûne de la Nativité · mont Mokattam'}</small><b class="serif">${AR() ? `اليوم ${n(k)} من ٣` : `Jour ${n(k)} sur 3 du mont Mokattam`}</b><small class="mut">${AR() ? 'أيام مضافة تذكاراً لمعجزة نقل الجبل' : 'Jours ajoutés en mémoire du miracle de la montagne'}</small></span></section>
+  <details class="carte dox histoire-mok"><summary><b>${AR() ? 'قصة نقل جبل المقطم' : 'L’histoire du mont Mokattam'}</b></summary>${H.map((p) => `<p class="fr"${AR() ? ' dir="rtl" lang="ar"' : ''}>${esc(p)}</p>`).join('')}<small class="mut src">${AR() ? 'ملخص من التقليد القبطي' : 'Résumé de la tradition copte'}</small></details>`;
+}
 function carteCommemo(j) {
   const nom = commemoMensuelle(j); if (!nom) return '';
   const cle = ICO_COMMEMO[nom], ic = window.ICONES && window.ICONES[cle], c = jdnVersCopte(j);
@@ -328,7 +346,7 @@ function vueJour() {
   const evts = evenementsDu(sel);
   const listeEvts = evts.length ? evts.map((e) => `<div class="evt"><span class="evt-h">${n(e.debut)}</span><span class="evt-t">${esc(e.titre)}${e.lieu >= 0 ? `<small>${esc(PAR[e.lieu].adresse.replace(/^.*\d{5} /, ''))}</small>` : ''}</span><button class="mini" data-a="supprEvt" data-id="${e.id}" aria-label="${t('supprimer')} ${esc(e.titre)}">${icone.croix}</button></div>`).join('') : `<p class="mut">${t('aucunEvenement')}</p>`;
   const apres = [...evenementsAnneeCopte(c.an), ...evenementsAnneeCopte(c.an + 1)].filter((e) => e.debut > sel).sort((a, b) => a.debut - b.debut);
-  const pj = apres.find((e) => (e.type === 'jeune' || e.type === 'careme') && !e.id.startsWith('paramoun'));
+  const pj = apres.find((e) => (e.type === 'jeune' || e.type === 'careme') && !e.id.startsWith('paramoun') && e.id !== 'mokattam');
   const riteIds = Object.entries(RITE_EVT).filter(([k]) => RITES.find((r) => r.id === k && r.groupe === 'p'));
   const pr = apres.find((e) => riteIds.some(([, ev]) => ev === e.id));
   const riteId = pr ? riteIds.find(([, ev]) => ev === pr.id)[0] : null;
@@ -351,6 +369,7 @@ function vueJour() {
       </div>
     </section>
     ${carteOffices(sel)}
+    ${carteMokattam(sel)}
     ${carteCommemo(sel)}
     ${(() => { const c = jdnVersCopte(sel); if (c.mois !== 4 || c.jour > 28) return ''; const w = semaineKiahk(sel), ord = ['', '1re', '2e', '3e', '4e'];
       return `<section class="carte carte-patron carte-commemo"><span><small class="etiquette">${AR() ? 'شهر كيهك' : 'Mois de Kiahk'}</small><b class="serif">${AR() ? `الأسبوع ${n(w)} من كيهك` : `${ord[w]} semaine de Kiahk`}</b><small class="mut">${AR() ? 'المردات والألحان الخاصة بهذا الأسبوع · اللحن الكيهكي' : 'Répons et chants de cette semaine · mélodie de Kiahk'}</small></span></section>${carteRepons((window.SAINTS || {}).kiahk, null, w)}`; })()}
@@ -413,10 +432,10 @@ function vueMois() {
     for (let k = 0; k < 7; k++, j++) {
       if (j < premier || j > dernier) { grille += '<span></span>'; continue; }
       const x = jour(j), fill = teinte(x), evs = evenementsDu(j).length;
-      const cls = ['case-mois', j === S.sel ? 'choisi' : '', j === auj ? 'auj' : '', fill ? 'pleine' : '', x.couleur === 'resurrection' ? 'resur' : '', (x.couleur === 'careme' || x.couleur === 'semaine-sainte') ? 'violette' : ''].join(' ');
+      const cls = ['case-mois', j === S.sel ? 'choisi' : '', j === auj ? 'auj' : '', fill ? 'pleine' : '', x.couleur === 'resurrection' ? 'resur' : '', (x.couleur === 'careme' || x.couleur === 'semaine-sainte') ? 'violette' : '', estMokattam(x) ? 'mokattam' : ''].join(' ');
       grille += `<button class="${cls}" data-a="voirJour" data-j="${j}" ${fill ? `style="--fill:${fill}"` : ''} aria-label="${esc(fGreg(j) + ', ' + fCopteCourt(j) + (x.jeune ? ', ' + t('jeune') : '') + (x.fetes.length ? ', ' + x.fetes.join(', ') : ''))}">
         ${CP() ? `<b>${n(jdnVersCopte(j).jour)}</b><small>${gCourt(j)}</small>` : `<b>${n(jdnVersGreg(j).d)}</b><small>${n(jdnVersCopte(j).jour)} ${AR() ? '' : jdnVersCopte(j).nomMois.slice(0, 3) + '.'}</small>`}
-        ${x.fetes.length && x.couleur !== 'resurrection' ? '<i class="pt-fete"></i>' : ''}${evs || officesDu(j).some((o) => o.mienne) ? '<i class="pt-evt"></i>' : ''}${x.couleur === 'mercredi-vendredi' ? '<i class="trait"></i>' : ''}${estNinive(x) ? `<i class="poissons-case">${POISSON}${POISSON}</i>` : ''}${patronsDuJ(j).length ? '<i class="pt-patron"></i>' : ''}</button>`;
+        ${x.fetes.length && x.couleur !== 'resurrection' ? '<i class="pt-fete"></i>' : ''}${evs || officesDu(j).some((o) => o.mienne) ? '<i class="pt-evt"></i>' : ''}${x.couleur === 'mercredi-vendredi' ? '<i class="trait"></i>' : ''}${estNinive(x) ? `<i class="poissons-case">${POISSON}${POISSON}</i>` : ''}${estMokattam(x) ? `<i class="mont-case">${MONT}</i>` : ''}${patronsDuJ(j).length ? '<i class="pt-patron"></i>' : ''}</button>`;
     }
   }
   const s = jour(S.sel), notes = [];
@@ -426,10 +445,11 @@ function vueMois() {
   { const cm = commemoMensuelle(S.sel); if (cm) notes.push((ICO_COMMEMO[cm] === 'gabriel' ? (AR() ? 'تذكار: ' : 'Fête : ') : AR() ? 'تذكار شهري: ' : 'Commémoration mensuelle : ') + cm + '.'); }
   if (s.fetes.length) notes.push(s.fetes.join(' · ') + '.');
   if (s.jeune) { notes.push(s.libelleJeune + '.'); if (s.niveau) notes.push(s.niveau + '.'); }
+  if (estMokattam(s)) notes.push(AR() ? 'من الأيام الثلاثة المضافة تذكاراً لمعجزة نقل جبل المقطم.' : 'Un des 3 jours ajoutés en mémoire du miracle du mont Mokattam.');
   if (!s.jeune && !s.fetes.length) notes.push(s.cinquanteJours ? t('cinquante') : t('pasDeJeune'));
   evenementsDu(S.sel).forEach((e) => notes.push(`${n(e.debut)} · ${e.titre}.`));
   const legende = [`<i class="sw" style="background:var(--careme)"></i>${t('legCareme')}`, `<i class="sw" style="background:var(--ochrebg);box-shadow:inset 0 0 0 1px var(--ochreline)"></i>${t('legJeune')}`,
-    `<i class="trait-l"></i>${t('legMV')}`, `<i class="pt" style="background:var(--coral)"></i>${t('legFete')}`, `<i class="pt" style="background:var(--gold)"></i>${AR() ? 'عيد شفيع' : 'Saint patron'}`, `<i class="sw" style="box-shadow:inset 0 0 0 1.5px var(--gold)"></i>${t('legAuj')}`].map((l) => `<span>${l}</span>`).join('');
+    `<i class="sw sw-mok"></i>${AR() ? 'المقطم' : 'Mokattam'}`, `<i class="trait-l"></i>${t('legMV')}`, `<i class="pt" style="background:var(--coral)"></i>${t('legFete')}`, `<i class="pt" style="background:var(--gold)"></i>${AR() ? 'عيد شفيع' : 'Saint patron'}`, `<i class="sw" style="box-shadow:inset 0 0 0 1.5px var(--gold)"></i>${t('legAuj')}`].map((l) => `<span>${l}</span>`).join('');
   return `${CP() ? entete(titreG, `${nomMoisC(cs.mois)} ${n(cs.an)}`) : entete(titreC, `${maj(nomMoisG(m))} ${n(y)}`)}
   <div class="contenu">
     <div class="nav"><button class="fl" data-a="moisDecal" data-d="-1" aria-label="${t('precedent')}">${fleche('prev')}</button>
@@ -560,14 +580,14 @@ function vueAnnee() {
     let cases = '<span></span>'.repeat(colonne(premier));
     for (let j = premier; j <= dernier; j++) {
       const x = jour(j), fill = teinte(x), fe = x.fetesIds.some((f) => !f.startsWith('29-')) && R().calques.fetes;
-      const cls = ['mc', j === auj ? 'auj' : '', fill ? 'pleine' : '', x.couleur === 'resurrection' ? 'resur' : '', fe ? 'fete' : '', (x.couleur === 'careme' || x.couleur === 'semaine-sainte') ? 'violette' : ''].join(' ');
+      const cls = ['mc', j === auj ? 'auj' : '', fill ? 'pleine' : '', x.couleur === 'resurrection' ? 'resur' : '', fe ? 'fete' : '', (x.couleur === 'careme' || x.couleur === 'semaine-sainte') ? 'violette' : '', estMokattam(x) ? 'mokattam' : ''].join(' ');
       cases += `<span class="${cls}" ${fill ? `style="--fill:${fill}"` : ''}>${n(CP() ? jdnVersCopte(j).jour : jdnVersGreg(j).d)}</span>`;
     }
     const cur = auj >= premier && auj <= dernier, g1 = jdnVersGreg(premier), g2 = jdnVersGreg(dernier);
     mois += `<button class="mini-mois${cur ? ' cur' : ''}" data-a="ouvrirMois" data-j="${cur ? auj : premier}"><b>${CP() ? nomMoisC(m) : maj(nomMoisG(m))}</b><small>${CP() ? (g1.m === g2.m ? maj(nomMoisG(g1.m)) : maj(nomMoisG(g1.m)) + ' · ' + nomMoisG(g2.m)) : c1.mois === c2.mois ? nomMoisC(c1.mois) : nomMoisC(c1.mois) + ' · ' + nomMoisC(c2.mois)}</small><span class="mini-grille">${cases}</span></button>`;
   }
   const a1 = jdnVersCopte(gregVersJdn(y, 1, 1)).an;
-  const legende = [`<i class="sw" style="background:var(--careme)"></i>${t('legCareme')}`, `<i class="sw" style="background:var(--careme2)"></i>${t('legSS')}`, `<i class="sw" style="background:var(--jeunefill)"></i>${t('legJeune')}`,
+  const legende = [`<i class="sw" style="background:var(--careme)"></i>${t('legCareme')}`, `<i class="sw" style="background:var(--careme2)"></i>${t('legSS')}`, `<i class="sw" style="background:var(--jeunefill)"></i>${t('legJeune')}`, `<i class="sw sw-mok"></i>${AR() ? 'المقطم' : 'Mokattam'}`,
     `<b style="color:var(--coraltx)">${n(12)}</b>${t('legFete')}`, `<i class="sw" style="background:var(--resur)"></i>${t('legRes')}`].map((l) => `<span>${l}</span>`).join('');
   const yP = CP() ? jdnVersGreg(copteVersJdn(anC, 8, 1)).y : y;
   return `${CP() ? entete(`${n(jdnVersGreg(copteVersJdn(anC, 1, 1)).y)} – ${n(jdnVersGreg(finMoisC(anC, 13)).y)}`, AR() ? `${n(anC)} للشهداء` : `${anC} des Martyrs`) : entete(AR() ? `${n(a1)} – ${n(a1 + 1)} للشهداء` : `${a1} – ${a1 + 1} des Martyrs`, n(y))}

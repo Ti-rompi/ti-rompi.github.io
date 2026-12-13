@@ -355,3 +355,11 @@ button.carte-patron { width: 100%; text-align: start; font: inherit; color: inhe
 .couplet { position: relative; padding-inline-start: 22px; }
 .couplet + .couplet { margin-top: 12px; }
 .croix-c { position: absolute; inset-inline-start: 0; top: 2px; color: var(--gold); font-size: 16px; line-height: 1; }
+
+.case-mois.mokattam,.mc.mokattam{background:repeating-linear-gradient(135deg,var(--fill) 0 7px,color-mix(in srgb,var(--fill) 55%,var(--gold)) 7px 10px)}
+.mc.mokattam{background:repeating-linear-gradient(135deg,var(--fill) 0 3px,color-mix(in srgb,var(--fill) 50%,var(--gold)) 3px 5px)}
+.mont-case{position:absolute;bottom:3px;inset-inline-start:5px;width:14px;height:9px;color:var(--gold);display:flex}
+.mont-case svg,.mont-gros svg{width:100%;height:100%}
+.sw-mok{background:repeating-linear-gradient(135deg,var(--ochrebg) 0 3px,var(--gold) 3px 5px)!important}
+.mont-gros{flex:none;width:54px;height:34px;color:var(--gold);display:flex;align-self:center}
+.histoire-mok p.fr{line-height:1.55;margin:.6em 0}
