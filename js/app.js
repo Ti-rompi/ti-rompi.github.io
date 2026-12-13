@@ -913,7 +913,10 @@ let derniereVue = null;
 function rendre(garderFocus) {
   const actif = document.activeElement, idFocus = actif && actif.id, pos = actif && actif.selectionStart;
   const defile = $app.querySelector('.contenu') ? $app.querySelector('.contenu').scrollTop : 0;
-  $app.innerHTML = `<div class="ecran${derniereVue !== S.vue ? ' entree' : ''}">${VUES[S.vue]()}</div>`;
+  // pas de paroisse choisie : bandeau tout en haut des vues principales
+  const bandeau = !(P.paroisse.idx >= 0) && ['jour', 'semaine', 'mois', 'annee', 'avenir', 'actus'].includes(S.vue)
+    ? `<button class="bandeau-paroisse" data-a="ouvrir" data-v="paroisse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M9.5 4.5h5M6 21V11l6-4 6 4v10M10 21v-5h4v5M3 21h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${AR() ? 'اختر كنيستك في الإعدادات' : 'Sélectionne ta paroisse dans les réglages'}</span>${fleche('next')}</button>` : '';
+  $app.innerHTML = `<div class="ecran${derniereVue !== S.vue ? ' entree' : ''}">${bandeau}${VUES[S.vue]()}</div>`;
   if (derniereVue === S.vue && $app.querySelector('.contenu')) $app.querySelector('.contenu').scrollTop = defile;
   if (derniereVue !== S.vue) { try { window.scrollTo(0, 0); } catch (e) {} }
   derniereVue = S.vue;
