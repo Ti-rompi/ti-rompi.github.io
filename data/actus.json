@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-12T09:29:31+00:00",
+ "maj": "2026-12-13T01:59:07+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -9,7 +9,17 @@
     {
      "id": "bxOHMI_pdBc",
      "titre": "Divine Liturgie du Samedi de en présence de Mgr Anba Marc - 12/12/2026",
-     "date": "2026-12-12T07:27:38+00:00"
+     "date": "2026-12-12T22:15:43+00:00"
+    },
+    {
+     "id": "_2kUTC_30Ns",
+     "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 12/12/2026",
+     "date": "2026-12-12T22:03:46+00:00"
+    },
+    {
+     "id": "st9_GQCz-5w",
+     "titre": "Louange de minuit de Kiahk du Dimanche - 12/12/2026",
+     "date": "2026-12-12T17:16:47+00:00"
     },
     {
      "id": "56ti5QUM54E",
@@ -70,16 +80,6 @@
      "id": "lCSNuIYNlq8",
      "titre": "Louange de minuit du mercredi - 31/11/2026",
      "date": "2026-12-02T07:07:37+00:00"
-    },
-    {
-     "id": "wzSaLzw3myY",
-     "titre": "Louange de minuit du mardi - 30/11/2026",
-     "date": "2026-12-01T07:01:53+00:00"
-    },
-    {
-     "id": "heRB9X79qfI",
-     "titre": "Divine liturgie du Dimanche en présence de Mgr Anba Marc - 29/11/2026",
-     "date": "2026-11-29T22:02:50+00:00"
     }
    ]
   },
@@ -171,6 +171,16 @@
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
     {
+     "id": "z7XXkgsqKzA",
+     "titre": "Louange de Minuit du 1er Dimanche de Kiahk - 12/12/2026",
+     "date": "2026-12-12T16:11:59+00:00"
+    },
+    {
+     "id": "hgV0NsREVBE",
+     "titre": "Office de l’encens du soir 1er Dimanche de Kiahk - 12/12/2026",
+     "date": "2026-12-12T15:24:37+00:00"
+    },
+    {
      "id": "Vlnx5VVvto0",
      "titre": "Divine Liturgie du Dimanche - 06/12/2026",
      "date": "2026-12-06T22:07:35+00:00"
@@ -234,16 +244,6 @@
      "id": "w8J90FjYp3s",
      "titre": "Divine Liturgie du Dimanche 04/10/2026",
      "date": "2026-10-04T20:42:17+00:00"
-    },
-    {
-     "id": "IzJuqeFxMX0",
-     "titre": "Mariage de Monika & Daniel - 04/02/2026",
-     "date": "2026-10-04T13:04:25+00:00"
-    },
-    {
-     "id": "OQSHQiJGugc",
-     "titre": "Office de l’encens du soir à l’occasion de la Fête de la Croix - 26/09/2026",
-     "date": "2026-09-27T05:40:34+00:00"
     }
    ]
   },
@@ -501,7 +501,12 @@
     {
      "id": "4KaamJWkmVA",
      "titre": "Divine Liturgie du Samedi - 12/12/2026",
-     "date": "2026-12-12T07:33:04+00:00"
+     "date": "2026-12-12T22:14:59+00:00"
+    },
+    {
+     "id": "UIXuZ28BjBE",
+     "titre": "Louange de minuit de Kiahk du dimanche  - 12/12/2026",
+     "date": "2026-12-12T16:12:27+00:00"
     },
     {
      "id": "WuQF-0vQFSU",
@@ -567,11 +572,6 @@
      "id": "JG2Tb0pYoKE",
      "titre": "Divine Liturgie du Dimanche - 08/11/2026",
      "date": "2026-11-08T22:01:42+00:00"
-    },
-    {
-     "id": "EyIdJ-l3SQ0",
-     "titre": "Divine Liturgie du Samedi - 07/11/2026",
-     "date": "2026-11-07T22:54:44+00:00"
     }
    ]
   },
@@ -745,6 +745,16 @@
    "id": "UCEtQNbXQeUDmOgJISEHFZSA",
    "videos": [
     {
+     "id": "DwlBk5kJq-k",
+     "titre": "十 Divine Liturgie du Samedi 121 Décembre 2026 十Père Joseph Stefanos",
+     "date": "2026-12-12T15:41:24+00:00"
+    },
+    {
+     "id": "ok-zxcL1RgM",
+     "titre": "十 Divine Liturgie du Samedi 14 novembre 2026 十Père Joseph Stefanos",
+     "date": "2026-12-12T15:32:31+00:00"
+    },
+    {
      "id": "Z_aMzl4cohk",
      "titre": "十 Divine Liturgie du Samedi 03 Octobre 2026 十Père Joseph Stefanos",
      "date": "2026-10-11T16:52:59+00:00"
@@ -808,16 +818,6 @@
      "id": "qmLn8NY9zGc",
      "titre": "十 Divine Liturgie du Samedi 22 novembre 2025 十 le Père Biktor - Anba Bishoy.",
      "date": "2025-11-22T17:44:58+00:00"
-    },
-    {
-     "id": "sHKXQuccZ-E",
-     "titre": "十 Divine Liturgie du Samedi 18/10/2025 十",
-     "date": "2025-10-19T08:38:10+00:00"
-    },
-    {
-     "id": "XIhggsodbWA",
-     "titre": "12-07-2025 - FETE DES APOTRES",
-     "date": "2025-07-13T15:53:04+00:00"
     }
    ]
   },
