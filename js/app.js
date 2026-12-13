@@ -353,6 +353,7 @@ function vueJour() {
   return `${entete(`${nomMoisC(c.mois)} ${n(c.an)}`, `${maj(nomMoisG(g.m))} ${n(g.y)}`)}
   <div class="contenu">
     <div class="bande"><button class="fl" data-a="decaler" data-d="-7" aria-label="${t('precedent')}">${fleche('prev')}</button><div class="bande-jours">${bande}</div><button class="fl" data-a="decaler" data-d="7" aria-label="${t('suivant')}">${fleche('next')}</button></div>
+    ${carteSaviez(sel)}
     <section class="carte heros">
       <div class="heros-gauche">
         <span class="grand-num">${grandCopte ? n(c.jour) : n(g.d)}</span>
@@ -770,7 +771,8 @@ function vueReglages() {
     </div>
     <h3 class="sous-titre">${g.paroisse}</h3><div class="groupe">
       <button class="ligne-reglage lien-ligne" data-a="ouvrir" data-v="paroisse"><span><b>${L.paroisse}</b><small>${ch ? esc(ch.nom.replace(/^Paroisse (de la |de |)/, '')) : t('choisirParoisse')}</small></span>${fleche('next')}</button>
-      <button class="ligne-reglage lien-ligne" data-a="ouvrir" data-v="saints"><span><b>${AR() ? 'شفعاء كنائس الإيبارشية' : 'Saints patrons du diocèse'}</b><small>${AR() ? 'الذكصولوجيات والمردات والسير والفيديوهات' : 'Axios, répons, doxologies, histoires, vidéos'}</small></span>${fleche('next')}</button></div>
+      <button class="ligne-reglage lien-ligne" data-a="ouvrir" data-v="saints"><span><b>${AR() ? 'شفعاء كنائس الإيبارشية' : 'Saints patrons du diocèse'}</b><small>${AR() ? 'الذكصولوجيات والمردات والسير والفيديوهات' : 'Axios, répons, doxologies, histoires, vidéos'}</small></span>${fleche('next')}</button>
+      <button class="ligne-reglage lien-ligne" data-a="ouvrir" data-v="saviez"><span><b>${AR() ? 'هل تعلم؟' : 'Le saviez-vous ?'}</b><small>${AR() ? 'الصوم والأعياد والتقويم' : 'Jeûnes, Carême, Paramoun, année des Martyrs…'}</small></span>${fleche('next')}</button></div>
     <h3 class="sous-titre">${g.calques}</h3><div class="groupe">
       ${interrupteur('cal-jeunes', r.calques.jeunes, L.jeunes, L.jeunesSub)}${interrupteur('cal-careme', r.calques.careme, L.careme, L.caremeSub)}
       ${interrupteur('cal-mv', r.calques.mv, L.mv)}${interrupteur('cal-fetes', r.calques.fetes, L.fetes)}
@@ -908,7 +910,65 @@ function vueSaint() {
 }
 
 // ------------------------------------------------------------- rendu et navigation
-const VUES = { jour: vueJour, semaine: vueSemaine, mois: vueMois, annee: vueAnnee, avenir: vueAVenir, actus: vueActus, recherche: vueRecherche, rites: vueRites, paroisse: vueParoisse, evenement: vueEvenement, reglages: vueReglages, nouveautes: vueNouveautes, saint: vueSaint, saints: vueSaints };
+// ------------------------------------------------------------- Le saviez-vous ?
+// Chaque fiche : titre, texte (paragraphes ; une ligne « - » = liste), quand elle est mise en avant (prio : la plus haute gagne)
+const SAVIEZ = [
+  { id: 'paramoun', prio: 9, titre: 'Qu’est-ce que le Paramoun ?', quand: 'Les jours de Paramoun',
+    actif: (j, x) => /^paramoun/.test(x.periodeJeuneId || ''),
+    texte: ['« Paramoun » vient d’un mot grec qui veut dire « préparation » ou « veille ». C’est le ou les jours de jeûne strict juste avant la Nativité et la Théophanie (le Baptême du Christ).',
+      'On le jeûne sans poisson, avec abstinence jusqu’au soir, et l’Église y chante des hymnes propres pour se préparer à la fête.',
+      'Comme on ne jeûne pas jusqu’au soir le samedi et le dimanche, sa durée dépend du jour de la fête :',
+      '- en temps normal, il ne dure qu’un jour, la veille ;', '- si la fête tombe un dimanche ou un lundi, il commence dès le vendredi et dure alors 2 ou 3 jours.'] },
+  { id: 'nativite', prio: 8, titre: 'Pourquoi le jeûne de la Nativité dure-t-il 43 jours ?', quand: 'Pendant le jeûne de la Nativité',
+    actif: (j, x) => x.periodeJeuneId === 'nativite-jeune' || x.mokattam,
+    texte: ['À l’origine, ce jeûne durait 40 jours, comme les 40 jours de Moïse sur le Sinaï avant de recevoir les Tables de la Loi : nous nous préparons de même à accueillir le Verbe de Dieu fait chair.',
+      'Au Xe siècle, sous le pape Abraam Ibn Zaraa, l’Église a ajouté 3 jours en mémoire du miracle du mont Mokattam : le peuple avait jeûné trois jours, puis la montagne s’était déplacée par la prière. Depuis, le jeûne compte 43 jours. Dans Ti rompi, ce sont les trois jours rayés avec la petite montagne.',
+      'Il commence vers le 16 Hatour (25 novembre) et se termine à la Nativité, le 29 Kiahk. Le poisson y est permis, sauf pendant le Paramoun final.'] },
+  { id: 'careme', prio: 8, titre: 'Quelles sont les semaines du Grand Carême ?', quand: 'Pendant le Grand Carême',
+    actif: (j, x) => ['careme', 'lazare', 'rameaux'].includes(x.periodeJeuneId),
+    texte: ['Le Grand Carême dure 55 jours, en trois parties :', '- une semaine de préparation ;', '- les 40 jours, en mémoire du jeûne du Christ au désert ;', '- la Semaine sainte, la semaine de la Passion.',
+      'Chaque dimanche a son Évangile et son nom :', '- 1er : de la Préparation, aussi appelé dimanche des Trésors (« Amassez-vous des trésors dans le ciel ») ;', '- 2e : de la Tentation ;', '- 3e : du Fils prodigue ;', '- 4e : de la Samaritaine ;', '- 5e : du Paralytique ;', '- 6e : de l’Aveugle-né ;', '- 7e : des Rameaux, qui ouvre la Semaine sainte, la veille étant le samedi de Lazare.',
+      'C’est un jeûne sans poisson et avec abstinence, le plus important de l’année.'] },
+  { id: 'poisson', prio: 6, titre: 'Pourquoi des jeûnes avec ou sans poisson ?', quand: 'Pendant chaque jeûne',
+    actif: (j, x) => x.jeune && !!x.periodeJeuneId,
+    texte: ['Pendant un jeûne copte, on ne mange aucun produit d’origine animale : ni viande, ni lait, ni œufs, ni beurre, ni fromage. La différence porte sur le poisson.',
+      '- Jeûnes sans poisson, les plus stricts : le Grand Carême, la Semaine sainte, Ninive, les Paramouns, le mercredi et le vendredi. On y ajoute souvent l’abstinence : ne rien manger jusqu’à une certaine heure de la journée.', '- Jeûnes avec poisson : la Nativité, les Apôtres et la Vierge.',
+      'Cette gradation suit l’importance de chaque jeûne : les plus proches de la Passion du Christ sont les plus exigeants. Il y a quelques exceptions joyeuses : pendant le Grand Carême, le poisson est permis le jour de l’Annonciation et le dimanche des Rameaux.',
+      'Le jeûne n’est pas un régime : il accompagne la prière et le partage. On l’adapte à sa santé et à son âge, avec son père de confession.'] },
+  { id: 'mv', prio: 5, titre: 'Pourquoi jeûner le mercredi et le vendredi ?', quand: 'Le mercredi et le vendredi',
+    actif: (j, x) => x.couleur === 'mercredi-vendredi',
+    texte: ['Cette pratique remonte aux tout premiers chrétiens : la Didachè, un texte du Ier ou du IIe siècle, demande déjà de jeûner ces deux jours-là.',
+      '- Le mercredi rappelle le jour où l’on a comploté contre le Christ et où Judas a accepté de le livrer pour trente pièces d’argent.', '- Le vendredi rappelle sa Crucifixion et sa mort sur la Croix.',
+      'Chaque semaine, ces deux jours font ainsi revivre la Passion. On ne les jeûne pas pendant les 50 jours entre Pâques et la Pentecôte, temps de joie, ni quand la Nativité ou la Théophanie tombe un de ces jours-là. Ce jeûne se fait sans poisson.'] },
+  { id: 'veille', prio: 4, titre: 'Pourquoi le jour liturgique commence-t-il la veille au soir ?', quand: 'La veille des grandes fêtes',
+    actif: (j) => evenementsAutourDe(j + 1).some((e) => e.type === 'fete-majeure' && e.debut === j + 1),
+    texte: ['Dans la Genèse, chaque jour de la création se termine ainsi : « Il y eut un soir, il y eut un matin ». L’Église garde cet ordre : un jour commence au coucher du soleil, pas à minuit.',
+      'C’est pour ça que l’office de l’encens du soir (les vêpres) appartient déjà au jour suivant. La louange de minuit (la Tasbeha), l’office de l’aube puis la liturgie viennent ensuite. Une fête commence donc dès la veille au soir.',
+      'Dans Ti rompi, la vue Jour indique l’heure du coucher du soleil à Paris, par exemple « Dès 16 h 55 : veille du 4 Kiahk ». À partir de cette heure-là, l’Église vit déjà le jour suivant.'] },
+  { id: 'martyrs', prio: 3, titre: 'Pourquoi l’« année des Martyrs » ?', quand: 'De Nasie au Nayrouz',
+    actif: (j) => { const c = jdnVersCopte(j); return c.mois === 13 || (c.mois === 1 && c.jour <= 1); },
+    texte: ['Le calendrier copte ne compte pas les années depuis la naissance du Christ, mais depuis 284, l’année où Dioclétien est devenu empereur romain. C’est l’« ère des Martyrs » (Anno Martyrum, abrégé A.M.).',
+      'Sous Dioclétien, la persécution des chrétiens a été d’une violence particulière en Égypte : des milliers de fidèles ont donné leur vie plutôt que de renier le Christ. Pour garder leur mémoire, l’Église copte a fait de cette date le point de départ de son calendrier.',
+      'Pour passer d’une année à l’autre, il suffit d’enlever 283 ou 284 à l’année grégorienne : l’année 1743 des Martyrs va de septembre 2026 à septembre 2027. C’est aussi pour cette raison que le Nayrouz, le nouvel an, est la fête de tous les martyrs.'] },
+];
+const saviezDu = (j) => { const x = jour(j); return SAVIEZ.filter((s) => s.actif(j, x)).sort((a, b) => b.prio - a.prio); };
+function texteSaviez(s) {
+  let h = '', liste = false;
+  s.texte.forEach((l) => { if (l.startsWith('- ')) { if (!liste) { h += '<ul>'; liste = true; } h += `<li>${esc(l.slice(2))}</li>`; } else { if (liste) { h += '</ul>'; liste = false; } h += `<p>${esc(l)}</p>`; } });
+  return h + (liste ? '</ul>' : '');
+}
+function carteSaviez(j) {
+  const s = saviezDu(j)[0]; if (!s) return '';
+  return `<details class="carte saviez-une"><summary><span class="sv-q">?</span><span><small class="etiquette">${AR() ? 'هل تعلم؟' : 'Le saviez-vous ?'}</small><b>${esc(s.titre)}</b></span></summary><div class="sv-texte">${texteSaviez(s)}</div><button class="lien" data-a="ouvrir" data-v="saviez">${AR() ? 'كل الأسئلة' : 'Toutes les questions'} ${fleche('next')}</button></details>`;
+}
+function vueSaviez() {
+  const auj = aujCivil(), now = saviezDu(auj).map((s) => s.id);
+  const l = [...SAVIEZ].sort((a, b) => (now.includes(b.id) - now.includes(a.id)) || (now.indexOf(a.id) - now.indexOf(b.id)));
+  return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'هل تعلم؟' : 'Le saviez-vous ?'}</h1></header>
+  <div class="contenu liste-saviez">${l.map((s) => `<details class="carte saviez${now.includes(s.id) ? ' maintenant' : ''}"${now[0] === s.id ? ' open' : ''}><summary><span><b>${esc(s.titre)}</b><small class="mut">${now.includes(s.id) ? `<i class="chip-now">${AR() ? 'الآن' : 'En ce moment'}</i> ` : ''}${esc(s.quand)}</small></span></summary><div class="sv-texte">${texteSaviez(s)}</div></details>`).join('')}</div>${fab()}`;
+}
+
+const VUES = { jour: vueJour, semaine: vueSemaine, mois: vueMois, annee: vueAnnee, avenir: vueAVenir, actus: vueActus, recherche: vueRecherche, rites: vueRites, paroisse: vueParoisse, evenement: vueEvenement, reglages: vueReglages, nouveautes: vueNouveautes, saint: vueSaint, saints: vueSaints, saviez: vueSaviez };
 let derniereVue = null;
 function rendre(garderFocus) {
   const actif = document.activeElement, idFocus = actif && actif.id, pos = actif && actif.selectionStart;
