@@ -193,9 +193,10 @@ function entete(titreCopte, titre) {
   const onglets = ['jour', 'semaine', 'mois', 'annee', 'avenir', 'actus'].map((v) => `<button class="onglet${S.vue === v ? ' actif' : ''}" data-a="vue" data-v="${v}" ${S.vue === v ? 'aria-current="page"' : ''}>${v === 'avenir' ? (AR() ? 'القادم' : 'À venir') : v === 'actus' ? (AR() ? 'أخبار' : 'Actus') + (S.vue !== 'actus' && actusNouvelles() ? `<i class="pastille-new" aria-label="${actusNouvelles()} nouvelles"></i>` : '') : t(v)}</button>`).join('');
   return `<header class="entete">
     <div class="ligne-titre">
+      <button class="rond btn-menu" data-a="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <div class="titres"><span class="surtitre">${esc(titreCopte)}</span><h1 class="titre">${esc(titre)}</h1></div>
       <div class="actions"><button class="pilule" data-a="aujourdhui">${t('aujourdhui')}</button>
-      <button class="rond" data-a="ouvrir" data-v="reglages" aria-label="${t('reglages')}">${icone.reglages}</button></div>
+</div>
     </div>
     <button class="barre-recherche" data-a="ouvrir" data-v="recherche">${icone.loupe}<span>${t('recherche')}</span></button>
     <nav class="onglets" aria-label="${t('vues')}">${onglets}</nav>
@@ -987,7 +988,69 @@ function vueSaviez() {
   <div class="contenu liste-saviez">${l.map((s) => `<details class="carte saviez${now.includes(s.id) ? ' maintenant' : ''}"${now[0] === s.id ? ' open' : ''}><summary><span><b>${esc(s.titre)}</b><small class="mut">${now.includes(s.id) ? `<i class="chip-now">${AR() ? 'الآن' : 'En ce moment'}</i> ` : ''}${esc(s.quand)}</small></span></summary><div class="sv-texte">${texteSaviez(s, auj)}</div></details>`).join('')}</div>${fab()}`;
 }
 
-const VUES = { jour: vueJour, semaine: vueSemaine, mois: vueMois, annee: vueAnnee, avenir: vueAVenir, actus: vueActus, recherche: vueRecherche, rites: vueRites, paroisse: vueParoisse, evenement: vueEvenement, reglages: vueReglages, nouveautes: vueNouveautes, saint: vueSaint, saints: vueSaints, saviez: vueSaviez };
+
+// ------------------------------------------------------------- menu latéral, sacrements, fêtes du Seigneur
+const SACREMENTS = [
+  { nom: 'Le Baptême', ar: 'سر المعمودية', texte: ['Par le baptême, on naît de nouveau de l’eau et de l’Esprit (Jn 3, 5) : on meurt au péché avec le Christ et on ressuscite avec lui. C’est la porte de tous les autres sacrements, et il ne se reçoit qu’une fois.',
+    'Dans l’Église copte, le prêtre bénit l’eau, puis plonge entièrement le baptisé trois fois, au nom du Père, du Fils et du Saint-Esprit. Avant cela, on renonce à Satan tourné vers l’ouest, puis on confesse la foi tourné vers l’est.',
+    'Selon la tradition, les garçons sont baptisés vers le 40e jour et les filles vers le 80e jour après la naissance.'] },
+  { nom: 'La Confirmation (Saint-Myron)', ar: 'سر الميرون', texte: ['Juste après le baptême, le prêtre oint le baptisé avec le saint Myron, en traçant 36 signes de croix sur son corps. C’est le don du Saint-Esprit, qui vient habiter en lui.',
+    'Le baptisé est ensuite revêtu d’un vêtement blanc, signe de pureté, et d’un ruban rouge, signe du sang du Christ qui l’a racheté.',
+    'Le saint Myron est une huile parfumée consacrée par le Pape d’Alexandrie, avec les évêques, pendant la Semaine sainte.'] },
+  { nom: 'La Pénitence et la Confession', ar: 'سر التوبة والاعتراف', texte: ['Le pécheur qui se repent confesse ses péchés devant Dieu, en présence du prêtre, son père de confession. Le prêtre prie alors l’absolution sur sa tête.',
+    'Le Christ a donné ce pouvoir à ses apôtres : « Ceux à qui vous remettrez les péchés, ils leur seront remis » (Jn 20, 23).',
+    'La confession prépare à la communion. Le père de confession accompagne aussi le fidèle dans sa vie spirituelle : le jeûne, la prière, les décisions importantes.'] },
+  { nom: 'L’Eucharistie', ar: 'سر الإفخارستيا', texte: ['C’est le sacrement des sacrements : le pain et le vin deviennent le Corps et le Sang du Christ, que l’on reçoit pour la rémission des péchés et la vie éternelle (Jn 6, 54).',
+    'L’Église copte célèbre trois liturgies : celle de saint Basile, la plus courante, celle de saint Grégoire et celle de saint Cyrille.',
+    'Pour communier, on se prépare par la confession, la prière et un jeûne de plusieurs heures avant la communion.'] },
+  { nom: 'L’Onction des malades', ar: 'سر مسحة المرضى', texte: ['« Quelqu’un parmi vous est-il malade ? Qu’il appelle les prêtres de l’Église, et qu’ils prient pour lui en l’oignant d’huile au nom du Seigneur » (Jc 5, 14).',
+    'Ce sacrement, appelé aussi « prière du Candil » (la lampe), comporte sept prières, sept lectures et sept mèches allumées. Il demande la guérison du corps et de l’âme, et le pardon des péchés.',
+    'Le dernier vendredi du Grand Carême, l’Église le célèbre pour toute l’assemblée.'] },
+  { nom: 'Le Mariage', ar: 'سر الزيجة', texte: ['Par ce sacrement, le Saint-Esprit unit l’homme et la femme en un seul corps, à l’image de l’union du Christ et de l’Église (Ep 5, 32).',
+    'Le prêtre bénit les vêtements et les couronnes, oint les mariés d’huile, puis les couronne : ils deviennent roi et reine de leur foyer. On y chante notamment l’hymne Ti estoli.',
+    'Pour l’Église copte, le mariage est unique et indissoluble.'] },
+  { nom: 'Le Sacerdoce', ar: 'سر الكهنوت', texte: ['Par l’imposition des mains, l’évêque donne la grâce de servir l’autel, comme les apôtres l’ont fait (Ac 6, 6 ; 2 Tm 1, 6).',
+    'Il y a trois degrés : le diaconat, la prêtrise et l’épiscopat. Le diaconat comprend lui-même plusieurs ordres, du lecteur à l’archidiacre.',
+    'Les prêtres sont ordonnés par l’évêque, et les évêques par le Pape d’Alexandrie avec les autres évêques.'] },
+];
+const FETES_SEIGNEUR = {
+  majeures: [['annonciation', 'Annonciation', 'البشارة'], ['nativite', 'Nativité', 'الميلاد'], ['theophanie', 'Théophanie (Baptême du Christ)', 'الغطاس'], ['rameaux', 'Rameaux', 'أحد الشعانين'], ['paques', 'Résurrection', 'القيامة'], ['ascension', 'Ascension', 'الصعود'], ['pentecote', 'Pentecôte', 'العنصرة']],
+  mineures: [['circoncision', 'Circoncision', 'الختان'], ['cana', 'Noces de Cana', 'عرس قانا الجليل'], ['presentation', 'Présentation au Temple', 'دخول المسيح الهيكل'], ['jeudi-saint', 'Jeudi saint (de l’Alliance)', 'خميس العهد'], ['thomas', 'Dimanche de Thomas', 'أحد توما'], ['egypte', 'Entrée du Christ en Égypte', 'دخول المسيح أرض مصر'], ['transfiguration', 'Transfiguration', 'التجلي']],
+};
+function prochaineFois(id, auj) {
+  const an = jdnVersCopte(auj).an;
+  for (const a of [an - 1, an, an + 1]) { const e = evenementsAnneeCopte(a).find((x) => x.id === id && (x.fin || x.debut) >= auj); if (e) return e.debut; }
+  return null;
+}
+function vueFetesSeigneur() {
+  const auj = aujCivil();
+  const dans = (d) => d === 0 ? (AR() ? 'اليوم' : 'aujourd’hui') : d === 1 ? (AR() ? 'غدًا' : 'demain') : AR() ? `بعد ${n(d)} يوم` : `dans ${d} j`;
+  const liste = (l, grande) => l.map(([id, fr, ar]) => { const j = prochaineFois(id, auj); if (j == null) return ''; const g = jdnVersGreg(j);
+    return `<button class="ligne-av" data-a="voirJour" data-j="${j}"><span class="ls-date"><small>${courtJour(j)}</small><b>${n(g.d)}</b></span><i class="ls-bande" style="background:${grande ? 'var(--or, #E2B657)' : '#C9973F'}"></i><span class="ls-txt"><span class="ls-haut"><b${grande ? ' class="or"' : ''}>${esc(AR() ? ar : fr)}</b></span><span class="ls-bas">${nomMoisG(g.m)} ${n(g.y)} · ${fCopteCourt(j)} · ${dans(j - auj)}</span></span></button>`; }).join('');
+  return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'الأعياد السيدية' : 'Les fêtes du Seigneur'}</h1></header>
+  <div class="contenu"><p class="mut intro-fetes">${AR() ? 'تحتفل الكنيسة القبطية بسبعة أعياد سيدية كبرى وسبعة أعياد سيدية صغرى.' : 'L’Église copte célèbre sept grandes fêtes et sept petites fêtes du Seigneur. Touche une fête pour ouvrir le jour.'}</p>
+  <h2 class="sous-titre">${AR() ? 'الأعياد السيدية الكبرى' : 'Les 7 grandes fêtes'}</h2>${liste(FETES_SEIGNEUR.majeures, true)}
+  <h2 class="sous-titre">${AR() ? 'الأعياد السيدية الصغرى' : 'Les 7 petites fêtes'}</h2>${liste(FETES_SEIGNEUR.mineures, false)}</div>${fab()}`;
+}
+function vueSacrements() {
+  return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'أسرار الكنيسة السبعة' : 'Les 7 sacrements'}</h1></header>
+  <div class="contenu liste-saviez"><p class="mut intro-fetes">Par les sacrements, le Saint-Esprit nous donne une grâce invisible à travers un signe visible.</p>${SACREMENTS.map((s, i) => `<details class="carte saviez"><summary><span class="num-sac">${n(i + 1)}</span><span><b>${esc(s.nom)}</b><small class="mut" dir="rtl" lang="ar">${s.ar}</small></span></summary><div class="sv-texte">${texteSaviez(s)}</div></details>`).join('')}</div>${fab()}`;
+}
+function tiroirMenu() {
+  const ch = P.paroisse.idx >= 0 ? PAR[P.paroisse.idx] : null;
+  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const it = (v, d, titre, sous) => `<button class="item-menu" data-a="ouvrir" data-v="${v}">${ic(d)}<span><b>${titre}</b>${sous ? `<small>${sous}</small>` : ''}</span>${fleche('next')}</button>`;
+  return `<div class="voile-menu" data-a="menu"></div><nav class="tiroir" aria-label="Menu">
+    <div class="tiroir-tete"><img src="img/logo.svg" alt=""><span><b>Ϯⲣⲟⲙⲡⲓ</b><small>Ti rompi</small></span></div>
+    ${it('paroisse', 'M12 2v5M9.5 4.5h5M6 21V11l6-4 6 4v10M10 21v-5h4v5M3 21h18', AR() ? 'كنيستي' : 'Ma paroisse', ch ? esc(ch.nom.replace(/^Paroisse (de la |de |)/, '')) : (AR() ? 'اختر كنيستك' : 'Choisir ma paroisse'))}
+    ${it('saviez', 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', AR() ? 'هل تعلم؟' : 'Le saviez-vous ?', '')}
+    ${it('sacrements', 'M12 3v18M7 8h10M5 21h14', AR() ? 'أسرار الكنيسة السبعة' : 'Les 7 sacrements', '')}
+    ${it('fetes', 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z', AR() ? 'الأعياد السيدية' : 'Les fêtes du Seigneur', AR() ? '٧ كبرى و٧ صغرى' : '7 grandes et 7 petites')}
+    ${it('saints', 'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1.5a6 2 0 0 1 0 0M4 21c1-4 4.5-6 8-6s7 2 8 6', AR() ? 'شفعاء الإيبارشية' : 'Saints patrons du diocèse', '')}
+    ${it('reglages', 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1', t('reglages'), '')}
+  </nav>`;
+}
+const VUES = { jour: vueJour, semaine: vueSemaine, mois: vueMois, annee: vueAnnee, avenir: vueAVenir, actus: vueActus, recherche: vueRecherche, rites: vueRites, paroisse: vueParoisse, evenement: vueEvenement, reglages: vueReglages, nouveautes: vueNouveautes, saint: vueSaint, saints: vueSaints, saviez: vueSaviez, sacrements: vueSacrements, fetes: vueFetesSeigneur };
 let derniereVue = null;
 function rendre(garderFocus) {
   const actif = document.activeElement, idFocus = actif && actif.id, pos = actif && actif.selectionStart;
@@ -995,7 +1058,7 @@ function rendre(garderFocus) {
   // pas de paroisse choisie : bandeau tout en haut des vues principales
   const bandeau = !(P.paroisse.idx >= 0) && ['jour', 'semaine', 'mois', 'annee', 'avenir', 'actus'].includes(S.vue)
     ? `<button class="bandeau-paroisse" data-a="ouvrir" data-v="paroisse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M9.5 4.5h5M6 21V11l6-4 6 4v10M10 21v-5h4v5M3 21h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${AR() ? 'اختر كنيستك في الإعدادات' : 'Sélectionne ta paroisse dans les réglages'}</span>${fleche('next')}</button>` : '';
-  $app.innerHTML = `<div class="ecran${derniereVue !== S.vue ? ' entree' : ''}">${bandeau}${VUES[S.vue]()}</div>`;
+  $app.innerHTML = `<div class="ecran${derniereVue !== S.vue ? ' entree' : ''}">${bandeau}${VUES[S.vue]()}</div>${tiroirMenu()}`;
   if (derniereVue === S.vue && $app.querySelector('.contenu')) $app.querySelector('.contenu').scrollTop = defile;
   if (derniereVue !== S.vue) { try { window.scrollTo(0, 0); } catch (e) {} }
   derniereVue = S.vue;
@@ -1059,6 +1122,8 @@ document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-a]');
   if (!b) return;
   const a = b.dataset.a, v = b.dataset.v, j = b.dataset.j ? +b.dataset.j : null, d = b.dataset.d ? +b.dataset.d : 0;
+  if (a === 'menu') { document.body.classList.toggle('menu-ouvert'); return; }
+  if (b.closest('.tiroir')) document.body.classList.remove('menu-ouvert');
   if (a === 'repTab') { // change d'onglet sans tout redessiner
     const sec = b.closest('.carte.repons');
     sec.querySelectorAll('.puce').forEach((p) => { const on = p === b; p.classList.toggle('on', on); p.setAttribute('aria-pressed', on); });
