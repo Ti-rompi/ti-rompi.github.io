@@ -1028,9 +1028,9 @@ function vueFetesSeigneur() {
   const liste = (l, grande) => l.map(([id, fr, ar]) => { const j = prochaineFois(id, auj); if (j == null) return ''; const g = jdnVersGreg(j);
     return `<button class="ligne-av" data-a="voirJour" data-j="${j}"><span class="ls-date"><small>${courtJour(j)}</small><b>${n(g.d)}</b></span><i class="ls-bande" style="background:${grande ? 'var(--or, #E2B657)' : '#C9973F'}"></i><span class="ls-txt"><span class="ls-haut"><b${grande ? ' class="or"' : ''}>${esc(AR() ? ar : fr)}</b></span><span class="ls-bas">${nomMoisG(g.m)} ${n(g.y)} · ${fCopteCourt(j)} · ${dans(j - auj)}</span></span></button>`; }).join('');
   return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'الأعياد السيدية' : 'Les fêtes du Seigneur'}</h1></header>
-  <div class="contenu"><p class="mut intro-fetes">${AR() ? 'تحتفل الكنيسة القبطية بسبعة أعياد سيدية كبرى وسبعة أعياد سيدية صغرى.' : 'L’Église copte célèbre sept grandes fêtes et sept petites fêtes du Seigneur. Touche une fête pour ouvrir le jour.'}</p>
-  <h2 class="sous-titre">${AR() ? 'الأعياد السيدية الكبرى' : 'Les 7 grandes fêtes'}</h2>${liste(FETES_SEIGNEUR.majeures, true)}
-  <h2 class="sous-titre">${AR() ? 'الأعياد السيدية الصغرى' : 'Les 7 petites fêtes'}</h2>${liste(FETES_SEIGNEUR.mineures, false)}</div>${fab()}`;
+  <div class="contenu"><p class="mut intro-fetes">${AR() ? 'تحتفل الكنيسة القبطية بسبعة أعياد سيدية كبرى وسبعة أعياد سيدية صغرى.' : 'L’Église copte célèbre sept fêtes majeures et sept fêtes mineures du Seigneur. Touche une fête pour ouvrir le jour.'}</p>
+  <h2 class="sous-titre">${AR() ? 'الأعياد السيدية الكبرى' : 'Les 7 fêtes majeures'}</h2>${liste(FETES_SEIGNEUR.majeures, true)}
+  <h2 class="sous-titre">${AR() ? 'الأعياد السيدية الصغرى' : 'Les 7 fêtes mineures'}</h2>${liste(FETES_SEIGNEUR.mineures, false)}</div>${fab()}`;
 }
 function vueSacrements() {
   return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'أسرار الكنيسة السبعة' : 'Les 7 sacrements'}</h1></header>
@@ -1045,7 +1045,7 @@ function tiroirMenu() {
     ${it('paroisse', 'M12 2v5M9.5 4.5h5M6 21V11l6-4 6 4v10M10 21v-5h4v5M3 21h18', AR() ? 'كنيستي' : 'Ma paroisse', ch ? esc(ch.nom.replace(/^Paroisse (de la |de |)/, '')) : (AR() ? 'اختر كنيستك' : 'Choisir ma paroisse'))}
     ${it('saviez', 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', AR() ? 'هل تعلم؟' : 'Le saviez-vous ?', '')}
     ${it('sacrements', 'M12 3v18M7 8h10M5 21h14', AR() ? 'أسرار الكنيسة السبعة' : 'Les 7 sacrements', '')}
-    ${it('fetes', 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z', AR() ? 'الأعياد السيدية' : 'Les fêtes du Seigneur', AR() ? '٧ كبرى و٧ صغرى' : '7 grandes et 7 petites')}
+    ${it('fetes', 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z', AR() ? 'الأعياد السيدية' : 'Les fêtes du Seigneur', AR() ? '٧ كبرى و٧ صغرى' : '7 majeures et 7 mineures')}
     ${it('saints', 'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1.5a6 2 0 0 1 0 0M4 21c1-4 4.5-6 8-6s7 2 8 6', AR() ? 'شفعاء الإيبارشية' : 'Saints patrons du diocèse', '')}
     ${it('reglages', 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1', t('reglages'), '')}
   </nav>`;
