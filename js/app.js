@@ -878,11 +878,24 @@ function videosSaint(cle, paroisses) {
 }
 // Liste de tous les saints patrons du diocèse
 function vueSaints() {
-  const auj = aujCivil();
-  const l = tousPatrons().map((pt) => { const ic = iconeSaint(pt.nom), j = prochaineDate(pt, auj);
-    return `<button class="ligne-saint" data-a="ouvrirSaint" data-n="${esc(pt.nom)}"><span class="saint-rond${ic ? '' : ' sans-icone'}">${ic ? `<img src="${ic}" alt="">` : `<span aria-hidden="true">✝</span>`}</span><span class="ls-txt"><b class="serif">${esc(pt.nom)}</b><small class="mut">${n(pt.jour)} ${nomMoisC(pt.mois)} · ${maj(fGreg(j, false))}</small><small class="mut">${pt.paroisses.map(nomCourtParoisse).map(esc).join(' · ')}</small></span>${fleche('next')}</button>`; }).join('');
+  const auj = aujCivil(), tri = S.saTri || 'date';
+  const ligne = (pt, avecPar) => { const ic = iconeSaint(pt.nom), j = prochaineDate(pt, auj);
+    return `<button class="ligne-saint" data-a="ouvrirSaint" data-n="${esc(pt.nom)}"><span class="saint-rond${ic ? '' : ' sans-icone'}">${ic ? `<img src="${ic}" alt="">` : `<span aria-hidden="true">✝</span>`}</span><span class="ls-txt"><b class="serif">${esc(pt.nom)}</b><small class="mut">${n(pt.jour)} ${nomMoisC(pt.mois)} · ${maj(fGreg(j, false))}</small>${avecPar ? `<small class="mut">${pt.paroisses.map(nomCourtParoisse).map(esc).join(' · ')}</small>` : ''}</span>${fleche('next')}</button>`; };
+  const cleTri = (nom) => nom.replace(/^(Les |Le |La |L’|L')?(Saints? |Sainte |Archange |Pape |Abba |Anba |Anba )*/i, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const tous = tousPatrons();
+  let l = '';
+  if (tri === 'paroisse') {
+    const idx = [...new Set(tous.flatMap((pt) => pt.paroisses))].sort((a, b) => nomCourtParoisse(a).localeCompare(nomCourtParoisse(b), 'fr'));
+    l = idx.map((i) => `<h2 class="sous-titre sa-par">${esc(nomCourtParoisse(i))}<small class="mut">${esc(PAR[i].nom)}</small></h2>${tous.filter((pt) => pt.paroisses.includes(i)).map((pt) => ligne(pt, false)).join('')}`).join('');
+  } else {
+    const ls = [...tous];
+    if (tri === 'az') ls.sort((a, b) => cleTri(a.nom).localeCompare(cleTri(b.nom), 'fr'));
+    else ls.sort((a, b) => prochaineDate(a, auj) - prochaineDate(b, auj));
+    l = ls.map((pt) => ligne(pt, true)).join('');
+  }
+  const filtres = [['date', AR() ? 'العيد القادم' : 'Prochaine fête'], ['az', AR() ? 'أبجدي' : 'A → Z'], ['paroisse', AR() ? 'حسب الكنيسة' : 'Par paroisse']];
   return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'شفعاء كنائس الإيبارشية' : 'Saints patrons du diocèse'}</h1></header>
-  <div class="contenu liste-saints">${l}</div>${fab()}`;
+  <div class="contenu liste-saints"><div class="puces defile">${filtres.map(([v, lb]) => `<button class="puce${tri === v ? ' on' : ''}" data-a="saTri" data-v="${v}" aria-pressed="${tri === v}">${lb}</button>`).join('')}</div>${l}</div>${fab()}`;
 }
 function vueSaint() {
   chargerSV();
@@ -1133,6 +1146,7 @@ document.addEventListener('click', (ev) => {
   switch (a) {
     case 'vue': S.vue = v; break;
     case 'avFiltre': S.avFiltre = v; break;
+    case 'saTri': S.saTri = v; break;
     case 'acFiltre': S.acFiltre = v; break;
     case 'aujourdhui': S.sel = aujCivil(); break;
     case 'choisir': S.sel = j; break;
