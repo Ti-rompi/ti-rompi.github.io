@@ -1022,7 +1022,7 @@ const SACREMENTS = [
     'Ce sacrement, appelé aussi « prière du Candil » (la lampe), comporte sept prières, sept lectures et sept mèches allumées. Il demande la guérison du corps et de l’âme, et le pardon des péchés.',
     'Le dernier vendredi du Grand Carême, l’Église le célèbre pour toute l’assemblée.'] },
   { nom: 'Le Mariage', ar: 'سر الزيجة', texte: ['Par ce sacrement, le Saint-Esprit unit l’homme et la femme en un seul corps, à l’image de l’union du Christ et de l’Église (Ep 5, 32).',
-    'Le prêtre bénit les vêtements et les couronnes, oint les mariés d’huile, puis les couronne : ils deviennent roi et reine de leur foyer. On y chante notamment l’hymne Ti estoli.',
+    'Le prêtre bénit les vêtements et les couronnes, oint les mariés d’huile, puis les couronne : ils deviennent roi et reine de leur foyer. On y chante notamment l’hymne Pi epnevma, de la descente du Saint-Esprit, puis l’hymne Ti estoli.',
     'Pour l’Église copte, le mariage est unique et indissoluble.'] },
   { nom: 'Le Sacerdoce', ar: 'سر الكهنوت', texte: ['Par l’imposition des mains, l’évêque donne la grâce de servir l’autel, comme les apôtres l’ont fait (Ac 6, 6 ; 2 Tm 1, 6).',
     'Il y a trois degrés : le diaconat, la prêtrise et l’épiscopat. Le diaconat comprend lui-même plusieurs ordres, du lecteur à l’archidiacre.',
