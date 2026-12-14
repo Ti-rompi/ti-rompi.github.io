@@ -919,7 +919,7 @@ const SAVIEZ = [
       'On le jeûne sans poisson, avec abstinence jusqu’au soir, et l’Église y chante des hymnes propres pour se préparer à la fête.',
       'Comme on ne jeûne pas jusqu’au soir le samedi et le dimanche, sa durée dépend du jour de la fête :',
       '- en temps normal, il ne dure qu’un jour, la veille ;', '- si la fête tombe un dimanche ou un lundi, il commence dès le vendredi et dure alors 2 ou 3 jours.'] },
-  { id: 'nativite', prio: 8, titre: 'Pourquoi le jeûne de la Nativité dure-t-il 43 jours ?', quand: 'Pendant le jeûne de la Nativité',
+  { id: 'nativite', img: ['img/saints/mokattam.jpg'], prio: 8, titre: 'Pourquoi le jeûne de la Nativité dure-t-il 43 jours ?', quand: 'Pendant le jeûne de la Nativité',
     actif: (j, x) => x.periodeJeuneId === 'nativite-jeune' || x.mokattam,
     texte: ['À l’origine, ce jeûne durait 40 jours, comme les 40 jours de Moïse sur le Sinaï avant de recevoir les Tables de la Loi : nous nous préparons de même à accueillir le Verbe de Dieu fait chair.',
       'Au Xe siècle, sous le pape Abraam Ibn Zaraa, l’Église a ajouté 3 jours en mémoire du miracle du mont Mokattam : le peuple avait jeûné trois jours, puis la montagne s’était déplacée par la prière. Depuis, le jeûne compte 43 jours. Dans Ti rompi, ce sont les trois jours rayés avec la petite montagne.',
@@ -935,7 +935,7 @@ const SAVIEZ = [
       '- Jeûnes sans poisson, les plus stricts : le Grand Carême, la Semaine sainte, Ninive, les Paramouns, le mercredi et le vendredi. On y ajoute souvent l’abstinence : ne rien manger jusqu’à une certaine heure de la journée.', '- Jeûnes avec poisson : la Nativité, les Apôtres et la Vierge.',
       'Cette gradation suit l’importance de chaque jeûne : les plus proches de la Passion du Christ sont les plus exigeants. Il y a quelques exceptions joyeuses : pendant le Grand Carême, le poisson est permis le jour de l’Annonciation et le dimanche des Rameaux.',
       'Le jeûne n’est pas un régime : il accompagne la prière et le partage. On l’adapte à sa santé et à son âge, avec son père de confession.'] },
-  { id: 'mv', prio: 5, titre: 'Pourquoi jeûner le mercredi et le vendredi ?', quand: 'Le mercredi et le vendredi',
+  { id: 'mv', img: ['img/saints/judas.jpg', 'img/saints/crucifixion.png'], prio: 5, titre: 'Pourquoi jeûner le mercredi et le vendredi ?', quand: 'Le mercredi et le vendredi',
     actif: (j, x) => x.couleur === 'mercredi-vendredi',
     texte: ['Cette pratique remonte aux tout premiers chrétiens : la Didachè, un texte du Ier ou du IIe siècle, demande déjà de jeûner ces deux jours-là.',
       '- Le mercredi rappelle le jour où l’on a comploté contre le Christ et où Judas a accepté de le livrer pour trente pièces d’argent.', '- Le vendredi rappelle sa Crucifixion et sa mort sur la Croix.',
@@ -953,7 +953,7 @@ const SAVIEZ = [
 ];
 const saviezDu = (j) => { const x = jour(j); return SAVIEZ.filter((s) => s.actif(j, x)).sort((a, b) => b.prio - a.prio); };
 function texteSaviez(s) {
-  let h = '', liste = false;
+  let h = s.img ? `<div class="sv-ban">${s.img.map((u) => `<img src="${u}" alt="" loading="lazy">`).join('')}</div>` : '', liste = false;
   s.texte.forEach((l) => { if (l.startsWith('- ')) { if (!liste) { h += '<ul>'; liste = true; } h += `<li>${esc(l.slice(2))}</li>`; } else { if (liste) { h += '</ul>'; liste = false; } h += `<p>${esc(l)}</p>`; } });
   return h + (liste ? '</ul>' : '');
 }

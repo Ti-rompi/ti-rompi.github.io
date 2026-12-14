@@ -382,3 +382,6 @@ button.carte-patron { width: 100%; text-align: start; font: inherit; color: inhe
 .saviez.maintenant{border:1.5px solid var(--gold)}
 .chip-now{font-style:normal;display:inline-block;padding:1px 8px;border-radius:999px;background:var(--gold);color:#0B0B0C;font-weight:700;font-size:11px;margin-inline-end:4px}
 .saviez summary small{display:block;margin-top:3px}
+
+.sv-ban{display:flex;gap:4px;margin:0 0 12px;border-radius:12px;overflow:hidden;height:180px}
+.sv-ban img{flex:1;min-width:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
