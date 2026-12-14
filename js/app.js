@@ -935,6 +935,23 @@ const SAVIEZ = [
       '- Jeûnes sans poisson, les plus stricts : le Grand Carême, la Semaine sainte, Ninive, les Paramouns, le mercredi et le vendredi. On y ajoute souvent l’abstinence : ne rien manger jusqu’à une certaine heure de la journée.', '- Jeûnes avec poisson : la Nativité, les Apôtres et la Vierge.',
       'Cette gradation suit l’importance de chaque jeûne : les plus proches de la Passion du Christ sont les plus exigeants. Il y a quelques exceptions joyeuses : pendant le Grand Carême, le poisson est permis le jour de l’Annonciation et le dimanche des Rameaux.',
       'Le jeûne n’est pas un régime : il accompagne la prière et le partage. On l’adapte à sa santé et à son âge, avec son père de confession.'] },
+  { id: 'duree-careme', prio: 7, titre: 'Pourquoi le Grand Carême dure-t-il 55 jours ?', quand: 'Pendant le Grand Carême',
+    actif: (j, x) => ['careme', 'lazare', 'rameaux', 'semaine-sainte'].includes(x.periodeJeuneId),
+    texte: ['Le Christ a jeûné 40 jours au désert, mais le Carême copte en compte 55, répartis en trois temps :',
+      '- 7 jours de préparation : la première semaine, pour entrer dans le jeûne ;',
+      '- 40 jours : le jeûne du Christ lui-même, jusqu’au vendredi avant le samedi de Lazare ;',
+      '- 8 jours : le samedi de Lazare, le dimanche des Rameaux et la Semaine sainte, jusqu’au Samedi saint.',
+      'Au départ, le jeûne des 40 jours et celui de la Semaine sainte étaient deux jeûnes séparés. L’Église les a ensuite réunis en un seul. Une semaine de préparation les précède pour que les fidèles ne commencent pas le jeûne d’un coup. C’est le plus long et le plus important des jeûnes de l’année.'] },
+  { id: 'reliques', prio: 9, titre: 'Pourquoi parfume-t-on chaque année la relique du saint ?', quand: 'À la fête d’un saint patron du diocèse',
+    actif: (j) => patronsLe(j).length > 0,
+    img: (j) => [...new Set((patronsLe(j).length ? patronsLe(j) : (P.paroisse.idx >= 0 ? patronsDe(P.paroisse.idx).map((pt) => ({ cle: cleSaint(pt.nom) })) : [])).map((pt) => pt.cle && ICONES[pt.cle]).filter(Boolean))].slice(0, 2),
+    texte: ['Dans les églises qui gardent une relique de leur saint patron, l’évêque ou le prêtre la parfume chaque année le jour de sa fête, souvent à la fin de l’office de la veille. On appelle ce rite le tatyib (« action de parfumer »).',
+      'Pendant les chants, il prépare le hanout : un mélange d’épices et d’huiles parfumées, dont le nard. Il en oint ensuite le reliquaire, et on l’enveloppe parfois d’un tissu neuf.',
+      'Ce geste a plusieurs racines :',
+      '- Les funérailles du Christ : Nicodème apporta de la myrrhe et de l’aloès pour embaumer son corps, et les femmes vinrent au tombeau avec des aromates.',
+      '- Le parfum du Christ : la vie des saints répand « la bonne odeur du Christ », comme le dit saint Paul (2 Co 2, 15).',
+      '- Le corps du saint : il a été le temple du Saint-Esprit, et l’Église l’honore en attendant la résurrection.',
+      'On ne vénère pas des ossements. On rend grâce à Dieu, qui a glorifié ses saints.'] },
   { id: 'mv', img: ['img/saints/judas.jpg', 'img/saints/crucifixion.png'], prio: 5, titre: 'Pourquoi jeûner le mercredi et le vendredi ?', quand: 'Le mercredi et le vendredi',
     actif: (j, x) => x.couleur === 'mercredi-vendredi',
     texte: ['Cette pratique remonte aux tout premiers chrétiens : la Didachè, un texte du Ier ou du IIe siècle, demande déjà de jeûner ces deux jours-là.',
@@ -951,21 +968,23 @@ const SAVIEZ = [
       'Sous Dioclétien, la persécution des chrétiens a été d’une violence particulière en Égypte : des milliers de fidèles ont donné leur vie plutôt que de renier le Christ. Pour garder leur mémoire, l’Église copte a fait de cette date le point de départ de son calendrier.',
       'Pour passer d’une année à l’autre, il suffit d’enlever 283 ou 284 à l’année grégorienne : l’année 1743 des Martyrs va de septembre 2026 à septembre 2027. C’est aussi pour cette raison que le Nayrouz, le nouvel an, est la fête de tous les martyrs.'] },
 ];
+function patronsLe(j) { const c = jdnVersCopte(j); return tousPatrons().filter((pt) => pt.mois === c.mois && pt.jour === c.jour); }
 const saviezDu = (j) => { const x = jour(j); return SAVIEZ.filter((s) => s.actif(j, x)).sort((a, b) => b.prio - a.prio); };
-function texteSaviez(s) {
-  let h = s.img ? `<div class="sv-ban">${s.img.map((u) => `<img src="${u}" alt="" loading="lazy">`).join('')}</div>` : '', liste = false;
+function texteSaviez(s, j) {
+  let im = typeof s.img === 'function' ? (j != null ? s.img(j) : []) : s.img;
+  let h = im && im.length ? `<div class="sv-ban">${im.map((u) => `<img src="${u}" alt="" loading="lazy">`).join('')}</div>` : '', liste = false;
   s.texte.forEach((l) => { if (l.startsWith('- ')) { if (!liste) { h += '<ul>'; liste = true; } h += `<li>${esc(l.slice(2))}</li>`; } else { if (liste) { h += '</ul>'; liste = false; } h += `<p>${esc(l)}</p>`; } });
   return h + (liste ? '</ul>' : '');
 }
 function carteSaviez(j) {
   const s = saviezDu(j)[0]; if (!s) return '';
-  return `<details class="carte saviez-une"><summary><span class="sv-q">?</span><span><small class="etiquette">${AR() ? 'هل تعلم؟' : 'Le saviez-vous ?'}</small><b>${esc(s.titre)}</b></span></summary><div class="sv-texte">${texteSaviez(s)}</div><button class="lien" data-a="ouvrir" data-v="saviez">${AR() ? 'كل الأسئلة' : 'Toutes les questions'} ${fleche('next')}</button></details>`;
+  return `<details class="carte saviez-une"><summary><span class="sv-q">?</span><span><small class="etiquette">${AR() ? 'هل تعلم؟' : 'Le saviez-vous ?'}</small><b>${esc(s.titre)}</b></span></summary><div class="sv-texte">${texteSaviez(s, j)}</div><button class="lien" data-a="ouvrir" data-v="saviez">${AR() ? 'كل الأسئلة' : 'Toutes les questions'} ${fleche('next')}</button></details>`;
 }
 function vueSaviez() {
   const auj = aujCivil(), now = saviezDu(auj).map((s) => s.id);
   const l = [...SAVIEZ].sort((a, b) => (now.includes(b.id) - now.includes(a.id)) || (now.indexOf(a.id) - now.indexOf(b.id)));
   return `<header class="entete simple"><button class="rond" data-a="fermer" aria-label="${t('retour')}">${fleche('prev')}</button><h1 class="titre">${AR() ? 'هل تعلم؟' : 'Le saviez-vous ?'}</h1></header>
-  <div class="contenu liste-saviez">${l.map((s) => `<details class="carte saviez${now.includes(s.id) ? ' maintenant' : ''}"${now[0] === s.id ? ' open' : ''}><summary><span><b>${esc(s.titre)}</b><small class="mut">${now.includes(s.id) ? `<i class="chip-now">${AR() ? 'الآن' : 'En ce moment'}</i> ` : ''}${esc(s.quand)}</small></span></summary><div class="sv-texte">${texteSaviez(s)}</div></details>`).join('')}</div>${fab()}`;
+  <div class="contenu liste-saviez">${l.map((s) => `<details class="carte saviez${now.includes(s.id) ? ' maintenant' : ''}"${now[0] === s.id ? ' open' : ''}><summary><span><b>${esc(s.titre)}</b><small class="mut">${now.includes(s.id) ? `<i class="chip-now">${AR() ? 'الآن' : 'En ce moment'}</i> ` : ''}${esc(s.quand)}</small></span></summary><div class="sv-texte">${texteSaviez(s, auj)}</div></details>`).join('')}</div>${fab()}`;
 }
 
 const VUES = { jour: vueJour, semaine: vueSemaine, mois: vueMois, annee: vueAnnee, avenir: vueAVenir, actus: vueActus, recherche: vueRecherche, rites: vueRites, paroisse: vueParoisse, evenement: vueEvenement, reglages: vueReglages, nouveautes: vueNouveautes, saint: vueSaint, saints: vueSaints, saviez: vueSaviez };
