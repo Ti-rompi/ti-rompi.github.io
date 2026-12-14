@@ -958,7 +958,7 @@ const SAVIEZ = [
     texte: ['Cette pratique remonte aux tout premiers chrétiens : la Didachè, un texte du Ier ou du IIe siècle, demande déjà de jeûner ces deux jours-là.',
       '- Le mercredi rappelle le jour où l’on a comploté contre le Christ et où Judas a accepté de le livrer pour trente pièces d’argent.', '- Le vendredi rappelle sa Crucifixion et sa mort sur la Croix.',
       'Chaque semaine, ces deux jours font ainsi revivre la Passion. On ne les jeûne pas pendant les 50 jours entre Pâques et la Pentecôte, temps de joie, ni quand la Nativité ou la Théophanie tombe un de ces jours-là. Ce jeûne se fait sans poisson.'] },
-  { id: 'veille', prio: 4, titre: 'Pourquoi le jour liturgique commence-t-il la veille au soir ?', quand: 'La veille des grandes fêtes',
+  { id: 'veille', prio: 4, titre: 'Pourquoi le jour liturgique commence-t-il la veille au soir ?', quand: 'La veille des fêtes majeures',
     actif: (j) => evenementsAutourDe(j + 1).some((e) => e.type === 'fete-majeure' && e.debut === j + 1),
     texte: ['Dans la Genèse, chaque jour de la création se termine ainsi : « Il y eut un soir, il y eut un matin ». L’Église garde cet ordre : un jour commence au coucher du soleil, pas à minuit.',
       'C’est pour ça que l’office de l’encens du soir (les vêpres) appartient déjà au jour suivant. La louange de minuit (la Tasbeha), l’office de l’aube puis la liturgie viennent ensuite. Une fête commence donc dès la veille au soir.',
