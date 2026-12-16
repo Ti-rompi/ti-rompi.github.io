@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-08T18:14:46+00:00",
+ "maj": "2026-12-16T15:07:13+00:00",
  "v": 4,
  "paroisses": {
   "p0": {
@@ -209,14 +209,14 @@
      "date": "2025-12-17T07:00:00+00:00"
     },
     {
-     "id": "gq_Ku6Dxe-k",
-     "titre": "Office de l'encens de la veille de la Fête de St Samuel - 16/12/2025",
-     "date": "2025-12-16T17:12:00+00:00"
-    },
-    {
      "id": "O0c2_hpQ7sA",
      "titre": "Louange de Minuit de la fête de Saint Samuel - 16/12/2025",
      "date": "2025-12-16T18:10:00+00:00"
+    },
+    {
+     "id": "gq_Ku6Dxe-k",
+     "titre": "Office de l'encens de la veille de la Fête de St Samuel - 16/12/2025",
+     "date": "2025-12-16T17:12:00+00:00"
     }
    ]
   },
