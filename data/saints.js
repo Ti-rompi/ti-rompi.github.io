@@ -723,7 +723,7 @@ window.SAINTS={
     "titre": "Saint Samuel le confesseur",
     "strophes": [
      {
-      "c": "Xere peniwt abba Camouyl@ pinis] qen ni`agioc@ vy`etaf`iri `nhannis] `na` r`ety@ qen `ptwou `nte Sihyt.",
+      "c": "<ere peniwt abba Camouyl@ pinis] qen ni`agioc@ vy`etaf`iri `nhannis] `na` r`ety@ qen `ptwou `nte Sihyt.",
       "f": "Salut à notre père Abba Samuel, le grand parmi les saints, qui a accompli de grandes vertus, au mont de Scété.",
       "a": "السلام لأبينا أنبا صموئيل العظيم فى القديسين الذى صنع فضائل عظيمة فى جبل شيهات."
      },
