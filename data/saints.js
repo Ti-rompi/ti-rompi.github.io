@@ -791,8 +791,8 @@ window.SAINTS={
     "a": "طوباك بالحقيقة يا أبانا القديس البار أنبا صموئيل المعترف حبيب المسيح."
    }
   ],
-  "reponsSrc": "Provisoire : formule de l’aspasmos adam des saints moines (Livre du service du diacre)",
-  "reponsSrcAr": "مؤقت"
+  "reponsSrc": "Provisoire : quatrain du carillon chanté à Deuil-la-Barre",
+  "reponsSrcAr": "مؤقت: من أرباع الناقوس"
  },
  "antoine": {
   "dox": [
