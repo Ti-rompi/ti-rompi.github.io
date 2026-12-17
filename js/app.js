@@ -269,7 +269,7 @@ function carteRepons(D, c, sem) {
     const cs = r.c.split(/@ (?=Hiten)/), fs = r.f.split(/ (?=Par les )/), as = r.a.split(/ (?=بشفاعات|بصلوات)/);
     return cs.map((c, i) => `<div class="couplet${i % 2 ? '' : ' marque'}">${i % 2 ? '' : '<span class="croix-c" aria-hidden="true">☩</span>'}<p class="copte" lang="cop" dir="ltr">${esc(c).replace(/@/g, '@<br>')}</p>${AR() ? `<p class="fr ar" dir="rtl" lang="ar">${esc(as[i] || '')}</p>` : `<p class="fr">${esc(fs[i] || '')}</p>`}</div>`).join('');
   };
-  return `<section class="carte repons">${barre}${l.map((r) => `<div class="str" data-g="${grp(r)}"${grp(r) !== g0 ? ' hidden' : ''}><small class="etiquette">${AR() ? r.titreAr : r.titre}</small>${corps(r)}</div>`).join('')}<small class="mut src">${AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre'}</small></section>`;
+  return `<section class="carte repons">${barre}${l.map((r) => `<div class="str" data-g="${grp(r)}"${grp(r) !== g0 ? ' hidden' : ''}><small class="etiquette">${AR() ? r.titreAr : r.titre}</small>${corps(r)}</div>`).join('')}<small class="mut src">${D.reponsSrc ? (AR() ? D.reponsSrcAr : D.reponsSrc) : (AR() ? 'كتاب خدمة الشماس' : 'Livre du service du diacre')}</small></section>`;
 }
 // Les 3 jours du mont Mokattam (début du jeûne de la Nativité) : carte + histoire
 function carteMokattam(j) {

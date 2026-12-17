@@ -781,7 +781,18 @@ window.SAINTS={
    "texte": "Un confesseur est un saint qui a souffert pour avoir confessé la foi, sans mourir martyr. Au VIIe siècle, saint Samuel déchira devant tous le Tome de Léon qu’al-Muqawqas voulait imposer aux moines de Scété. Frappé, il perdit un œil et fut chassé, avant de fonder le monastère de Qalamoun.",
    "titreAr": "لماذا يُلقَّب بالمعترف؟",
    "texteAr": "المعترف قديس تألّم من أجل اعترافه بالإيمان دون أن يستشهد. في القرن السابع مزّق القديس صموئيل أمام الجميع طومس لاون الذي أراد المقوقس فرضه على رهبان شيهيت، فضُرب حتى فقد إحدى عينيه وطُرد، ثم أسّس دير القلمون."
-  }
+  },
+  "repons": [
+   {
+    "titre": "Répons des Actes (Praxis)",
+    "titreAr": "مرد الإبركسيس",
+    "c": "Wouniatk qen oume;myi@ peniwt =e=;=u `ndikeoc@ abba Camouyl pi`omologityc@ pimenrit `nte P=,=c.",
+    "f": "Heureux es-tu en vérité, ô notre père le saint juste abba Samuel le confesseur, bien-aimé du Christ.",
+    "a": "طوباك بالحقيقة يا أبانا القديس البار أنبا صموئيل المعترف حبيب المسيح."
+   }
+  ],
+  "reponsSrc": "Provisoire : formule de l’aspasmos adam des saints moines (Livre du service du diacre)",
+  "reponsSrcAr": "مؤقت"
  },
  "antoine": {
   "dox": [
