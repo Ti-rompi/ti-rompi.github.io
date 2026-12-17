@@ -403,3 +403,5 @@ body.menu-ouvert .tiroir{transform:none}
 .num-sac{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surf);border:1px solid var(--line);color:var(--or,#E2B657);font-weight:700;flex:none;margin-right:10px}
 
 .sa-par{display:flex;flex-direction:column;gap:2px;margin-top:18px}.sa-par small{font-weight:400;text-transform:none;letter-spacing:0;font-size:.8em}
+
+.point-saint{border-left:4px solid var(--or,#E2B657);padding:14px 18px;margin:4px 0 14px}.point-saint b{display:block;color:var(--or,#E2B657);font-size:1.02em;margin-bottom:6px}.point-saint p{margin:0;line-height:1.55}

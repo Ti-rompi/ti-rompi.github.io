@@ -913,6 +913,7 @@ function vueSaint() {
     <div class="saint-hero">${ic ? `<span class="arche-grande"><img src="${ic}" alt="${t('iconeDe')} ${esc(pt.nom)}"></span>` : ''}
       <button class="fete-saint" data-a="voirJour" data-j="${j}"><small>${t('fetePatronale')}</small><small class="mut par-saint">${pt.paroisses.map(nomCourtParoisse).map(esc).join(' · ')}</small><b class="serif">${n(pt.jour)} ${nomMoisC(pt.mois)}</b><span>${maj(nomJour(j))} ${n(g.d)} ${nomMoisG(g.m)} ${n(g.y)}</span>
       ${hs ? `<span class="chip-hs">${NON_CELEBRE()}</span>` : `<span class="chip">${dans === 0 ? (AR() ? 'اليوم' : 'aujourd’hui') : AR() ? `بعد ${n(dans)} يوم` : `dans ${dans} jour${dans > 1 ? 's' : ''}`}</span>`}</button></div>
+    ${D.point ? `<div class="carte point-saint"><b>${esc(AR() && D.point.titreAr ? D.point.titreAr : D.point.titre)}</b><p${AR() ? ' dir="rtl"' : ''}>${esc(AR() && D.point.texteAr ? D.point.texteAr : D.point.texte)}</p></div>` : ''}
     ${secs.length > 1 ? `<nav class="puces defile saut">${secs.map(([id, l]) => `<a class="puce" href="#s-${id}" data-a="saut" data-v="s-${id}">${l}</a>`).join('')}</nav>` : ''}
     ${D.axios ? `<section id="s-axios"><h2 class="sous-titre">Axios</h2><div class="carte axios"><p class="copte" lang="cop" dir="ltr">${esc(D.axios)}</p>${(AR() ? D.axiosAr : D.axiosFr) ? `<p class="mut"${AR() ? ' dir="rtl"' : ''}>${esc(AR() ? D.axiosAr : D.axiosFr)}</p>` : ''}</div></section>` : ''}
     ${D.chant ? `<section id="s-chant"><h2 class="sous-titre">${AR() ? 'لحن' : 'Chant'}</h2>${carteChant(D)}</section>` : ''}

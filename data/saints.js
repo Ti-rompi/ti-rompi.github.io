@@ -775,7 +775,13 @@ window.SAINTS={
   ],
   "axios": "Axioc abba Camouyl pi`omologityc",
   "axiosFr": "Digne est abba Samuel le confesseur",
-  "axiosAr": "مستحق الأنبا صموئيل المعترف"
+  "axiosAr": "مستحق الأنبا صموئيل المعترف",
+  "point": {
+   "titre": "Pourquoi « le Confesseur » ?",
+   "texte": "Un confesseur est un saint qui a souffert pour avoir confessé la foi, sans mourir martyr. Au VIIe siècle, saint Samuel déchira devant tous le Tome de Léon qu’al-Muqawqas voulait imposer aux moines de Scété. Frappé, il perdit un œil et fut chassé, avant de fonder le monastère de Qalamoun.",
+   "titreAr": "لماذا يُلقَّب بالمعترف؟",
+   "texteAr": "المعترف قديس تألّم من أجل اعترافه بالإيمان دون أن يستشهد. في القرن السابع مزّق القديس صموئيل أمام الجميع طومس لاون الذي أراد المقوقس فرضه على رهبان شيهيت، فضُرب حتى فقد إحدى عينيه وطُرد، ثم أسّس دير القلمون."
+  }
  },
  "antoine": {
   "dox": [
