@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19T18:22:36+00:00",
+ "maj": "2026-12-19T22:59:34+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,9 +7,14 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
+     "id": "k5S4Zibun14",
+     "titre": "Louange de minuit de Kiahk du Dimanche en présence de Mgr Anba Marc - 19/12/2026",
+     "date": "2026-12-19T22:00:28+00:00"
+    },
+    {
      "id": "bksEk-p4_tA",
      "titre": "Louange de minuit de Kiahk du Dimanche - 19/12/2026",
-     "date": "2026-12-19T17:03:55+00:00"
+     "date": "2026-12-19T21:46:05+00:00"
     },
     {
      "id": "y_Ssy4zc6BM",
@@ -75,11 +80,6 @@
      "id": "_YomKLAobnI",
      "titre": "Louange de minuit du Mercredi - 08/12/2026",
      "date": "2026-12-09T07:07:35+00:00"
-    },
-    {
-     "id": "yQAxPxVckPc",
-     "titre": "Louange de minuit du Mardi en présence de Mgr Anba Marc - 07/12/2026",
-     "date": "2026-12-08T07:14:49+00:00"
     }
    ]
   },
@@ -419,7 +419,7 @@
     {
      "id": "X4zdssD0FBk",
      "titre": "Divine liturgie du Samedi - 19/12/2026",
-     "date": "2026-12-19T08:07:32+00:00"
+     "date": "2026-12-19T22:05:26+00:00"
     },
     {
      "id": "tlQdhZshuM4",
