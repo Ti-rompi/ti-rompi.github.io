@@ -1,11 +1,16 @@
 {
- "maj": "2026-12-19T14:05:49+00:00",
+ "maj": "2026-12-19T18:22:36+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "bksEk-p4_tA",
+     "titre": "Louange de minuit de Kiahk du Dimanche - 19/12/2026",
+     "date": "2026-12-19T17:03:55+00:00"
+    },
     {
      "id": "y_Ssy4zc6BM",
      "titre": "Louange de minuit de Kiahk du vendredi - 16/12/2026",
@@ -75,11 +80,6 @@
      "id": "yQAxPxVckPc",
      "titre": "Louange de minuit du Mardi en présence de Mgr Anba Marc - 07/12/2026",
      "date": "2026-12-08T07:14:49+00:00"
-    },
-    {
-     "id": "-ljnRy7KVuU",
-     "titre": "Louange de minuit du Dimanche -05/12/2026",
-     "date": "2026-12-06T06:23:41+00:00"
     }
    ]
   },
@@ -171,6 +171,16 @@
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
     {
+     "id": "HlBy_cI1udY",
+     "titre": "Louange de minuit du 2e Dimanche de Kiahk - 19/12/2026",
+     "date": "2026-12-19T16:04:25+00:00"
+    },
+    {
+     "id": "_D3CyyEJTyk",
+     "titre": "Office de l‘encens de la Veille du 2ème Dimanche de Kiahk - 19/12/2026",
+     "date": "2026-12-19T15:26:10+00:00"
+    },
+    {
      "id": "JayFV3JZ1jA",
      "titre": "Divine Liturgie du Dimanche - 13/12/2026",
      "date": "2026-12-13T22:30:42+00:00"
@@ -234,16 +244,6 @@
      "id": "sVIZrtYh5ns",
      "titre": "Divine liturgie du Dimanche 11/10/2026",
      "date": "2026-10-11T20:47:07+00:00"
-    },
-    {
-     "id": "mBGRF0Pml38",
-     "titre": "Mariage Marc & Caroline - 10/10/2026",
-     "date": "2026-10-11T02:20:32+00:00"
-    },
-    {
-     "id": "-H4Co9n7-B0",
-     "titre": "Mariage de Monika & Daniel - 04/02/2026",
-     "date": "2026-10-05T02:58:43+00:00"
     }
    ]
   },
@@ -499,6 +499,11 @@
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
     {
+     "id": "So76aBGRFnc",
+     "titre": "Louange de minuit de Kiahk du dimanche - 19/12/2026",
+     "date": "2026-12-19T16:45:53+00:00"
+    },
+    {
      "id": "UH4sHZxIRtg",
      "titre": "Divine Liturgie du Dimanche -13/12/26",
      "date": "2026-12-13T22:32:12+00:00"
@@ -567,11 +572,6 @@
      "id": "8TC833qM7pk",
      "titre": "Divine Liturgie du Dimanche - 15/11/2026",
      "date": "2026-11-15T21:28:04+00:00"
-    },
-    {
-     "id": "ez7M55-VFdU",
-     "titre": "Divine Liturgie du Samedi - 14/11/26",
-     "date": "2026-11-14T21:16:56+00:00"
     }
    ]
   },
@@ -828,7 +828,7 @@
    "videos": [
     {
      "id": "A4MJjQL9-PA",
-     "titre": "Messe du dimanche",
+     "titre": "Vêpres et Louange de Kiahk",
      "date": "2026-12-19T11:17:27+00:00"
     },
     {
