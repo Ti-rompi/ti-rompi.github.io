@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18T20:29:53+00:00",
+ "maj": "2026-12-19T14:05:49+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -9,7 +9,7 @@
     {
      "id": "y_Ssy4zc6BM",
      "titre": "Louange de minuit de Kiahk du vendredi - 16/12/2026",
-     "date": "2026-12-18T18:03:46+00:00"
+     "date": "2026-12-19T07:25:32+00:00"
     },
     {
      "id": "dZpPALd_EMs",
@@ -253,14 +253,19 @@
    "id": "UC1y9v-py0BV4U0ta_JmUIqA",
    "videos": [
     {
-     "id": "qNHPUWL80z0",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              13/12/2026            قداس  اليوم الاحد",
-     "date": "2026-12-13T10:33:58+00:00"
+     "id": "SYgPK8hPBkU",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس              19/12/2026            قداس  اليوم السبت",
+     "date": "2026-12-19T10:03:59+00:00"
     },
     {
      "id": "g1elcFNEsRM",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              13/12/2026            قداس  اليوم الاحد",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس              19/12/2026            قداس  اليوم السبت",
      "date": "2026-12-13T10:18:12+00:00"
+    },
+    {
+     "id": "qNHPUWL80z0",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس              13/12/2026            قداس  اليوم الاحد",
+     "date": "2026-12-13T10:33:58+00:00"
     },
     {
      "id": "SRTeR2lIPBY",
@@ -321,11 +326,6 @@
      "id": "KGPOR32iM0Q",
      "titre": "كنيسة العذراء سيدة الاقباط باريس              27/09/2026            قداس  عييد  الصليب  اليوم الاحد",
      "date": "2026-09-27T09:31:23+00:00"
-    },
-    {
-     "id": "gVwYT6hNcww",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              20/09/2026           قداس اليوم الاحد",
-     "date": "2026-09-20T21:36:13+00:00"
     }
    ]
   },
@@ -417,6 +417,11 @@
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
     {
+     "id": "X4zdssD0FBk",
+     "titre": "Divine liturgie du Samedi - 19/12/2026",
+     "date": "2026-12-19T08:07:32+00:00"
+    },
+    {
      "id": "tlQdhZshuM4",
      "titre": "Divine liturgie du Dimanche - 13/12/2026",
      "date": "2026-12-13T21:24:24+00:00"
@@ -485,11 +490,6 @@
      "id": "DWF2wAEJQHQ",
      "titre": "Fête de la Toussaint - 31/10/2026",
      "date": "2026-11-01T02:11:32+00:00"
-    },
-    {
-     "id": "hSF9pR7QrPM",
-     "titre": "Divine Liturgie du samedi 31/ octobre",
-     "date": "2026-10-31T23:28:12+00:00"
     }
    ]
   },
@@ -581,14 +581,19 @@
    "id": "UCdFBVoz6qLAs_nozGkL2wtQ",
    "videos": [
     {
+     "id": "iA83Kj72Eww",
+     "titre": "Sermon du Samedi 19 Décembre 2026",
+     "date": "2026-12-19T08:47:02+00:00"
+    },
+    {
+     "id": "YfhNETqxJ-U",
+     "titre": "Sermon du Samedi 19 Décembre 2026",
+     "date": "2026-12-19T08:45:00+00:00"
+    },
+    {
      "id": "xLGyaoUUVTk",
      "titre": "Vêpres de la Fête de Saint Samuel Le Confesseur & Louange de Minuit - 16/12/2026",
      "date": "2026-12-16T23:35:24+00:00"
-    },
-    {
-     "id": "iA83Kj72Eww",
-     "titre": "Vêpres de la Fête de Saint Samuel Le Confesseur & Louange de Minuit - 16/12/2026",
-     "date": "2026-12-16T20:44:24+00:00"
     },
     {
      "id": "J0OGhcetrCg",
@@ -649,11 +654,6 @@
      "id": "seyFxW_SWlQ",
      "titre": "Messe du Dimanche 08 Novembre 2026",
      "date": "2026-11-08T22:46:36+00:00"
-    },
-    {
-     "id": "B_pM7Jz72t8",
-     "titre": "Sermon du 7 novembre 2026",
-     "date": "2026-11-07T08:43:23+00:00"
     }
    ]
   },
@@ -827,6 +827,11 @@
    "id": "UC8xFvVNh36k8e4rfV5NCYhA",
    "videos": [
     {
+     "id": "A4MJjQL9-PA",
+     "titre": "Messe du dimanche",
+     "date": "2026-12-19T11:17:27+00:00"
+    },
+    {
      "id": "DIM8OM_sQqg",
      "titre": "Pourquoi ma foi paraît-elle si faible ?",
      "date": "2026-12-14T19:47:36+00:00"
@@ -895,11 +900,6 @@
      "id": "lcbeoi4z3uk",
      "titre": "La repentance, revenir à Dieu de tout son coeur",
      "date": "2026-10-08T06:37:00+00:00"
-    },
-    {
-     "id": "2dRvDw47me8",
-     "titre": "Messe du dimanche",
-     "date": "2026-10-04T21:26:51+00:00"
     }
    ]
   }
