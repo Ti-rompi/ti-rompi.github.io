@@ -1,11 +1,16 @@
 {
- "maj": "2026-12-22T23:00:00+00:00",
+ "maj": "2026-12-23T13:40:00+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "D3PfHrk8FLU",
+     "titre": "Prières des funérailles d’Adel Labib Abadir. - 22/12/2026",
+     "date": "2026-12-23T02:40:42+00:00"
+    },
     {
      "id": "Oumaf2CA2fc",
      "titre": "Divine liturgie du Mardi en présence de Mgr Anba Marc - 22/12/2026",
@@ -15,11 +20,6 @@
      "id": "qKDfJxfGCdk",
      "titre": "Divine liturgie du Mardi en présence de Mgr Anba Marc - 22/12/2026",
      "date": "2026-12-22T19:04:34+00:00"
-    },
-    {
-     "id": "D3PfHrk8FLU",
-     "titre": "Prières des funérailles d’Adel Labib Abadir. - 22/12/2026",
-     "date": "2026-12-22T13:50:41+00:00"
     },
     {
      "id": "yxOmqNZAKnI",
