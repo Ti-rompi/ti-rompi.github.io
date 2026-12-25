@@ -1,11 +1,21 @@
 {
- "maj": "2026-12-25T13:38:49+00:00",
+ "maj": "2026-12-25T19:48:20+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "aQIZiEfIUF4",
+     "titre": "Louange de Minuit de Kiahk du Vendredi - 25/12/2026",
+     "date": "2026-12-25T18:00:26+00:00"
+    },
+    {
+     "id": "e9LtBGCjgCI",
+     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
+     "date": "2026-12-25T18:06:55+00:00"
+    },
     {
      "id": "Kq89n2Vdb24",
      "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
@@ -20,11 +30,6 @@
      "id": "MBIhxqpfwjY",
      "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
      "date": "2026-12-25T04:54:22+00:00"
-    },
-    {
-     "id": "e9LtBGCjgCI",
-     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
-     "date": "2026-12-25T04:28:56+00:00"
     },
     {
      "id": "xmy-50wrj3k",
@@ -75,11 +80,6 @@
      "id": "DefG3xrZ2YA",
      "titre": "Louange de minuit de Kiahk du Mardi - 21/12/2026",
      "date": "2026-12-21T18:09:42+00:00"
-    },
-    {
-     "id": "iE91Y9VHaCo",
-     "titre": "Louange de minuit de Kiahk du Lundi en présence de Mgr Anba Marc - 19/12/2026",
-     "date": "2026-12-21T08:09:43+00:00"
     }
    ]
   },
