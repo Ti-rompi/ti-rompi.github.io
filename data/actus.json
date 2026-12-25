@@ -1,11 +1,41 @@
 {
- "maj": "2026-12-24T19:57:38+00:00",
+ "maj": "2026-12-25T00:11:41+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "MBIhxqpfwjY",
+     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
+     "date": "2026-12-24T23:09:11+00:00"
+    },
+    {
+     "id": "xmy-50wrj3k",
+     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
+     "date": "2026-12-24T23:12:18+00:00"
+    },
+    {
+     "id": "U9lb_n0GOxI",
+     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
+     "date": "2026-12-24T22:58:04+00:00"
+    },
+    {
+     "id": "yzW99a-8wX4",
+     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
+     "date": "2026-12-24T22:35:44+00:00"
+    },
+    {
+     "id": "Kq89n2Vdb24",
+     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
+     "date": "2026-12-24T22:08:38+00:00"
+    },
+    {
+     "id": "ukdy0Qa83do",
+     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
+     "date": "2026-12-24T22:13:27+00:00"
+    },
     {
      "id": "5Ber5a2WEZg",
      "titre": "Louange de minuit de Kiahk du Vendredi - 24/12/2026",
@@ -50,36 +80,6 @@
      "id": "iE91Y9VHaCo",
      "titre": "Louange de minuit de Kiahk du Lundi en présence de Mgr Anba Marc - 19/12/2026",
      "date": "2026-12-21T08:09:43+00:00"
-    },
-    {
-     "id": "k5S4Zibun14",
-     "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 19/12/2026",
-     "date": "2026-12-20T08:17:35+00:00"
-    },
-    {
-     "id": "bksEk-p4_tA",
-     "titre": "Louange de minuit de Kiahk du Dimanche - 19/12/2026",
-     "date": "2026-12-19T21:46:05+00:00"
-    },
-    {
-     "id": "y_Ssy4zc6BM",
-     "titre": "Louange de minuit de Kiahk du vendredi - 16/12/2026",
-     "date": "2026-12-19T07:25:32+00:00"
-    },
-    {
-     "id": "dZpPALd_EMs",
-     "titre": "Louange de minuit de Kiahk du vendredi - 16/12/2026",
-     "date": "2026-12-18T07:31:20+00:00"
-    },
-    {
-     "id": "My7Rhq_tPTM",
-     "titre": "Louange de minuit de Kiahk du Jeudi - 16/12/2026",
-     "date": "2026-12-17T07:36:27+00:00"
-    },
-    {
-     "id": "mTuMzSQ_luI",
-     "titre": "Louange de minuit de Kiahk du Jeudi - 16/12/2026",
-     "date": "2026-12-16T22:09:25+00:00"
     }
    ]
   },
