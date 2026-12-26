@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26T18:49:57+00:00",
+ "maj": "2026-12-26T23:38:33+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,14 +7,29 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
-     "id": "Twnlrh3DpcE",
-     "titre": "Louange de minuit de Kiahk du Dimanche - 26/12/2026",
-     "date": "2026-12-26T17:02:07+00:00"
+     "id": "D1N7HcvnQZ0",
+     "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 26/12/2026",
+     "date": "2026-12-26T23:00:38+00:00"
+    },
+    {
+     "id": "HkJ-LMlIi9k",
+     "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 26/12/2026",
+     "date": "2026-12-26T23:04:50+00:00"
+    },
+    {
+     "id": "J9yv01SKKNQ",
+     "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 26/12/2026",
+     "date": "2026-12-26T22:05:51+00:00"
     },
     {
      "id": "wnzDZoLHb1s",
      "titre": "Divine Liturgie du Samedi en présence de Mgr Anba Marc - 26/12/2026",
-     "date": "2026-12-26T08:05:48+00:00"
+     "date": "2026-12-26T22:17:53+00:00"
+    },
+    {
+     "id": "Twnlrh3DpcE",
+     "titre": "Louange de minuit de Kiahk du Dimanche - 26/12/2026",
+     "date": "2026-12-26T21:26:23+00:00"
     },
     {
      "id": "aQIZiEfIUF4",
@@ -65,21 +80,6 @@
      "id": "D3PfHrk8FLU",
      "titre": "Prières des funérailles d’Adel Labib Abadir. - 22/12/2026",
      "date": "2026-12-23T02:40:42+00:00"
-    },
-    {
-     "id": "Oumaf2CA2fc",
-     "titre": "Divine liturgie du Mardi en présence de Mgr Anba Marc - 22/12/2026",
-     "date": "2026-12-22T22:20:17+00:00"
-    },
-    {
-     "id": "qKDfJxfGCdk",
-     "titre": "Divine liturgie du Mardi en présence de Mgr Anba Marc - 22/12/2026",
-     "date": "2026-12-22T19:04:34+00:00"
-    },
-    {
-     "id": "yxOmqNZAKnI",
-     "titre": "Louange de minuit de Kiahk du Mardi en présence de Mgr Anba Marc - 21/12/2026",
-     "date": "2026-12-22T07:39:33+00:00"
     }
    ]
   },
@@ -176,14 +176,14 @@
      "date": "2026-12-26T17:18:16+00:00"
     },
     {
-     "id": "LPmbNbN3BXg",
-     "titre": "Office de l’encens du soir du 3eme Dimanche de Kiahk - 26/12/2026",
-     "date": "2026-12-26T15:34:42+00:00"
-    },
-    {
      "id": "Ms4wDBtIzKc",
      "titre": "Louange de Minuit du 3e Dimanche de Kiahk - 26/12/2026",
      "date": "2026-12-26T16:15:38+00:00"
+    },
+    {
+     "id": "LPmbNbN3BXg",
+     "titre": "Office de l’encens du soir du 3eme Dimanche de Kiahk - 26/12/2026",
+     "date": "2026-12-26T15:34:42+00:00"
     },
     {
      "id": "AG6Y3NBI_ro",
@@ -419,7 +419,7 @@
     {
      "id": "WETUM_x9Awc",
      "titre": "Divine liturgie du Samedi - 26/12/2026",
-     "date": "2026-12-26T08:13:39+00:00"
+     "date": "2026-12-26T21:49:57+00:00"
     },
     {
      "id": "DbBWNxFsPm0",
@@ -499,14 +499,14 @@
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
     {
+     "id": "7OUBFMnIeRk",
+     "titre": "Divine Liturgie du Samedi - 26/12/2026",
+     "date": "2026-12-26T21:15:49+00:00"
+    },
+    {
      "id": "uipvLcs3WA0",
      "titre": "Louange de minuit de Kiahk du dimanche - 26/12/2026",
      "date": "2026-12-26T16:16:11+00:00"
-    },
-    {
-     "id": "7OUBFMnIeRk",
-     "titre": "Divine Liturgie du Samedi - 26/12/2026",
-     "date": "2026-12-26T07:36:48+00:00"
     },
     {
      "id": "qG84LhSn4HE",
@@ -827,6 +827,11 @@
    "id": "UC8xFvVNh36k8e4rfV5NCYhA",
    "videos": [
     {
+     "id": "AlMvhgXX_rE",
+     "titre": "Messe du dimanche",
+     "date": "2026-12-26T20:50:55+00:00"
+    },
+    {
      "id": "VWcgGvfXzGQ",
      "titre": "Vêpres et Louange de Kiahk",
      "date": "2026-12-26T18:13:38+00:00"
@@ -895,11 +900,6 @@
      "id": "OqqjmDXrfDA",
      "titre": "Messe du dimanche",
      "date": "2026-10-26T00:11:53+00:00"
-    },
-    {
-     "id": "W6LezJ6_rJ4",
-     "titre": "Messe du dimanche",
-     "date": "2026-10-18T21:57:48+00:00"
     }
    ]
   }
