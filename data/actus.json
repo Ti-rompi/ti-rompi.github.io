@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T05:38:04+00:00",
+ "maj": "2026-12-27T13:07:15+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -7,19 +7,19 @@
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
     {
+     "id": "J9yv01SKKNQ",
+     "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 26/12/2026",
+     "date": "2026-12-27T11:16:00+00:00"
+    },
+    {
      "id": "D1N7HcvnQZ0",
      "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 26/12/2026",
-     "date": "2026-12-26T23:00:38+00:00"
+     "date": "2026-12-27T05:15:08+00:00"
     },
     {
      "id": "HkJ-LMlIi9k",
      "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 26/12/2026",
      "date": "2026-12-26T23:04:50+00:00"
-    },
-    {
-     "id": "J9yv01SKKNQ",
-     "titre": "Veillée de Kiahk du Dimanche en présence de Mgr Anba Marc - 26/12/2026",
-     "date": "2026-12-26T22:05:51+00:00"
     },
     {
      "id": "wnzDZoLHb1s",
@@ -171,6 +171,16 @@
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
     {
+     "id": "mwemYGZEh8g",
+     "titre": "Divine Liturgie du 3eme Dimanche de Kiahk - 27/12/2026",
+     "date": "2026-12-27T08:08:07+00:00"
+    },
+    {
+     "id": "XX3OIpOskBo",
+     "titre": "Louange de Minuit du 3e Dimanche de Kiahk - 26/12/2026",
+     "date": "2026-12-27T08:35:12+00:00"
+    },
+    {
      "id": "Ms4wDBtIzKc",
      "titre": "Louange de Minuit du 3e Dimanche de Kiahk - 26/12/2026",
      "date": "2026-12-27T05:21:15+00:00"
@@ -179,11 +189,6 @@
      "id": "LPmbNbN3BXg",
      "titre": "Office de l’encens du soir du 3eme Dimanche de Kiahk - 26/12/2026",
      "date": "2026-12-27T04:15:30+00:00"
-    },
-    {
-     "id": "XX3OIpOskBo",
-     "titre": "Louange de Minuit du 3e Dimanche de Kiahk - 26/12/2026",
-     "date": "2026-12-26T17:18:16+00:00"
     },
     {
      "id": "AG6Y3NBI_ro",
@@ -239,11 +244,6 @@
      "id": "u-J24DyxjAg",
      "titre": "Au prix de l'amour - Mahragan El-Keraza 2026",
      "date": "2026-11-22T22:39:41+00:00"
-    },
-    {
-     "id": "u8KfBMKm-7s",
-     "titre": "Divine Liturgie du Dimanche - 22/11/2026",
-     "date": "2026-11-22T21:53:47+00:00"
     }
    ]
   },
@@ -253,14 +253,19 @@
    "id": "UC1y9v-py0BV4U0ta_JmUIqA",
    "videos": [
     {
+     "id": "q78_FjFTGlQ",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس              27/12/2026            قداس  اليوم الاحد",
+     "date": "2026-12-27T10:48:27+00:00"
+    },
+    {
+     "id": "PnRZ2pvoAs8",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس              27/12/2026            قداس  اليوم الاحد",
+     "date": "2026-12-27T10:22:08+00:00"
+    },
+    {
      "id": "SYgPK8hPBkU",
      "titre": "كنيسة العذراء سيدة الاقباط باريس              20/12/2026            قداس  اليوم الاحد",
      "date": "2026-12-20T10:58:03+00:00"
-    },
-    {
-     "id": "q78_FjFTGlQ",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              20/12/2026            قداس  اليوم الاحد",
-     "date": "2026-12-20T10:19:45+00:00"
     },
     {
      "id": "g1elcFNEsRM",
@@ -321,11 +326,6 @@
      "id": "nrn8fjC9uLI",
      "titre": "كنيسة العذراء سيدة الاقباط باريس              11/10/2026            قداس  اليوم الاحد",
      "date": "2026-10-11T21:30:16+00:00"
-    },
-    {
-     "id": "3BR4MMaDGFg",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              04/10/2026            قداس  اليوم الاحد",
-     "date": "2026-10-04T09:40:30+00:00"
     }
    ]
   },
@@ -417,6 +417,11 @@
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
     {
+     "id": "4wwK2UDKoEs",
+     "titre": "Divine liturgie du Dimanche - 27/12/2026",
+     "date": "2026-12-27T07:05:05+00:00"
+    },
+    {
      "id": "WETUM_x9Awc",
      "titre": "Divine liturgie du Samedi - 26/12/2026",
      "date": "2026-12-26T21:49:57+00:00"
@@ -485,11 +490,6 @@
      "id": "M_0lPrtbUY0",
      "titre": "Divine Liturgie du Dimanche - 15/11/2026",
      "date": "2026-11-15T21:14:37+00:00"
-    },
-    {
-     "id": "_6XXEwOecUA",
-     "titre": "Divine liturgie du Dimanche - 08/11/2026",
-     "date": "2026-11-08T21:21:58+00:00"
     }
    ]
   },
@@ -499,14 +499,19 @@
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
     {
-     "id": "7OUBFMnIeRk",
-     "titre": "Divine Liturgie du Samedi - 26/12/2026",
-     "date": "2026-12-26T21:15:49+00:00"
+     "id": "mnmiTf89ZiY",
+     "titre": "Divine Liturgie du Dimanche - 27/12/2026",
+     "date": "2026-12-27T07:41:34+00:00"
     },
     {
      "id": "uipvLcs3WA0",
      "titre": "Louange de minuit de Kiahk du dimanche - 26/12/2026",
-     "date": "2026-12-26T16:16:11+00:00"
+     "date": "2026-12-27T08:47:06+00:00"
+    },
+    {
+     "id": "7OUBFMnIeRk",
+     "titre": "Divine Liturgie du Samedi - 26/12/2026",
+     "date": "2026-12-26T21:15:49+00:00"
     },
     {
      "id": "qG84LhSn4HE",
@@ -567,11 +572,6 @@
      "id": "fSxXluUk0KE",
      "titre": "Divine Liturgie du Dimanche - 29/11/2026",
      "date": "2026-11-29T09:44:33+00:00"
-    },
-    {
-     "id": "UejJwHe-QA0",
-     "titre": "Divine Liturgie du Samedi - 28/11/2026",
-     "date": "2026-11-28T21:41:48+00:00"
     }
    ]
   },
@@ -580,6 +580,11 @@
    "handle": "@eglisesaintmoisesaintsamue7022",
    "id": "UCdFBVoz6qLAs_nozGkL2wtQ",
    "videos": [
+    {
+     "id": "aB30TUTM9bo",
+     "titre": "Divine liturgie du Dimanche 27 Décembre 2026",
+     "date": "2026-12-27T08:33:06+00:00"
+    },
     {
      "id": "YAOW8A-PncE",
      "titre": "Sermon du Samedi 26 Décembre 2026",
@@ -649,11 +654,6 @@
      "id": "mLVOod0oouM",
      "titre": "Sermon du Dimanche 15 Novembre 2026",
      "date": "2026-11-15T09:31:00+00:00"
-    },
-    {
-     "id": "U0VfW5SUTus",
-     "titre": "Messe du Dimanche 08 Novembre 2026",
-     "date": "2026-11-14T08:47:31+00:00"
     }
    ]
   },
@@ -834,7 +834,7 @@
     {
      "id": "VWcgGvfXzGQ",
      "titre": "Vêpres et Louange de Kiahk",
-     "date": "2026-12-26T18:13:38+00:00"
+     "date": "2026-12-27T08:36:54+00:00"
     },
     {
      "id": "s9wK1Se12ms",
