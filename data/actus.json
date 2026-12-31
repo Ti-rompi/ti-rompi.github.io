@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31T12:15:24+00:00",
+ "maj": "2026-12-31T19:51:42+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -89,6 +89,11 @@
    "id": "UC6uOe0Y0m_-HfebKQVvvO6g",
    "videos": [
     {
+     "id": "LrqRYgCoK_E",
+     "titre": "Nouvel an",
+     "date": "2026-12-31T19:07:48+00:00"
+    },
+    {
      "id": "sXK3rIs3rDc",
      "titre": "Théâtre Sainte Barbara - Carnaval 2026",
      "date": "2026-11-16T18:39:10+00:00"
@@ -157,11 +162,6 @@
      "id": "BUOaDCXu8pA",
      "titre": "Paskha du Mardi Saint - 07/04/2026",
      "date": "2026-04-07T17:23:30+00:00"
-    },
-    {
-     "id": "l-MnHujCq24",
-     "titre": "Paskha de la veille du Mardi Saint - 06/04/2026",
-     "date": "2026-04-07T06:10:21+00:00"
     }
    ]
   },
@@ -170,6 +170,11 @@
    "handle": "@stemariestmarc",
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
+    {
+     "id": "YIcQSUV_on8",
+     "titre": "Louange de Minuit de Kiahk du Vendredi - 31/12/2026",
+     "date": "2026-12-31T17:35:05+00:00"
+    },
     {
      "id": "mwemYGZEh8g",
      "titre": "Divine Liturgie du 3eme Dimanche de Kiahk - 27/12/2026",
@@ -239,11 +244,6 @@
      "id": "Pm0MvvfYpuM",
      "titre": "Mahragan Al Keraza - 22/11/2026",
      "date": "2026-11-23T02:28:32+00:00"
-    },
-    {
-     "id": "u-J24DyxjAg",
-     "titre": "Au prix de l'amour - Mahragan El-Keraza 2026",
-     "date": "2026-11-22T22:39:41+00:00"
     }
    ]
   },
@@ -253,14 +253,14 @@
    "id": "UC1y9v-py0BV4U0ta_JmUIqA",
    "videos": [
     {
+     "id": "PnRZ2pvoAs8",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس               ليلة راس السسنه للعام الجديد 2027",
+     "date": "2026-12-27T10:22:08+00:00"
+    },
+    {
      "id": "q78_FjFTGlQ",
      "titre": "كنيسة العذراء سيدة الاقباط باريس              27/12/2026            قداس  اليوم الاحد",
      "date": "2026-12-27T10:48:27+00:00"
-    },
-    {
-     "id": "PnRZ2pvoAs8",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              27/12/2026            قداس  اليوم الاحد",
-     "date": "2026-12-27T10:22:08+00:00"
     },
     {
      "id": "SYgPK8hPBkU",
@@ -417,6 +417,11 @@
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
     {
+     "id": "3n_qXalL2RU",
+     "titre": "Représentation des Chorales du Nouvel An 2027",
+     "date": "2026-12-31T17:15:24+00:00"
+    },
+    {
      "id": "4wwK2UDKoEs",
      "titre": "Divine liturgie du Dimanche - 27/12/2026",
      "date": "2026-12-27T21:37:52+00:00"
@@ -485,11 +490,6 @@
      "id": "6x4TnC_HOq8",
      "titre": "Office de l’Encens du soir à l’occasion de la fête de Saint Georges - 15/11/2026",
      "date": "2026-11-16T05:39:33+00:00"
-    },
-    {
-     "id": "M_0lPrtbUY0",
-     "titre": "Divine Liturgie du Dimanche - 15/11/2026",
-     "date": "2026-11-15T21:14:37+00:00"
     }
    ]
   },
@@ -498,6 +498,11 @@
    "handle": "@stminastmercure",
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
+    {
+     "id": "zwMZNOvdAQY",
+     "titre": "Chorale nouvel an - 31/12/2026",
+     "date": "2026-12-31T17:11:02+00:00"
+    },
     {
      "id": "mnmiTf89ZiY",
      "titre": "Divine Liturgie du Dimanche - 27/12/2026",
@@ -567,11 +572,6 @@
      "id": "pwhI00WASio",
      "titre": "Divine Liturgie du Dimanche - 29/11/2026",
      "date": "2026-11-29T21:31:47+00:00"
-    },
-    {
-     "id": "fSxXluUk0KE",
-     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
-     "date": "2026-11-29T09:44:33+00:00"
     }
    ]
   },
@@ -827,6 +827,11 @@
    "id": "UC8xFvVNh36k8e4rfV5NCYhA",
    "videos": [
     {
+     "id": "DVTyQqQtA_Q",
+     "titre": "Veillée du nouvel an louanges de Kiahk – la sainte messe",
+     "date": "2026-12-31T13:51:59+00:00"
+    },
+    {
      "id": "AlMvhgXX_rE",
      "titre": "Messe du dimanche",
      "date": "2026-12-27T22:28:51+00:00"
@@ -895,11 +900,6 @@
      "id": "_YdyujQSqLQ",
      "titre": "Messe du dimanche",
      "date": "2026-11-01T22:25:52+00:00"
-    },
-    {
-     "id": "OqqjmDXrfDA",
-     "titre": "Messe du dimanche",
-     "date": "2026-10-26T00:11:53+00:00"
     }
    ]
   }
