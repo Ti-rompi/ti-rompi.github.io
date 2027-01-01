@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T01:22:27+00:00",
+ "maj": "2027-01-01T09:42:31+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
@@ -9,7 +9,7 @@
     {
      "id": "VfaDJbBSIBo",
      "titre": "Veillée du Nouvel An 2027 en présence de Mgr Anba Marc - 31/12/2026",
-     "date": "2026-12-31T22:13:07+00:00"
+     "date": "2027-01-01T06:46:58+00:00"
     },
     {
      "id": "0Xuss1PbLRc",
@@ -171,6 +171,11 @@
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
     {
+     "id": "YIcQSUV_on8",
+     "titre": "Louange de Minuit de Kiahk du Vendredi - 31/12/2026",
+     "date": "2027-01-01T08:23:23+00:00"
+    },
+    {
      "id": "aiL_JoSPac8",
      "titre": "Divine Liturgie du passage de la nouvelle année - 31/12/2026",
      "date": "2026-12-31T22:25:37+00:00"
@@ -179,11 +184,6 @@
      "id": "u-ZVOHjZt_M",
      "titre": "Divine Liturgie du passage de la nouvelle année - 31/12/2026",
      "date": "2026-12-31T20:19:59+00:00"
-    },
-    {
-     "id": "YIcQSUV_on8",
-     "titre": "Louange de Minuit de Kiahk du Vendredi - 31/12/2026",
-     "date": "2026-12-31T17:35:05+00:00"
     },
     {
      "id": "mwemYGZEh8g",
@@ -417,19 +417,19 @@
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
     {
+     "id": "3n_qXalL2RU",
+     "titre": "Représentation des Chorales du Nouvel An 2027 - Partie 1",
+     "date": "2027-01-01T07:25:55+00:00"
+    },
+    {
      "id": "C70BtaMx_xA",
      "titre": "Veillée du nouvel an 2027",
-     "date": "2026-12-31T23:29:52+00:00"
+     "date": "2027-01-01T04:45:57+00:00"
     },
     {
      "id": "5gRh6otOSw0",
-     "titre": "Représentation des chorales AMSG",
+     "titre": "Représentation des Chorales du Nouvel An 2027 - Partie 2",
      "date": "2026-12-31T20:28:40+00:00"
-    },
-    {
-     "id": "3n_qXalL2RU",
-     "titre": "Représentation des Chorales du Nouvel An 2027",
-     "date": "2026-12-31T17:15:24+00:00"
     },
     {
      "id": "4wwK2UDKoEs",
@@ -501,7 +501,7 @@
     {
      "id": "zwMZNOvdAQY",
      "titre": "Chorale nouvel an - 31/12/2026",
-     "date": "2026-12-31T17:11:02+00:00"
+     "date": "2027-01-01T08:29:32+00:00"
     },
     {
      "id": "mnmiTf89ZiY",
@@ -829,7 +829,7 @@
     {
      "id": "DVTyQqQtA_Q",
      "titre": "Veillée du nouvel an louanges de Kiahk – la sainte messe",
-     "date": "2026-12-31T13:51:59+00:00"
+     "date": "2027-01-01T05:28:00+00:00"
     },
     {
      "id": "AlMvhgXX_rE",
