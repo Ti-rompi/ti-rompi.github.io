@@ -1,11 +1,16 @@
 {
- "maj": "2026-12-31T19:51:42+00:00",
+ "maj": "2027-01-01T01:22:27+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "VfaDJbBSIBo",
+     "titre": "Veillée du Nouvel An 2027 en présence de Mgr Anba Marc - 31/12/2026",
+     "date": "2026-12-31T22:13:07+00:00"
+    },
     {
      "id": "0Xuss1PbLRc",
      "titre": "Veillée de Kiahk du Jeudi en présence de Mgr Anba Marc - 30/12/2026",
@@ -75,11 +80,6 @@
      "id": "xmy-50wrj3k",
      "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
      "date": "2026-12-24T23:12:18+00:00"
-    },
-    {
-     "id": "U9lb_n0GOxI",
-     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
-     "date": "2026-12-24T22:58:04+00:00"
     }
    ]
   },
@@ -90,7 +90,7 @@
    "videos": [
     {
      "id": "LrqRYgCoK_E",
-     "titre": "Nouvel an",
+     "titre": "Chorales et divine liturgie du nouvel an 2027 - 31/12/2026 ",
      "date": "2026-12-31T19:07:48+00:00"
     },
     {
@@ -171,6 +171,16 @@
    "id": "UCBfx4G35mTLLZF5iHcJ7EgA",
    "videos": [
     {
+     "id": "aiL_JoSPac8",
+     "titre": "Divine Liturgie du passage de la nouvelle année - 31/12/2026",
+     "date": "2026-12-31T22:25:37+00:00"
+    },
+    {
+     "id": "u-ZVOHjZt_M",
+     "titre": "Divine Liturgie du passage de la nouvelle année - 31/12/2026",
+     "date": "2026-12-31T20:19:59+00:00"
+    },
+    {
      "id": "YIcQSUV_on8",
      "titre": "Louange de Minuit de Kiahk du Vendredi - 31/12/2026",
      "date": "2026-12-31T17:35:05+00:00"
@@ -234,16 +244,6 @@
      "id": "2CPQK2RUCGg",
      "titre": "Divine Liturgie du Dimanche - 06/12/2026",
      "date": "2026-12-06T21:13:26+00:00"
-    },
-    {
-     "id": "BajLaBlY6eg",
-     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
-     "date": "2026-11-29T22:06:47+00:00"
-    },
-    {
-     "id": "Pm0MvvfYpuM",
-     "titre": "Mahragan Al Keraza - 22/11/2026",
-     "date": "2026-11-23T02:28:32+00:00"
     }
    ]
   },
@@ -255,7 +255,12 @@
     {
      "id": "PnRZ2pvoAs8",
      "titre": "كنيسة العذراء سيدة الاقباط باريس               ليلة راس السسنه للعام الجديد 2027",
-     "date": "2026-12-27T10:22:08+00:00"
+     "date": "2027-01-01T00:55:14+00:00"
+    },
+    {
+     "id": "bCA5FIGKnhA",
+     "titre": "كنيسة العذراء سيدة الاقباط باريس               ليلة راس السسنه للعام الجديد 2027",
+     "date": "2026-12-31T23:01:26+00:00"
     },
     {
      "id": "q78_FjFTGlQ",
@@ -321,11 +326,6 @@
      "id": "A16Sgxzgw6k",
      "titre": "كنيسة العذراء سيدة الاقباط باريس              18/10/2026            قداس  اليوم الاحد",
      "date": "2026-10-18T09:35:03+00:00"
-    },
-    {
-     "id": "nrn8fjC9uLI",
-     "titre": "كنيسة العذراء سيدة الاقباط باريس              11/10/2026            قداس  اليوم الاحد",
-     "date": "2026-10-11T21:30:16+00:00"
     }
    ]
   },
@@ -417,6 +417,16 @@
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
     {
+     "id": "C70BtaMx_xA",
+     "titre": "Veillée du nouvel an 2027",
+     "date": "2026-12-31T23:29:52+00:00"
+    },
+    {
+     "id": "5gRh6otOSw0",
+     "titre": "Représentation des chorales AMSG",
+     "date": "2026-12-31T20:28:40+00:00"
+    },
+    {
      "id": "3n_qXalL2RU",
      "titre": "Représentation des Chorales du Nouvel An 2027",
      "date": "2026-12-31T17:15:24+00:00"
@@ -480,16 +490,6 @@
      "id": "LpIz_QV5PNs",
      "titre": "Divine liturgie du Samedi - 21/11/2026",
      "date": "2026-11-21T21:40:05+00:00"
-    },
-    {
-     "id": "PmVRnrIdiCw",
-     "titre": "Office de l’encens du soir à l’occasion de la fête de l’Archange Michel - 20/11/26",
-     "date": "2026-11-21T06:18:08+00:00"
-    },
-    {
-     "id": "6x4TnC_HOq8",
-     "titre": "Office de l’Encens du soir à l’occasion de la fête de Saint Georges - 15/11/2026",
-     "date": "2026-11-16T05:39:33+00:00"
     }
    ]
   },
@@ -581,6 +581,11 @@
    "id": "UCdFBVoz6qLAs_nozGkL2wtQ",
    "videos": [
     {
+     "id": "31ycY3Z0jtY",
+     "titre": "Tasbeha et Divine Liturgie du Nouvel An 2027",
+     "date": "2027-01-01T00:24:28+00:00"
+    },
+    {
      "id": "aB30TUTM9bo",
      "titre": "Divine liturgie du Dimanche 27 Décembre 2026",
      "date": "2026-12-27T22:33:25+00:00"
@@ -649,11 +654,6 @@
      "id": "bcruWXcVHH0",
      "titre": "Sermon du Samedi 21 Novembre 2026",
      "date": "2026-11-21T20:56:34+00:00"
-    },
-    {
-     "id": "mLVOod0oouM",
-     "titre": "Sermon du Dimanche 15 Novembre 2026",
-     "date": "2026-11-15T09:31:00+00:00"
     }
    ]
   },
