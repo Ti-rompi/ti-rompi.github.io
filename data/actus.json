@@ -1,11 +1,16 @@
 {
- "maj": "2027-01-01T23:32:30+00:00",
+ "maj": "2027-01-02T13:36:11+00:00",
  "chaines": {
   "diocese": {
    "nom": "DCO Anba Marc",
    "handle": "@dcoanbamarc",
    "id": "UChakWkDk18Ip1iN2qv2bCfQ",
    "videos": [
+    {
+     "id": "VxZY7oscphE",
+     "titre": "Divine liturgie du Samedi en présence de Mgr Anba Marc - 02/01/2027",
+     "date": "2027-01-02T07:45:59+00:00"
+    },
     {
      "id": "YId5m6bODnY",
      "titre": "Accueil d’Abouna Daniel & Abouna Jérémie en présence de Mgr Anba Marc - 01/01/2027",
@@ -75,11 +80,6 @@
      "id": "e9LtBGCjgCI",
      "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
      "date": "2026-12-25T18:06:55+00:00"
-    },
-    {
-     "id": "Kq89n2Vdb24",
-     "titre": "Veillée de Kiahk en présence de Mgr Anba Marc - 24/12/2026",
-     "date": "2026-12-25T10:37:10+00:00"
     }
    ]
   },
@@ -335,6 +335,26 @@
    "id": "UCCIhR15axI8kKk4wijlbcMA",
    "videos": [
     {
+     "id": "nDShJQxyvh8",
+     "titre": "Divine liturgie - 02/01/2027",
+     "date": "2027-01-02T09:34:10+00:00"
+    },
+    {
+     "id": "DIMxFp3Lsxw",
+     "titre": "Divine liturgie - 01/02/2027",
+     "date": "2027-01-02T08:19:23+00:00"
+    },
+    {
+     "id": "7NZCk_KD344",
+     "titre": "Divine liturgie",
+     "date": "2027-01-02T08:19:59+00:00"
+    },
+    {
+     "id": "ws2bjj7J0ng",
+     "titre": "Divine liturgie - 01/02/2027",
+     "date": "2027-01-02T08:18:34+00:00"
+    },
+    {
      "id": "headt8jX0Ns",
      "titre": "Glorification de la Sainte Vierge Marie - 20/08/2026",
      "date": "2026-08-21T05:35:25+00:00"
@@ -388,26 +408,6 @@
      "id": "KasLzw9qtNo",
      "titre": "Louange de Minuit de Kiahk et Divine Liturgie du 31/12/2025",
      "date": "2026-01-01T11:12:46+00:00"
-    },
-    {
-     "id": "bGqVP7M7m4M",
-     "titre": "Divine Liturgie du 27/12/2025 accompagné de Anba Marc et de Abouna Yohanna et Abouna Abraham",
-     "date": "2025-12-27T21:42:31+00:00"
-    },
-    {
-     "id": "Xkd8hFuLuF0",
-     "titre": "Nuit pascale 2015",
-     "date": "2017-07-24T21:07:46+00:00"
-    },
-    {
-     "id": "hqe2-k8jJAo",
-     "titre": "Nuit Apocalypse 2015",
-     "date": "2017-07-24T14:24:38+00:00"
-    },
-    {
-     "id": "unhqs9TSL90",
-     "titre": "Anniversaire Père Youeel 01/06/2016",
-     "date": "2016-06-01T20:48:30+00:00"
     }
    ]
   },
@@ -416,6 +416,16 @@
    "handle": "@stmichelstgeorges",
    "id": "UCGjYDIJBiwcOjqp2JpDZkIA",
    "videos": [
+    {
+     "id": "dDVe_Ny6jJ8",
+     "titre": "Divine liturgie du Samedi - 02/01/2027",
+     "date": "2027-01-02T08:10:37+00:00"
+    },
+    {
+     "id": "HWuLaAAgryM",
+     "titre": "Prière de minuit et passage à la nouvelle année | Nouvel An 2027",
+     "date": "2027-01-02T09:00:10+00:00"
+    },
     {
      "id": "5gRh6otOSw0",
      "titre": "Représentation des Chorales du Nouvel An 2027 - Partie 2",
@@ -480,16 +490,6 @@
      "id": "OCoOQbjQorQ",
      "titre": "Divine Liturgie du 28/nov",
      "date": "2026-11-28T21:47:49+00:00"
-    },
-    {
-     "id": "z8_AwaKCNm0",
-     "titre": "Divine Liturgie du Dimanche - 22/11/2026",
-     "date": "2026-11-22T21:33:05+00:00"
-    },
-    {
-     "id": "LpIz_QV5PNs",
-     "titre": "Divine liturgie du Samedi - 21/11/2026",
-     "date": "2026-11-21T21:40:05+00:00"
     }
    ]
   },
@@ -498,6 +498,11 @@
    "handle": "@stminastmercure",
    "id": "UC_a9dyWxD8bC1ooOgZxSo3Q",
    "videos": [
+    {
+     "id": "rmR-uPwricQ",
+     "titre": "Divine Liturgie du samedi 02/10/2027",
+     "date": "2027-01-02T07:42:58+00:00"
+    },
     {
      "id": "zwMZNOvdAQY",
      "titre": "Chorale nouvel an - 31/12/2026",
@@ -567,11 +572,6 @@
      "id": "MEiN7IzNh1s",
      "titre": "Office de l’encens de la veille de la fête de Saint Mercure - 03/12/2026",
      "date": "2026-12-03T17:52:30+00:00"
-    },
-    {
-     "id": "pwhI00WASio",
-     "titre": "Divine Liturgie du Dimanche - 29/11/2026",
-     "date": "2026-11-29T21:31:47+00:00"
     }
    ]
   },
@@ -580,6 +580,16 @@
    "handle": "@eglisesaintmoisesaintsamue7022",
    "id": "UCdFBVoz6qLAs_nozGkL2wtQ",
    "videos": [
+    {
+     "id": "gWr-E6r1IqM",
+     "titre": "Sermon & Divine Liturgie du Samedi 2 Janvier 2027",
+     "date": "2027-01-02T09:30:09+00:00"
+    },
+    {
+     "id": "zwT13pEQh9g",
+     "titre": "Sermon & Divine Liturgie du Samedi 2 Janvier 2027",
+     "date": "2027-01-02T07:39:06+00:00"
+    },
     {
      "id": "31ycY3Z0jtY",
      "titre": "Tasbeha et Divine Liturgie du Nouvel An 2027",
@@ -644,16 +654,6 @@
      "id": "kF8c0FYzqZ8",
      "titre": "Sermon du Samedi 28 Novembre 2026",
      "date": "2026-11-28T08:35:12+00:00"
-    },
-    {
-     "id": "0E20XuMnUUc",
-     "titre": "Sermon du Dimanche 22 Novembre 2026",
-     "date": "2026-11-22T09:10:47+00:00"
-    },
-    {
-     "id": "bcruWXcVHH0",
-     "titre": "Sermon du Samedi 21 Novembre 2026",
-     "date": "2026-11-21T20:56:34+00:00"
     }
    ]
   },
